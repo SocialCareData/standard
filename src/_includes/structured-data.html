@@ -13,7 +13,8 @@
 {%- endcomment -%}
 {%- assign org_id = "/#organization" | absolute_url -%}
 {%- assign website_id = "/#website" | absolute_url -%}
-{%- assign logo_url = "/assets/icon/icon.png" | absolute_url -%}
+{%- assign logo_url = site.logo | absolute_url -%}
+{%- assign site_language = site.lang -%}
 {%- assign page_url = page.url | absolute_url -%}
 {%- assign page_description = page.description | default: site.description | strip_newlines -%}
 {%- assign date_modified = page.last_modified | default: page.date -%}
@@ -22,7 +23,7 @@
   "name": {{ page.title | jsonify }},
   "description": {{ page_description | jsonify }},
   "url": {{ page_url | jsonify }},
-  "inLanguage": "en-GB",{% if date_modified %}
+  "inLanguage": {{ site_language | jsonify }},{% if date_modified %}
   "dateModified": {{ date_modified | date_to_xmlschema | jsonify }},{% endif %}{% if page.image %}
   "image": {{ page.image | absolute_url | jsonify }},{% endif %}{% if page.tags.size > 0 %}
   "keywords": {{ page.tags | jsonify }},{% endif %}
@@ -66,7 +67,7 @@
       "name": {{ site.title | jsonify }},
       "url": {{ "/" | absolute_url | jsonify }},
       "description": {{ site.description | jsonify }},
-      "inLanguage": "en-GB",
+      "inLanguage": {{ site_language | jsonify }},
       "publisher": { "@id": {{ org_id | jsonify }} }
     }
   ]
