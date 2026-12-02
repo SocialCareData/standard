@@ -47,6 +47,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections.abc import Generator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -142,6 +144,21 @@ class Schema:
     @property
     def published_url(self) -> str:
         return f"{PUBLISHED_BASE}{self.published_rel}.ttl"
+
+
+def own_tree_root(path: Path) -> str | None:
+    """The ``tree_root`` class a schema file itself declares, if any.
+
+    LinkML generators look for a tree_root across all *merged* classes, so a
+    schema declaring none of its own picks up one from an import (a profile's
+    Person, say). build_json_schema.py and build_er_diagrams.py use this to
+    tell the two apart.
+    """
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    roots = [name for name, cls in (doc.get("classes") or {}).items() if (cls or {}).get("tree_root")]
+    if len(roots) > 1:
+        raise BuildError(f"{path.name} declares more than one tree_root: {', '.join(roots)}")
+    return roots[0] if roots else None
 
 
 def run(cmd: list[str], cwd: Path, dest: Path) -> None:
@@ -438,7 +455,33 @@ def copy_aux(schemas: list[Schema], out_dir: Path) -> None:
     )
 
 
-def build(out_dir: Path) -> list[Schema]:
+@dataclass(frozen=True)
+class PinnedBuild:
+    """What every generator run works from: the pinned schemas and how to resolve them."""
+
+    pinned: list[Schema]  # the manifest-pinned schemas, sorted by path
+    resolved: dict[str, Schema]  # manifest key -> pinned schema
+    importmap: Path  # the manifest-pinned import map, absolute paths
+    umbrella: Path  # social-care.yaml carrying the manifest's ontology_version
+
+
+@contextmanager
+def pinned_build() -> Generator[PinnedBuild, None, None]:
+    """Resolve the manifest pins and yield what the generators need, in a temp dir.
+
+    This is shared by build_ontology.py, build_json_schema.py and
+    build_er_diagrams.py, so every published artifact is generated from the same
+    schema versions, under the same names.
+
+    Every schema - modules and umbrella alike - is resolved through the
+    manifest-pinned import map, so a module importing another gets the pinned
+    version rather than whatever imports.json happens to point at. The map is
+    written outside src/ deliberately: Jekyll's source is src/, and it parses
+    every JSON file under src/_data/ into site.data, so a generated file there
+    would pollute the site build. The umbrella copy carrying the manifest's
+    version is written there too; the import map's absolute paths let it
+    resolve the modules from outside MODEL_ROOT.
+    """
     manifest = yaml.safe_load(MANIFEST.read_text())
     schemas = load_schemas()
     resolved = resolve_pins(schemas, manifest)
@@ -449,24 +492,22 @@ def build(out_dir: Path) -> list[Schema]:
         if schema not in pinned:
             print(f"  {schema.rel}: skipped (version {schema.version} not pinned in manifest.yaml)")
 
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
-    out_dir.mkdir(parents=True)
-
-    generated: list[Path] = []
-
-    # Every schema - modules and umbrella alike - is resolved through the
-    # manifest-pinned import map, so a module importing another gets the pinned
-    # version rather than whatever imports.json happens to point at. The map is
-    # written outside src/ deliberately: Jekyll's source is src/, and it parses
-    # every JSON file under src/_data/ into site.data, so a generated file there
-    # would pollute the site build. The umbrella copy carrying the manifest's
-    # version is written there too; the import map's absolute paths let it
-    # resolve the modules from outside MODEL_ROOT.
     with tempfile.TemporaryDirectory() as tmp:
         importmap_path = Path(tmp) / "resolved-imports.json"
         importmap_path.write_text(json.dumps(resolved_importmap(resolved), indent=2))
         umbrella = versioned_umbrella(manifest, Path(tmp))
+        yield PinnedBuild(pinned=pinned, resolved=resolved, importmap=importmap_path, umbrella=umbrella)
+
+
+def build(out_dir: Path) -> list[Schema]:
+    generated: list[Path] = []
+
+    with pinned_build() as pb:
+        pinned, resolved, importmap_path, umbrella = pb.pinned, pb.resolved, pb.importmap, pb.umbrella
+
+        if out_dir.exists():
+            shutil.rmtree(out_dir)
+        out_dir.mkdir(parents=True)
 
         for schema in pinned:
             module_dir = MODEL_ROOT / schema.module

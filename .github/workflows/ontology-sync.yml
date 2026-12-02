@@ -1,7 +1,8 @@
 name: Sync ontology
 
-# Regenerates the OWL and SHACL artifacts from the LinkML schemas and opens a
-# pull request on SocialCareData/ontology with whatever changed.
+# Regenerates the OWL, SHACL, JSON Schema and ER diagram artifacts from the
+# LinkML schemas and opens a pull request on SocialCareData/ontology with
+# whatever changed.
 
 on:
   push:
@@ -9,6 +10,8 @@ on:
     paths:
       - 'src/_data/model/**'
       - 'src/assets/scripts/build_ontology.py'
+      - 'src/assets/scripts/build_json_schema.py'
+      - 'src/assets/scripts/build_er_diagrams.py'
       - 'src/assets/scripts/requirements.txt'
       - '.github/workflows/ontology-sync.yml'
   workflow_dispatch:
@@ -41,6 +44,16 @@ jobs:
       - name: Generate ontology and shapes
         timeout-minutes: 15
         run: python src/assets/scripts/build_ontology.py --out "$RUNNER_TEMP/ontology"
+
+      # These two add to the tree build_ontology.py wrote (which it wipes
+      # first), for the same manifest-pinned schemas, so they must run after it.
+      - name: Generate JSON Schema
+        timeout-minutes: 10
+        run: python src/assets/scripts/build_json_schema.py --out "$RUNNER_TEMP/ontology"
+
+      - name: Generate ER diagrams
+        timeout-minutes: 10
+        run: python src/assets/scripts/build_er_diagrams.py --out "$RUNNER_TEMP/ontology"
 
       - name: Read release version
         id: manifest
