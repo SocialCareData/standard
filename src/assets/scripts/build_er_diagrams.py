@@ -30,7 +30,6 @@ from build_ontology import (
     REPO_ROOT,
     UMBRELLA,
     BuildError,
-    own_tree_root,
     pinned_build,
     run,
 )
@@ -46,16 +45,31 @@ Do not edit: change the LinkML schema upstream.
 """
 
 
-def scope_flags(root: str | None) -> list[str]:
-    """Which classes gen-erdiagram draws.
+def scope_flags(schema_path: Path) -> list[str]:
+    """Which classes gen-erdiagram draws: the schema's own, and the imports they use.
 
-    By default (``--structural``) it draws what is reachable from every
-    ``tree_root`` among the *merged* classes. That is right for a schema with a
-    tree_root of its own, but a schema without one would get only the subgraph
-    of a root it imports - referrals would show a profile's Person and none of
-    its own records. ``--no-structural`` draws every class instead.
+    The diagram is seeded (``-c``) with every class the schema file itself
+    defines; gen-erdiagram then adds each class reachable through their slots,
+    references included (``--follow-references``). So an imported class appears
+    only when the schema uses it - assessments-and-plans gets common's
+    Identifier but not its Address, Contact or Name.
+
+    gen-erdiagram's own defaults get this wrong after imports are merged: it
+    starts from every ``tree_root`` there is, imported ones included (referrals
+    would show a profile's Person and none of its own records), or, with
+    ``--no-structural``, draws every class, used or not.
+
+    A class used only as an ``is_a`` parent (AssessmentQuestion) is not drawn:
+    Mermaid ER diagrams cannot show inheritance, and gen-erdiagram already
+    lists the inherited fields in the child.
+
+    A schema defining no classes - the umbrella - draws the whole merged model.
     """
-    return [] if root else ["--no-structural"]
+    doc = yaml.safe_load(schema_path.read_text(encoding="utf-8"))
+    classes = list(doc.get("classes") or {})
+    if not classes:
+        return ["--no-structural"]
+    return [flag for name in classes for flag in ("-c", name)] + ["--follow-references"]
 
 
 def add_header(dest: Path, schema_path: Path, source: str) -> None:
@@ -80,21 +94,20 @@ def build(out_dir: Path) -> list[Path]:
     with pinned_build() as pb:
         for schema in pb.pinned:
             dest = out_dir / schema.module / f"{schema.published_stem}-erdiagram.md"
-            root = own_tree_root(schema.path)
             run(
-                ["gen-erdiagram", *scope_flags(root), "-im", str(pb.importmap), schema.path.name],
+                ["gen-erdiagram", *scope_flags(schema.path), "-im", str(pb.importmap), schema.path.name],
                 cwd=MODEL_ROOT / schema.module,
                 dest=dest,
             )
             add_header(dest, schema.path, f"src/_data/model/{schema.rel}")
             written.append(dest)
-            print(f"  {schema.rel} -> {schema.published_rel}: ER diagram ({f'from {root}' if root else 'all classes'})")
+            print(f"  {schema.rel} -> {schema.published_rel}: ER diagram (own classes + imports they use)")
 
-        # The umbrella, written to the root of the published tree. It declares
-        # no tree_root, so it draws every class of the release.
+        # The umbrella, written to the root of the published tree. It defines
+        # no classes, so it draws every class of the release.
         dest = out_dir / "social-care-erdiagram.md"
         run(
-            ["gen-erdiagram", *scope_flags(None), "-im", str(pb.importmap), str(pb.umbrella)],
+            ["gen-erdiagram", *scope_flags(pb.umbrella), "-im", str(pb.importmap), str(pb.umbrella)],
             cwd=MODEL_ROOT,
             dest=dest,
         )
