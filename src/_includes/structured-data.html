@@ -2,7 +2,8 @@
   JSON-LD structured data (https://schema.org) for search engines.
 
   - Homepage:        Organization + WebSite
-  - Standards pages: TechArticle (any page using layout: publication)
+  - Standards pages: TechArticle (any page using layout: publication), with
+                     Ontology/SHACL .ttl files from other_formats as `encoding`
   - Article pages:   Article (any page using layout: article)
   - Posts:           Article (any page located under /_posts)
 
@@ -77,6 +78,7 @@
 <!-- Publication structured data -->
 {%- elsif page.layout == "publication" %}
 {%- assign version_number = page.version_number | default: page.model_version %}
+{%- assign rdf_formats = page.other_formats | where_exp: "format", "format.url contains '.ttl'" %}
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,6 +91,15 @@
       "@type": "Person",
       "name": {{ editor.name | jsonify }}{% if editor.organisation %},
       "affiliation": { "@type": "Organization", "name": {{ editor.organisation | jsonify }} }{% endif %}
+    }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ],{% endif %}{% if rdf_formats.size > 0 %}
+  "encoding": [{% for format in rdf_formats %}
+    {
+      "@type": "MediaObject",
+      "name": {{ format.label | jsonify }},
+      "encodingFormat": "text/turtle",
+      "url": {{ format.url | jsonify }},
+      "contentUrl": {{ format.url | replace_first: "https://github.com/", "https://raw.githubusercontent.com/" | replace_first: "/blob/", "/" | jsonify }}
     }{% unless forloop.last %},{% endunless %}{% endfor %}
   ],{% endif %}
   {{ common_fields }}
