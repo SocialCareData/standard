@@ -37,7 +37,7 @@ jobs:
 
       # Same pin as src/assets/scripts/requirements.txt.
       - name: Install LinkML
-        run: pip install linkml==1.11.1
+        run: pip install linkml==1.12.1
 
       # Rules are configured in src/_data/model/.linkmllint.yaml.
       - name: Lint schemas
@@ -55,7 +55,7 @@ jobs:
 
       # Same pin as src/assets/scripts/requirements.txt.
       - name: Install linkml-runtime
-        run: pip install linkml-runtime==1.11.1
+        run: pip install linkml-runtime==1.12.1
 
       # social-care.yaml merges every module into one flat namespace, where a
       # repeated slot name silently replaces the earlier one.
@@ -74,7 +74,7 @@ jobs:
 
       # Same pin as src/assets/scripts/requirements.txt.
       - name: Install linkml-runtime
-        run: pip install linkml-runtime==1.11.1
+        run: pip install linkml-runtime==1.12.1
 
       # The context.jsonld files are generated from the LinkML schemas. This
       # regenerates them and fails, with a diff, if the committed ones differ:
