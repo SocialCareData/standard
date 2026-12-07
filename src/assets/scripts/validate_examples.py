@@ -121,8 +121,8 @@ def module_context(standard: str) -> dict:
 
 
 def load_example(path: Path, context: dict) -> Graph:
-    # Swap the released context for the local module context matching the shapes,
-    # so validation needs no network and tests this commit's context.
+    # Inline the module context (the one each example's relative @context names),
+    # so parsing needs no network or base path and tests this commit's context.
     data = json.loads(path.read_text())
     data["@context"] = context
     return Graph().parse(data=json.dumps(data), format="json-ld")

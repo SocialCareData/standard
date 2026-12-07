@@ -1,8 +1,8 @@
 name: Sync ontology
 
 # Regenerates the OWL, SHACL, JSON Schema and ER diagram artifacts from the
-# LinkML schemas and opens a pull request on SocialCareData/ontology with
-# whatever changed.
+# LinkML schemas, converts the JSON-LD examples to TriG, and opens a pull
+# request on SocialCareData/ontology with whatever changed.
 
 on:
   push:
@@ -12,6 +12,8 @@ on:
       - 'src/assets/scripts/build_ontology.py'
       - 'src/assets/scripts/build_json_schema.py'
       - 'src/assets/scripts/build_er_diagrams.py'
+      - 'src/assets/scripts/build_example_trig.py'
+      - 'src/assets/scripts/trig_writer.py'
       - 'src/assets/scripts/requirements.txt'
       - '.github/workflows/ontology-sync.yml'
   workflow_dispatch:
@@ -54,6 +56,11 @@ jobs:
       - name: Generate ER diagrams
         timeout-minutes: 10
         run: python src/assets/scripts/build_er_diagrams.py --out "$RUNNER_TEMP/ontology"
+
+      # Writes examples/**/<name>.trig beside the JSON-LD build_ontology.py copied.
+      - name: Generate example TriG
+        timeout-minutes: 10
+        run: python src/assets/scripts/build_example_trig.py --out "$RUNNER_TEMP/ontology"
 
       - name: Read release version
         id: manifest
