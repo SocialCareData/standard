@@ -34,7 +34,7 @@ import tempfile
 from pathlib import Path
 
 from pyshacl import validate
-from rdflib import RDF, SH, Graph, URIRef
+from rdflib import RDF, SH, XSD, Graph, Literal, URIRef
 from rdflib.plugins.shared.jsonld.context import Context
 
 from build_contexts import titles_by_iri
@@ -134,6 +134,63 @@ def constraint_name(component: URIRef) -> str:
     return "sh:" + (local.lower() if local.isupper() else local[0].lower() + local[1:])
 
 
+def constraint_component(name: str) -> URIRef:
+    """sh:minCount -> sh:MinCountConstraintComponent, the inverse of :func:`constraint_name`."""
+    local = name.removeprefix("sh:")
+    component = SH[f"{local[0].upper()}{local[1:]}ConstraintComponent"]
+    if constraint_name(component) != name:
+        raise ValueError(f"{name} does not name a SHACL constraint component")
+    return component
+
+
+def context_prefixes(raw: dict) -> dict[str, str]:
+    """The context's top-level prefixes (prefix -> namespace), plus xsd.
+
+    expectations.json writes IRIs compacted with these, and build_example_trig.py
+    expands them with the same map.
+    """
+    prefixes = {
+        key: value
+        for key, value in raw.items()
+        if not key.startswith("@") and isinstance(value, str) and "://" in value and value.endswith(("/", "#"))
+    }
+    prefixes.setdefault("xsd", str(XSD))
+    return prefixes
+
+
+def compact_iri(iri: str, prefixes: dict[str, str]) -> str:
+    """``iri`` as prefix:local with the longest matching namespace, or unchanged."""
+    matches = sorted(
+        ((prefix, ns) for prefix, ns in prefixes.items() if iri.startswith(ns) and len(iri) > len(ns)),
+        key=lambda m: (-len(m[1]), m[0]),
+    )
+    return f"{matches[0][0]}:{iri[len(matches[0][1]):]}" if matches else iri
+
+
+def expand_iri(value: str, prefixes: dict[str, str]) -> str:
+    """The inverse of :func:`compact_iri`: a full IRI is returned unchanged."""
+    prefix, sep, local = value.partition(":")
+    return prefixes[prefix] + local if sep and prefix in prefixes else value
+
+
+def value_object(node, prefixes: dict[str, str]) -> dict | None:
+    """sh:value as a JSON-LD value object, or None for a blank node or no value.
+
+    A literal keeps its lexical form, so an ill-typed one ("11/08/2026" as an
+    xsd:date) is recorded exactly as the record wrote it.
+    """
+    if isinstance(node, URIRef):
+        return {"@id": compact_iri(str(node), prefixes)}
+    if isinstance(node, Literal):
+        obj = {"@value": str(node)}
+        if node.language:
+            obj["@language"] = node.language
+        elif node.datatype is not None and node.datatype != XSD.string:
+            obj["@type"] = compact_iri(str(node.datatype), prefixes)
+        return obj
+    return None
+
+
 def term_names(raw: dict, context: Context, titles: dict[str, str] | None = None) -> dict[str, str]:
     """IRI -> the context term a record writes for it.
 
@@ -166,8 +223,18 @@ def term_names(raw: dict, context: Context, titles: dict[str, str] | None = None
     return names
 
 
-def violations(report: Graph, data: Graph, names: dict[str, str], context: Context) -> list[dict]:
-    """The report's violations as {focus, path, constraint}, in the record's own terms."""
+def violations(
+    report: Graph, data: Graph, names: dict[str, str], context: Context, prefixes: dict[str, str]
+) -> list[dict]:
+    """The report's violations, as pinned in expectations.json.
+
+    ``focus`` (the focus node's type), ``path`` and ``constraint`` name each one
+    in the record's own terms, for people. ``focusNode``, ``resultPath`` and
+    ``value`` are the report's own values, compacted with the context's
+    prefixes, so that build_example_trig.py can publish the tests as
+    sh:ValidationResults; a blank focus node or value cannot be named outside
+    its data graph, so it is left out.
+    """
 
     def term(node) -> str:
         if not isinstance(node, URIRef):
@@ -187,8 +254,23 @@ def violations(report: Graph, data: Graph, names: dict[str, str], context: Conte
         if path is not None:
             entry["path"] = term(path)
         entry["constraint"] = constraint_name(report.value(result, SH.sourceConstraintComponent))
+        if isinstance(focus, URIRef):
+            entry["focusNode"] = compact_iri(str(focus), prefixes)
+        if isinstance(path, URIRef):
+            entry["resultPath"] = compact_iri(str(path), prefixes)
+        if (value := value_object(report.value(result, SH.value), prefixes)) is not None:
+            entry["value"] = value
         found.append(entry)
-    return sorted(found, key=lambda e: (e.get("focus", ""), e.get("path", ""), e["constraint"]))
+    return sorted(
+        found,
+        key=lambda e: (
+            e.get("focus", ""),
+            e.get("path", ""),
+            e["constraint"],
+            e.get("focusNode", ""),
+            json.dumps(e.get("value"), sort_keys=True),
+        ),
+    )
 
 
 def check(shapes_root: Path, update: bool) -> int:
@@ -276,7 +358,7 @@ def check(shapes_root: Path, update: bool) -> int:
                 print(f"ok    {rel}")
                 continue
 
-            actual = violations(report_graph, data, names, context)
+            actual = violations(report_graph, data, names, context, context_prefixes(raw_context))
             produced[path.name] = actual
             if update:
                 print(f"ok    {rel}")

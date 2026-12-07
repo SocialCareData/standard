@@ -15,22 +15,42 @@
     {
       "focus": "PlacementRequirements",
       "path": "needsAssessmentMethod",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "focusNode": "ex:INVALID-002/requirements",
+      "resultPath": "pl:needsAssessmentMethod",
+      "value": {
+        "@id": "nam:BERRIxx"
+      }
     },
     {
       "focus": "PlacementRequirements",
       "path": "pets",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "focusNode": "ex:INVALID-002/requirements",
+      "resultPath": "pl:pets",
+      "value": {
+        "@id": "pa:MaybePets"
+      }
     },
     {
       "focus": "PlacementRequirements",
       "path": "specificCommunicationRequirement",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "focusNode": "ex:INVALID-002/requirements",
+      "resultPath": "pl:specificCommunicationRequirement",
+      "value": {
+        "@id": "pl:communication-need#XYZ"
+      }
     },
     {
       "focus": "RiskAssessment",
       "path": "riskSelfHarm",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "focusNode": "ex:INVALID-002/risk",
+      "resultPath": "pl:riskSelfHarm",
+      "value": {
+        "@id": "rl:Severe"
+      }
     }
   ],
   "invalid-bad-label.csv": [
@@ -49,7 +69,13 @@
     {
       "focus": "ActualPlacement",
       "path": "totalWeeklyCost",
-      "constraint": "sh:minInclusive"
+      "constraint": "sh:minInclusive",
+      "focusNode": "ex:INVALID-004/actual",
+      "resultPath": "pl:totalWeeklyCost",
+      "value": {
+        "@value": "50",
+        "@type": "xsd:decimal"
+      }
     }
   ],
   "invalid-missing-column.csv": [
@@ -67,24 +93,36 @@
     {
       "focus": "Placement",
       "path": "riskAssessment",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "ex:INVALID-001",
+      "resultPath": "pl:riskAssessment"
     },
     {
       "focus": "PlacementAvailability",
       "path": "uascStatus",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "ex:INVALID-001/availability",
+      "resultPath": "pl:uascStatus"
     },
     {
       "focus": "PlacementRequirements",
       "path": "needsAssessmentMethod",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "ex:INVALID-001/requirements",
+      "resultPath": "pl:needsAssessmentMethod"
     }
   ],
   "invalid-negative-cost.jsonld": [
     {
       "focus": "ActualPlacement",
       "path": "totalWeeklyCost",
-      "constraint": "sh:minInclusive"
+      "constraint": "sh:minInclusive",
+      "focusNode": "ex:INVALID-005/actual",
+      "resultPath": "pl:totalWeeklyCost",
+      "value": {
+        "@value": "-1800.00",
+        "@type": "xsd:decimal"
+      }
     }
   ],
   "invalid-placement.csv": [
@@ -108,24 +146,42 @@
     {
       "focus": "ActualPlacement",
       "path": "placementStartDate",
-      "constraint": "sh:datatype"
+      "constraint": "sh:datatype",
+      "focusNode": "ex:ABCD2012-001/actual",
+      "resultPath": "pl:placementStartDate",
+      "value": {
+        "@value": "21/03/2024",
+        "@type": "xsd:date"
+      }
     },
     {
       "focus": "PlacementAvailability",
       "path": "uascStatus",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "ex:ABCD2012-001/availability",
+      "resultPath": "pl:uascStatus"
     },
     {
       "focus": "PlacementRequirements",
       "path": "pets",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "focusNode": "ex:ABCD2012-001/requirements",
+      "resultPath": "pl:pets",
+      "value": {
+        "@id": "pa:Maybe"
+      }
     }
   ],
   "invalid-postcode.jsonld": [
     {
       "focus": "ActualPlacement",
       "path": "placementLocation",
-      "constraint": "sh:pattern"
+      "constraint": "sh:pattern",
+      "focusNode": "ex:INVALID-003/actual",
+      "resultPath": "pl:placementLocation",
+      "value": {
+        "@value": "NOT A POSTCODE"
+      }
     }
   ]
 }

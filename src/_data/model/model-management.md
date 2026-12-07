@@ -237,7 +237,9 @@ generated shape.
 The [examples](https://github.com/SocialCareData/standard/tree/main/src/_data/model/examples)
 are organised as `examples/<module>[/<profile>]/`. `valid-*.jsonld` must conform
 and `invalid-*.jsonld` must not, and each folder's `expectations.json` pins the
-violations every invalid record must produce. CI checks them on every pull
+violations every invalid record must produce - focus node, path, value and
+constraint. It is also published as that folder's SHACL test manifest,
+`tests/<folder>.trig`. CI checks them on every pull
 request, against shapes built from that commit's schemas:
 
 ```bash

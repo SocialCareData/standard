@@ -1,8 +1,9 @@
 name: Sync ontology
 
 # Regenerates the OWL, SHACL, JSON Schema and ER diagram artifacts from the
-# LinkML schemas, converts the JSON-LD examples to TriG, and opens a pull
-# request on SocialCareData/ontology with whatever changed.
+# LinkML schemas, converts the JSON-LD examples and their expectations.json to
+# TriG (examples/ and tests/), and opens a pull request on
+# SocialCareData/ontology with whatever changed.
 
 on:
   push:
@@ -57,8 +58,10 @@ jobs:
         timeout-minutes: 10
         run: python src/assets/scripts/build_er_diagrams.py --out "$RUNNER_TEMP/ontology"
 
-      # Writes examples/**/<name>.trig beside the JSON-LD build_ontology.py copied.
-      - name: Generate example TriG
+      # Writes examples/**/<name>.trig beside the JSON-LD build_ontology.py copied,
+      # and tests/<folder>.trig, each folder's expectations.json as a SHACL test
+      # manifest. Nothing is validated here: validate-standards.yml does that.
+      - name: Generate example and test TriG
         timeout-minutes: 10
         run: python src/assets/scripts/build_example_trig.py --out "$RUNNER_TEMP/ontology"
 

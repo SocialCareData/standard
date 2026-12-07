@@ -26,7 +26,32 @@ build_ontology.py copies ``examples/`` into that tree, so each
   resolves in the published ontology repository; a URL is refused, so the
   build never depends on the network or on a previous release.
 
-CSV examples are not converted.
+Each examples folder's expectations.json is also published, as a SHACL test
+manifest in the style of the W3C SHACL test suite (``mf:``/``sht:``)::
+
+    tests/<folder path joined by ->.trig     e.g. tests/person-connected.trig
+
+* **One manifest per folder**, in the graph
+  ``https://test.socialcaredata.io/<folder>/<ontology_version>``, listing an
+  ``sht:Validate`` entry per JSON-LD example: its data graph (the example's
+  graph above), its shapes graph and the expected ``sh:ValidationReport``.
+
+* **The shapes graph** is named
+  ``https://shapes.socialcaredata.io/<shape file stem>/<ontology_version>``,
+  e.g. ``.../person-connected/0.1.0`` for person-connected-shape.ttl - the
+  shapes validate_examples.py checks the folder against. That graph is not
+  published yet; the name is the one a TriG release of the shapes will take.
+
+* **Expected results are converted, not recomputed.** Nothing is validated
+  here: expectations.json is checked on every pull request, and records each
+  violation's focus node, path, value and constraint (see
+  validate_examples.violations). A focus node or value that is a blank node in
+  the data graph cannot be named from the test graph, so it is left out and an
+  ``rdfs:comment`` says so. ``sh:sourceShape`` is always left out, without a
+  comment: gen-shacl writes every property shape as a blank node.
+
+CSV examples are converted to neither, as they are not RDF; they are tested
+through their CSVW metadata by data-standard-validator.
 """
 
 from __future__ import annotations
@@ -39,12 +64,35 @@ import sys
 from pathlib import Path
 
 import yaml
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
+from rdflib.collection import Collection
+from rdflib.namespace import RDF, RDFS, SH
 
 from build_ontology import MANIFEST, MODEL_ROOT, REPO_ROOT, BuildError
 from trig_writer import NamedGraph, TrigError, write_trig
-from validate_examples import EXAMPLES, EXPECTATIONS, load_example, shape_path
+from validate_examples import (
+    EXAMPLES,
+    EXPECTATIONS,
+    constraint_component,
+    context_prefixes,
+    expand_iri,
+    load_example,
+    module_context,
+    shape_path,
+)
 
 GRAPH_BASE = "https://example.socialcaredata.io/"
+TEST_BASE = "https://test.socialcaredata.io/"
+SHAPES_BASE = "https://shapes.socialcaredata.io/"
+DC = Namespace("http://purl.org/dc/terms/")
+MF = Namespace("http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#")
+# Not dereferenceable; see https://w3c.github.io/data-shapes/data-shapes-test-suite/
+SHT = Namespace("http://www.w3.org/ns/shacl-test#")
+TEST_PREFIXES = {"dc": DC, "mf": MF, "rdfs": RDFS, "sh": SH, "sht": SHT}
+CSV_NOTE = (
+    "CSV examples are not included: they are tested through their CSVW metadata "
+    "by data-standard-validator."
+)
 HEADER = [
     "SPDX-License-Identifier: OGL-UK-3.0",
     "",
@@ -66,13 +114,27 @@ def example_context(path: Path) -> dict:
     return json.loads(target.read_text(encoding="utf-8"))["@context"]
 
 
+def folder_shapes(folder: Path, shapes_root: Path) -> Path:
+    """The shape file the folder's examples are validated against."""
+    try:
+        return shape_path(folder, shapes_root)
+    except FileNotFoundError as exc:
+        raise BuildError(f"{exc}; run build_ontology.py --out {shapes_root} first") from exc
+
+
+def example_graph_iri(path: Path, version: str) -> str:
+    """The name of the example's graph: also its data graph in the test manifest."""
+    rel = path.relative_to(EXAMPLES)
+    slug = "-".join([*rel.parent.parts, path.stem])
+    if not IRI_SEGMENT.fullmatch(slug):
+        raise BuildError(f"examples/{rel}: {slug!r} cannot be used as an IRI path segment")
+    return f"{GRAPH_BASE}{slug}/{version}"
+
+
 def graph_comment(path: Path, expectations: dict, shapes_root: Path) -> str:
     """What the record demonstrates: conformance, or the violations it is pinned to."""
     if path.name.startswith("valid-"):
-        try:
-            return f"conforms to {shape_path(path.parent, shapes_root).name}"
-        except FileNotFoundError as exc:
-            raise BuildError(f"{exc}; run build_ontology.py --out {shapes_root} first") from exc
+        return f"conforms to {folder_shapes(path.parent, shapes_root).name}"
     violations = expectations.get(path.name) or []
     if not violations:
         return "invalid example"
@@ -83,27 +145,35 @@ def graph_comment(path: Path, expectations: dict, shapes_root: Path) -> str:
     return "fails " + "; ".join(reasons)
 
 
-def build(out_dir: Path) -> list[Path]:
-    """Write one .trig per JSON-LD example under ``out_dir/examples``, which is not wiped."""
-    version = str(yaml.safe_load(MANIFEST.read_text())["ontology_version"])
+def load_expectations(folder: Path) -> dict:
+    expectations_file = folder / EXPECTATIONS
+    return json.loads(expectations_file.read_text(encoding="utf-8")) if expectations_file.is_file() else {}
+
+
+def build(out_dir: Path) -> tuple[list[Path], list[Path]]:
+    """Write the example and test TriG under ``out_dir``, which is not wiped."""
+    manifest = yaml.safe_load(MANIFEST.read_text())
+    version = str(manifest["ontology_version"])
     if not IRI_SEGMENT.fullmatch(version):
         raise BuildError(f"ontology_version {version!r} cannot be used as an IRI path segment")
+    folders = sorted({p.parent for p in EXAMPLES.rglob("*.jsonld")})
+    examples = build_examples(out_dir, folders, version)
+    tests = [build_tests(out_dir, folder, version, manifest) for folder in folders]
+    return examples, tests
 
+
+def build_examples(out_dir: Path, folders: list[Path], version: str) -> list[Path]:
+    """One examples/<path>/<name>.trig per JSON-LD example."""
     written: list[Path] = []
-    for folder in sorted({p.parent for p in EXAMPLES.rglob("*.jsonld")}):
-        expectations_file = folder / EXPECTATIONS
-        expectations = json.loads(expectations_file.read_text()) if expectations_file.is_file() else {}
+    for folder in folders:
+        expectations = load_expectations(folder)
         for path in sorted(folder.glob("*.jsonld")):
             rel = path.relative_to(EXAMPLES)
-            slug = "-".join([*rel.parent.parts, path.stem])
-            if not IRI_SEGMENT.fullmatch(slug):
-                raise BuildError(f"examples/{rel}: {slug!r} cannot be used as an IRI path segment")
-
             graph = load_example(path, example_context(path))
             if not len(graph):
                 raise BuildError(f"examples/{rel} holds no triples")
             named = NamedGraph(
-                iri=f"{GRAPH_BASE}{slug}/{version}",
+                iri=example_graph_iri(path, version),
                 graph=graph,
                 comment=graph_comment(path, expectations, out_dir),
             )
@@ -117,13 +187,128 @@ def build(out_dir: Path) -> list[Path]:
     return written
 
 
+def build_tests(out_dir: Path, folder: Path, version: str, manifest: dict) -> Path:
+    """tests/<folder>.trig: the folder's expectations.json as a SHACL test manifest."""
+    rel_dir = folder.relative_to(EXAMPLES)
+    slug = "-".join(rel_dir.parts)
+    pins = {**(manifest.get("modules") or {}), **(manifest.get("profiles") or {})}
+    if slug not in pins:
+        raise BuildError(f"examples/{rel_dir}: {slug!r} is not a module or profile pinned in manifest.yaml")
+    expectations = load_expectations(folder)
+    prefixes = context_prefixes(module_context(rel_dir.parts[0]))
+    shapes = folder_shapes(folder, out_dir)
+    shapes_graph = URIRef(f"{SHAPES_BASE}{shapes.name.removesuffix('-shape.ttl')}/{version}")
+
+    graph = Graph(bind_namespaces="none")
+    for prefix, namespace in prefixes.items():
+        graph.bind(prefix, namespace)
+    for prefix, namespace in TEST_PREFIXES.items():
+        graph.bind(prefix, namespace, override=True, replace=True)
+
+    suite = URIRef(f"{TEST_BASE}{slug}")
+    graph.add((suite, RDF.type, MF.Manifest))
+    graph.add((suite, RDFS.label, Literal(f"SHACL tests for the {slug} examples")))
+    graph.add((suite, DC.subject, URIRef(f"{manifest['namespace']}{slug}")))
+    if any(name.endswith(".csv") for name in expectations) or any(folder.glob("*.csv")):
+        graph.add((suite, RDFS.comment, Literal(CSV_NOTE)))
+
+    entries = []
+    for path in sorted(folder.glob("*.jsonld")):
+        entry = BNode()
+        entries.append(entry)
+        graph.add((entry, RDF.type, SHT.Validate))
+        graph.add((entry, RDFS.label, Literal(f"{path.name} {graph_comment(path, expectations, out_dir)}")))
+        action = BNode()
+        graph.add((entry, MF.action, action))
+        graph.add((action, SHT.dataGraph, URIRef(example_graph_iri(path, version))))
+        graph.add((action, SHT.shapesGraph, shapes_graph))
+        report = BNode()
+        graph.add((entry, MF.result, report))
+        graph.add((report, RDF.type, SH.ValidationReport))
+        conforms = path.name.startswith("valid-")
+        graph.add((report, SH.conforms, Literal(conforms)))
+        graph.add((entry, MF.status, SHT.approved))
+        if conforms:
+            continue
+
+        pinned = expectations.get(path.name)
+        if not pinned:
+            raise BuildError(f"examples/{rel_dir}/{path.name} is not in {EXPECTATIONS}; run validate_examples.py --update")
+        notes = []
+        try:
+            unnamed_focus, unnamed_value = add_results(graph, report, pinned, prefixes)
+        except (KeyError, ValueError) as exc:
+            raise BuildError(f"examples/{rel_dir}/{EXPECTATIONS}: {path.name}: {exc}") from exc
+        if unnamed_focus:
+            notes.append(
+                f"{unnamed_focus} expected result(s) have no sh:focusNode: the focus node is a "
+                "blank node in the data graph."
+            )
+        if unnamed_value:
+            notes.append(
+                f"{unnamed_value} expected result(s) have no sh:value: the value is a blank node "
+                "in the data graph, or the constraint reports none."
+            )
+        if notes:
+            graph.add((entry, RDFS.comment, Literal(" ".join(notes))))
+
+    entries_list = BNode()
+    Collection(graph, entries_list, entries)
+    graph.add((suite, MF.entries, entries_list))
+
+    dest = out_dir / "tests" / f"{slug}.trig"
+    source = f"src/_data/model/examples/{rel_dir.as_posix()}/{EXPECTATIONS}"
+    try:
+        write_trig(
+            dest,
+            [NamedGraph(iri=f"{TEST_BASE}{slug}/{version}", graph=graph, comment=f"SHACL tests for the {slug} examples")],
+            header=[line.format(source=source) for line in HEADER],
+        )
+    except TrigError as exc:
+        raise BuildError(f"tests/{slug}.trig: {exc}") from exc
+    return dest
+
+
+def add_results(graph: Graph, report: BNode, pinned: list[dict], prefixes: dict[str, str]) -> tuple[int, int]:
+    """Add each pinned violation to ``report``; count those without a focus node or value."""
+    unnamed_focus = unnamed_value = 0
+    for violation in pinned:
+        result = BNode()
+        graph.add((report, SH.result, result))
+        graph.add((result, RDF.type, SH.ValidationResult))
+        if "focusNode" in violation:
+            graph.add((result, SH.focusNode, URIRef(expand_iri(violation["focusNode"], prefixes))))
+        else:
+            unnamed_focus += 1
+        if "resultPath" in violation:
+            graph.add((result, SH.resultPath, URIRef(expand_iri(violation["resultPath"], prefixes))))
+        if "value" in violation:
+            graph.add((result, SH.value, value_node(violation["value"], prefixes)))
+        elif violation["constraint"] != "sh:minCount":
+            unnamed_value += 1
+        graph.add((result, SH.resultSeverity, SH.Violation))
+        graph.add((result, SH.sourceConstraintComponent, constraint_component(violation["constraint"])))
+    return unnamed_focus, unnamed_value
+
+
+def value_node(obj: dict, prefixes: dict[str, str]) -> URIRef | Literal:
+    """The inverse of validate_examples.value_object."""
+    if "@id" in obj:
+        return URIRef(expand_iri(obj["@id"], prefixes))
+    if "@language" in obj:
+        return Literal(obj["@value"], lang=obj["@language"])
+    if "@type" in obj:
+        return Literal(obj["@value"], datatype=URIRef(expand_iri(obj["@type"], prefixes)))
+    return Literal(obj["@value"])
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument(
         "--out",
         type=Path,
         required=True,
-        help="the publishable ontology tree to add the TriG examples to (build_ontology.py --out)",
+        help="the publishable ontology tree to add the TriG examples and tests to (build_ontology.py --out)",
     )
     args = parser.parse_args()
     # Invalid examples carry deliberately ill-typed literals ("11/08/2026" as an
@@ -133,11 +318,11 @@ def main() -> int:
 
     try:
         print(f"converting examples from {EXAMPLES.relative_to(REPO_ROOT)}")
-        written = build(args.out.resolve())
+        examples, tests = build(args.out.resolve())
     except BuildError as exc:
         print(f"\nerror: {exc}", file=sys.stderr)
         return 1
-    print(f"{len(written)} TriG examples -> {args.out}")
+    print(f"{len(examples)} TriG examples and {len(tests)} test manifests -> {args.out}")
     return 0
 
 

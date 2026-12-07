@@ -44,11 +44,25 @@ For each invalid file, list the errors it should produce:
     {
       "focus": "ActualPlacement",
       "path": "totalWeeklyCost",
-      "constraint": "sh:minInclusive"
+      "constraint": "sh:minInclusive",
+      "focusNode": "ex:INVALID-004/actual",
+      "resultPath": "pl:totalWeeklyCost",
+      "value": { "@value": "50", "@type": "xsd:decimal" }
     }
   ]
 }
 ```
+
+| Field | What it is |
+| --- | --- |
+| `focus` | The type of the record part that failed |
+| `path` | The field that failed, as the record writes it |
+| `constraint` | The rule that failed, e.g. `sh:minCount` |
+| `focusNode` | The failing part's IRI. Left out when it has no `@id` |
+| `resultPath` | The field's IRI |
+| `value` | The failing value: `{"@id": …}` for a code, `{"@value": …}` for text, numbers and dates. Left out when there is no value, as for a missing field |
+
+IRIs are shortened with the module context's prefixes. The last three fields are what the published test manifests (`tests/*.trig` in the ontology repository) are built from.
 
 You don't need to write this by hand. Run the script with `--update`, then check the changes look right.
 

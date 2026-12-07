@@ -3,97 +3,141 @@
     {
       "focus": "QocConcernDetail",
       "path": "concernType",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "resultPath": "ref:qocConcernType",
+      "value": {
+        "@id": "qcon:adult.neglect"
+      }
     }
   ],
   "invalid-qoc-missing-service.jsonld": [
     {
       "focus": "QualityOfCareConcern",
       "path": "service",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "https://example.org/concerns/QOC-INVALID-002",
+      "resultPath": "ref:qocService"
     }
   ],
   "invalid-referral-bad-concern-code.jsonld": [
     {
       "focus": "ConcernDetail",
       "path": "concernType",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "resultPath": "ref:concernType",
+      "value": {
+        "@id": "con:child.contextualRisk"
+      }
     }
   ],
   "invalid-referral-bad-question-category.jsonld": [
     {
       "focus": "ReferralAssessmentQuestion",
       "path": "category",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "resultPath": "ref:category",
+      "value": {
+        "@id": "rqc:PATHWAY"
+      }
     }
   ],
   "invalid-referral-missing-awareness.jsonld": [
     {
       "focus": "IntakePerson",
       "path": "isAwareOfReferral",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "resultPath": "ref:isAwareOfReferral"
     }
   ],
   "invalid-referral-missing-subject.jsonld": [
     {
       "focus": "Referral",
       "path": "subject",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "https://example.org/referrals/REF-INVALID-001",
+      "resultPath": "ref:subject"
     }
   ],
   "invalid-referral-professional-id-missing-value.jsonld": [
     {
       "focus": "Identifier",
       "path": "value",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "resultPath": "ref:value"
     }
   ],
   "invalid-referral.jsonld": [
     {
       "focus": "PersonalNetworkMember",
       "path": "person",
-      "constraint": "sh:class"
+      "constraint": "sh:class",
+      "resultPath": "ref:networkPerson"
     },
     {
       "focus": "Referral",
       "path": "dateCompleted",
-      "constraint": "sh:datatype"
+      "constraint": "sh:datatype",
+      "focusNode": "https://example.org/referrals/REF-2026-001",
+      "resultPath": "ref:dateCompleted",
+      "value": {
+        "@value": "14/10/2026",
+        "@type": "xsd:dateTime"
+      }
     },
     {
       "focus": "Referral",
       "path": "recipient",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "https://example.org/referrals/REF-2026-001",
+      "resultPath": "ref:recipient"
     },
     {
       "focus": "Referral",
       "path": "subject",
-      "constraint": "sh:class"
+      "constraint": "sh:class",
+      "focusNode": "https://example.org/referrals/REF-2026-001",
+      "resultPath": "ref:subject"
     },
     {
       "focus": "ReferrerDetails",
       "path": "referrerType",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "resultPath": "ref:referrerType",
+      "value": {
+        "@id": "rft:Teacher"
+      }
     }
   ],
   "invalid-request-bad-record-relationship.jsonld": [
     {
       "focus": "LinkedRecord",
       "path": "recordRelationship",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "resultPath": "ref:recordRelationship",
+      "value": {
+        "@id": "rr:triggeredBy"
+      }
     }
   ],
   "invalid-request-missing-purpose.jsonld": [
     {
       "focus": "Request",
       "path": "purpose",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "https://example.org/requests/REQ-INVALID-001",
+      "resultPath": "ref:purpose"
     }
   ],
   "invalid-response-bad-status.jsonld": [
     {
       "focus": "Response",
       "path": "status",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "focusNode": "https://example.org/responses/RES-INVALID-001",
+      "resultPath": "ref:responseStatus",
+      "value": {
+        "@id": "rs:rejected"
+      }
     }
   ]
 }

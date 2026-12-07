@@ -3,87 +3,131 @@
     {
       "focus": "ServiceEpisode",
       "path": "outcome",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "focusNode": "ex:ep-bad-outcome",
+      "resultPath": "sg:episodeOutcome",
+      "value": {
+        "@id": "eo:not-a-real-outcome"
+      }
     }
   ],
   "invalid-episode-bad-record-relationship.jsonld": [
     {
       "focus": "LinkedRecord",
       "path": "recordRelationship",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "resultPath": "sg:recordRelationship",
+      "value": {
+        "@id": "rr:trigger"
+      }
     }
   ],
   "invalid-episode-missing-subjectPerson.jsonld": [
     {
       "focus": "ServiceEpisode",
       "path": "subjectPerson",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "ex:ep-no-subject",
+      "resultPath": "sg:subjectPerson"
     }
   ],
   "invalid-measurement-bad-unit.jsonld": [
     {
       "focus": "Measurement",
       "path": "unit",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "resultPath": "sg:unit",
+      "value": {
+        "@id": "mu:kilograms"
+      }
     }
   ],
   "invalid-organisation-bad-postcode.jsonld": [
     {
       "focus": "Address",
       "path": "postcode",
-      "constraint": "sh:pattern"
+      "constraint": "sh:pattern",
+      "resultPath": "sg:postcode",
+      "value": {
+        "@value": "NOT A POSTCODE"
+      }
     }
   ],
   "invalid-organisation-bad-type.jsonld": [
     {
       "focus": "Organisation",
       "path": "type",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "focusNode": "ex:org-bad-type",
+      "resultPath": "sg:organisationType",
+      "value": {
+        "@id": "oc:not-a-real-organisation-type"
+      }
     }
   ],
   "invalid-organisation-missing-name.jsonld": [
     {
       "focus": "Organisation",
       "path": "name",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "ex:org-no-name",
+      "resultPath": "sg:entityName"
     }
   ],
   "invalid-organisation-missing-relatedService.jsonld": [
     {
       "focus": "Organisation",
       "path": "relatedService",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "ex:org-no-related-service",
+      "resultPath": "sg:relatedService"
     }
   ],
   "invalid-professional-missing-name.jsonld": [
     {
       "focus": "Professional",
       "path": "name",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "ex:prf-no-name",
+      "resultPath": "sg:name"
     }
   ],
   "invalid-safeguarding.jsonld": [
     {
       "focus": "Organisation",
       "path": "type",
-      "constraint": "sh:in"
+      "constraint": "sh:in",
+      "focusNode": "ex:org-anytown-la",
+      "resultPath": "sg:organisationType",
+      "value": {
+        "@id": "oc:council"
+      }
     },
     {
       "focus": "Service",
       "path": "costFrequency",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "ex:svc-001",
+      "resultPath": "sg:costFrequency"
     },
     {
       "focus": "Timing",
       "path": "startDateTime",
-      "constraint": "sh:datatype"
+      "constraint": "sh:datatype",
+      "resultPath": "sg:startDateTime",
+      "value": {
+        "@value": "01/05/2026 09:30",
+        "@type": "xsd:dateTime"
+      }
     }
   ],
   "invalid-service-missing-costFrequency.jsonld": [
     {
       "focus": "Service",
       "path": "costFrequency",
-      "constraint": "sh:minCount"
+      "constraint": "sh:minCount",
+      "focusNode": "ex:svc-no-cost-frequency",
+      "resultPath": "sg:costFrequency"
     }
   ]
 }

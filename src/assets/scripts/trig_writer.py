@@ -56,7 +56,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 
-from rdflib import Dataset, Graph, Literal, URIRef
+from rdflib import RDF, Dataset, Graph, Literal, URIRef
 from rdflib.compare import isomorphic, to_canonical_graph
 
 PREFIX_LINE = re.compile(r"@prefix (?P<prefix>[^:\s]*): <(?P<namespace>[^>]*)> \.")
@@ -162,6 +162,9 @@ def _turtle_body(graph: Graph) -> tuple[dict[str, str], list[str]]:
         canonical.add(triple)
     for prefix, namespace in graph.namespaces():
         canonical.bind(prefix, namespace, override=True, replace=True)
+    # A graph made with bind_namespaces="none" has no rdf: prefix, and rdflib
+    # would invent "ns1:" for the rdf:first/rdf:rest of any list it writes.
+    canonical.bind("rdf", RDF, override=False)
 
     prefixes: dict[str, str] = {}
     body: list[str] = []
@@ -176,7 +179,12 @@ def _turtle_body(graph: Graph) -> tuple[dict[str, str], list[str]]:
         body.pop(0)
     while body and not body[-1]:
         body.pop()
-    return prefixes, body
+    # rdflib declares every prefix it met while walking the graph, including
+    # rdf: for a list it then writes as ( ... ) and xsd: for a plain boolean.
+    # Only those the body actually writes are kept.
+    text = "\n".join(body)
+    used = {p: ns for p, ns in prefixes.items() if re.search(rf"(?:^|[\s(\[^]){re.escape(p)}:", text)}
+    return used, body
 
 
 def _subject_label(line: str) -> str | None:
