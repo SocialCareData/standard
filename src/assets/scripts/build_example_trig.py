@@ -42,6 +42,12 @@ manifest in the style of the W3C SHACL test suite (``mf:``/``sht:``)::
   shapes validate_examples.py checks the folder against. That graph is not
   published yet; the name is the one a TriG release of the shapes will take.
 
+* **Every entry comes from expectations.json**, valid examples included: its
+  ``conforms`` becomes ``sh:conforms``, and its hand-set ``validatorExample``
+  becomes ``sct:validatorExample true|false`` on the test entry, a term of our
+  own (``https://test.socialcaredata.io/ns#``), defined in each manifest, for
+  whether the validator page offers the example.
+
 * **Expected results are converted, not recomputed.** Nothing is validated
   here: expectations.json is checked on every pull request, and records each
   violation's focus node, path, value and constraint (see
@@ -66,7 +72,7 @@ from pathlib import Path
 import yaml
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
-from rdflib.namespace import RDF, RDFS, SH
+from rdflib.namespace import RDF, RDFS, SH, XSD
 
 from build_ontology import MANIFEST, MODEL_ROOT, REPO_ROOT, BuildError
 from trig_writer import NamedGraph, TrigError, write_trig
@@ -88,7 +94,13 @@ DC = Namespace("http://purl.org/dc/terms/")
 MF = Namespace("http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#")
 # Not dereferenceable; see https://w3c.github.io/data-shapes/data-shapes-test-suite/
 SHT = Namespace("http://www.w3.org/ns/shacl-test#")
-TEST_PREFIXES = {"dc": DC, "mf": MF, "rdfs": RDFS, "sh": SH, "sht": SHT}
+# Our own test vocabulary, for what the W3C test vocabularies have no term for.
+SCT = Namespace("https://test.socialcaredata.io/ns#")
+TEST_PREFIXES = {"dc": DC, "mf": MF, "rdfs": RDFS, "sct": SCT, "sh": SH, "sht": SHT, "xsd": XSD}
+VALIDATOR_EXAMPLE_COMMENT = (
+    "Whether the test's data graph is offered as an example on the Social Care "
+    "Data validator page."
+)
 CSV_NOTE = (
     "CSV examples are not included: they are tested through their CSVW metadata "
     "by data-standard-validator."
@@ -131,11 +143,11 @@ def example_graph_iri(path: Path, version: str) -> str:
     return f"{GRAPH_BASE}{slug}/{version}"
 
 
-def graph_comment(path: Path, expectations: dict, shapes_root: Path) -> str:
+def graph_comment(path: Path, entry: dict, shapes_root: Path) -> str:
     """What the record demonstrates: conformance, or the violations it is pinned to."""
-    if path.name.startswith("valid-"):
+    if entry["conforms"]:
         return f"conforms to {folder_shapes(path.parent, shapes_root).name}"
-    violations = expectations.get(path.name) or []
+    violations = entry["violations"]
     if not violations:
         return "invalid example"
     reasons = [
@@ -145,9 +157,28 @@ def graph_comment(path: Path, expectations: dict, shapes_root: Path) -> str:
     return "fails " + "; ".join(reasons)
 
 
-def load_expectations(folder: Path) -> dict:
+def load_expectations(folder: Path) -> dict[str, dict]:
+    """The folder's expectations.json: file name -> {conforms, validatorExample, violations}."""
     expectations_file = folder / EXPECTATIONS
-    return json.loads(expectations_file.read_text(encoding="utf-8")) if expectations_file.is_file() else {}
+    if not expectations_file.is_file():
+        return {}
+    expectations = json.loads(expectations_file.read_text(encoding="utf-8"))
+    for name, entry in expectations.items():
+        if not isinstance(entry, dict) or not {"conforms", "validatorExample", "violations"} <= set(entry):
+            raise BuildError(
+                f"{expectations_file.relative_to(REPO_ROOT)}: {name} is not pinned as "
+                '{"conforms", "validatorExample", "violations"}; run validate_examples.py --update'
+            )
+    return expectations
+
+
+def expectation_for(path: Path, expectations: dict[str, dict]) -> dict:
+    """The pinned entry of one example; every example has one (validate_examples.py checks it)."""
+    entry = expectations.get(path.name)
+    if entry is None:
+        rel = path.relative_to(EXAMPLES)
+        raise BuildError(f"examples/{rel} is not in {rel.parent}/{EXPECTATIONS}; run validate_examples.py --update")
+    return entry
 
 
 def build(out_dir: Path) -> tuple[list[Path], list[Path]]:
@@ -175,7 +206,7 @@ def build_examples(out_dir: Path, folders: list[Path], version: str) -> list[Pat
             named = NamedGraph(
                 iri=example_graph_iri(path, version),
                 graph=graph,
-                comment=graph_comment(path, expectations, out_dir),
+                comment=graph_comment(path, expectation_for(path, expectations), out_dir),
             )
             dest = out_dir / "examples" / rel.with_suffix(".trig")
             header = [line.format(source=f"src/_data/model/examples/{rel}") for line in HEADER]
@@ -211,13 +242,20 @@ def build_tests(out_dir: Path, folder: Path, version: str, manifest: dict) -> Pa
     graph.add((suite, DC.subject, URIRef(f"{manifest['namespace']}{slug}")))
     if any(name.endswith(".csv") for name in expectations) or any(folder.glob("*.csv")):
         graph.add((suite, RDFS.comment, Literal(CSV_NOTE)))
+    # The one term of our own, defined where it is used.
+    graph.add((SCT.validatorExample, RDF.type, RDF.Property))
+    graph.add((SCT.validatorExample, RDFS.label, Literal("validator example")))
+    graph.add((SCT.validatorExample, RDFS.comment, Literal(VALIDATOR_EXAMPLE_COMMENT)))
+    graph.add((SCT.validatorExample, RDFS.range, XSD.boolean))
 
     entries = []
     for path in sorted(folder.glob("*.jsonld")):
+        pinned = expectation_for(path, expectations)
         entry = BNode()
         entries.append(entry)
         graph.add((entry, RDF.type, SHT.Validate))
-        graph.add((entry, RDFS.label, Literal(f"{path.name} {graph_comment(path, expectations, out_dir)}")))
+        graph.add((entry, RDFS.label, Literal(f"{path.name} {graph_comment(path, pinned, out_dir)}")))
+        graph.add((entry, SCT.validatorExample, Literal(bool(pinned["validatorExample"]))))
         action = BNode()
         graph.add((entry, MF.action, action))
         graph.add((action, SHT.dataGraph, URIRef(example_graph_iri(path, version))))
@@ -225,18 +263,15 @@ def build_tests(out_dir: Path, folder: Path, version: str, manifest: dict) -> Pa
         report = BNode()
         graph.add((entry, MF.result, report))
         graph.add((report, RDF.type, SH.ValidationReport))
-        conforms = path.name.startswith("valid-")
+        conforms = bool(pinned["conforms"])
         graph.add((report, SH.conforms, Literal(conforms)))
         graph.add((entry, MF.status, SHT.approved))
         if conforms:
             continue
 
-        pinned = expectations.get(path.name)
-        if not pinned:
-            raise BuildError(f"examples/{rel_dir}/{path.name} is not in {EXPECTATIONS}; run validate_examples.py --update")
         notes = []
         try:
-            unnamed_focus, unnamed_value = add_results(graph, report, pinned, prefixes)
+            unnamed_focus, unnamed_value = add_results(graph, report, pinned["violations"], prefixes)
         except (KeyError, ValueError) as exc:
             raise BuildError(f"examples/{rel_dir}/{EXPECTATIONS}: {path.name}: {exc}") from exc
         if unnamed_focus:

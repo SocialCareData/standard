@@ -36,22 +36,39 @@ src/_data/model/examples/
 
 ## expectations.json
 
-For each invalid file, list the errors it should produce:
+Every example file has an entry: whether it passes, whether the validator offers it, and the errors it should produce. A valid file has no errors.
 
 ```json
 {
-  "invalid-cost-out-of-range.jsonld": [
-    {
-      "focus": "ActualPlacement",
-      "path": "totalWeeklyCost",
-      "constraint": "sh:minInclusive",
-      "focusNode": "ex:INVALID-004/actual",
-      "resultPath": "pl:totalWeeklyCost",
-      "value": { "@value": "50", "@type": "xsd:decimal" }
-    }
-  ]
+  "invalid-cost-out-of-range.jsonld": {
+    "conforms": false,
+    "validatorExample": false,
+    "violations": [
+      {
+        "focus": "ActualPlacement",
+        "path": "totalWeeklyCost",
+        "constraint": "sh:minInclusive",
+        "focusNode": "ex:INVALID-004/actual",
+        "resultPath": "pl:totalWeeklyCost",
+        "value": { "@value": "50", "@type": "xsd:decimal" }
+      }
+    ]
+  },
+  "valid-placement.jsonld": {
+    "conforms": true,
+    "validatorExample": true,
+    "violations": []
+  }
 }
 ```
+
+| Field | What it is |
+| --- | --- |
+| `conforms` | `true` for a `valid-` file, `false` for an `invalid-` one |
+| `validatorExample` | `true` if the [validator page](add-to-validator.md) offers this file as an example. Set by hand |
+| `violations` | The errors the file produces: none for a valid file. For a CSV file, each has a `row`, `column` and `code` |
+
+Each JSON-LD error has:
 
 | Field | What it is |
 | --- | --- |
@@ -62,9 +79,9 @@ For each invalid file, list the errors it should produce:
 | `resultPath` | The field's IRI |
 | `value` | The failing value: `{"@id": …}` for a code, `{"@value": …}` for text, numbers and dates. Left out when there is no value, as for a missing field |
 
-IRIs are shortened with the module context's prefixes. The last three fields are what the published test manifests (`tests/*.trig` in the ontology repository) are built from.
+IRIs are shortened with the module context's prefixes. The published test manifests (`tests/*.trig` in the ontology repository) are built from these entries; `validatorExample` becomes `sct:validatorExample`.
 
-You don't need to write this by hand. Run the script with `--update`, then check the changes look right.
+You don't need to write this by hand. Run the script with `--update`, then check the changes look right. `--update` keeps each `validatorExample` as it is; that is the one field you edit yourself.
 
 ## Run the checks
 
