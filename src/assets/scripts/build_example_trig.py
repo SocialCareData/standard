@@ -33,8 +33,10 @@ manifest in the style of the W3C SHACL test suite (``mf:``/``sht:``)::
 
 * **One manifest per folder**, in the graph
   ``https://test.socialcaredata.io/<folder>/<ontology_version>``, listing an
-  ``sht:Validate`` entry per JSON-LD example: its data graph (the example's
-  graph above), its shapes graph and the expected ``sh:ValidationReport``.
+  ``sht:Validate`` entry per JSON-LD example: its ``mf:name`` (the file name
+  without ``.jsonld``, the name the validator page gives it), its data graph
+  (the example's graph above), its shapes graph and the expected
+  ``sh:ValidationReport``.
 
 * **The shapes graph** is the shapes file validate_examples.py checks the
   folder against, by the ``owl:versionIRI`` build_ontology.py gives it, named
@@ -263,6 +265,7 @@ def build_tests(out_dir: Path, folder: Path, version: str, manifest: dict) -> Pa
         entry = BNode()
         entries.append(entry)
         graph.add((entry, RDF.type, SHT.Validate))
+        graph.add((entry, MF.name, Literal(path.stem)))
         graph.add((entry, RDFS.label, Literal(f"{path.name} {graph_comment(path, pinned, out_dir)}")))
         graph.add((entry, SCT.validatorExample, Literal(bool(pinned["validatorExample"]))))
         action = BNode()
