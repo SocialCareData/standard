@@ -49,8 +49,12 @@ Here are things to keep in mind:
       https://ns.socialcaredata.io/                    owl:versionIRI .../0.1.0
       https://shapes.socialcaredata.io/                owl:versionIRI .../0.1.0
 
-  The shapes themselves are named in the flat ``https://shapes.socialcaredata.io/``
-  namespace (``shapes:PersonShape``), not in the ontology's. A shapes file does
+  The shapes themselves are named below their shapes ontology, one namespace
+  per module or profile (``https://shapes.socialcaredata.io/placements/AddressShape``),
+  not in the ontology's. Several modules generate a shape for the same class
+  (each module's AddressShape is its own copy), so in the shared TriG graph
+  only these names keep one module's shapes apart from another's: they are
+  what lets a query return the shapes of a single standard. A shapes file does
   not ``owl:imports`` its ontology, unlike volunteeringdata's shapes.trig:
   data-standard-validator refuses a shapes graph with ``owl:imports`` ("importGraph
   parameter is required"). The link runs from the ontology to its shapes only.
@@ -534,9 +538,11 @@ def describe_shapes(path: Path, ontology_path: Path, shapes: str, version: str, 
     """Name the shapes in ``path`` in the shapes namespace, and declare them a versioned ontology.
 
     gen-shacl names each shape after its class (``p:PersonShape``), in the
-    ontology's own namespace. They are renamed into SHAPES_BASE
-    (``shapes:PersonShape``) wherever they occur; a shape for one of LinkML's
-    own classes (``linkml:AnyShape``) keeps its name. The file then gets an
+    ontology's own namespace. They are renamed into ``<shapes>/``
+    (``https://shapes.socialcaredata.io/placements/PersonShape``, written
+    ``shapes:PersonShape``) wherever they occur, and so is a shape for one of
+    LinkML's own classes (``linkml:AnyShape``), which every module would
+    otherwise share. See the module docstring. The file then gets an
     ``owl:Ontology`` header like volunteeringdata's shapes.trig, with the title
     and licence of the ontology in ``ontology_path``::
 
@@ -551,21 +557,26 @@ def describe_shapes(path: Path, ontology_path: Path, shapes: str, version: str, 
     graph.parse(path, format="turtle")
     if list(graph.subjects(RDF.type, OWL.Ontology)):
         raise BuildError(f"{path.name} already declares an ontology")
+    shapes_namespace = f"{shapes}/"
     renamed: dict[URIRef, URIRef] = {}
-    for shape in set(graph.subjects(RDF.type, SH.NodeShape)):
+    for shape in sorted(set(graph.subjects(RDF.type, SH.NodeShape))):
         if not isinstance(shape, URIRef):
             raise BuildError(f"{path.name}: a shape is a blank node")
-        if str(shape).startswith(LINKML):
-            continue  # LinkML's own, e.g. linkml:AnyShape for its built-in Any class
-        if not str(shape).startswith(namespace):
+        # LinkML's own, e.g. linkml:AnyShape for its built-in Any class, or ours.
+        prefix = LINKML if str(shape).startswith(LINKML) else namespace
+        if not str(shape).startswith(prefix):
             raise BuildError(f"{path.name}: shape {shape} is not named in {namespace}")
-        renamed[shape] = URIRef(f"{SHAPES_BASE}{str(shape).removeprefix(namespace)}")
+        name = URIRef(f"{shapes_namespace}{str(shape).removeprefix(prefix)}")
+        if name in renamed.values():
+            raise BuildError(f"{path.name}: two shapes would both be named {name}")
+        renamed[shape] = name
     for s, p, o in list(graph):
         if s in renamed or o in renamed:
             graph.remove((s, p, o))
             graph.add((renamed.get(s, s), p, renamed.get(o, o)))
 
     add_shapes_header(graph, ontology_path, shapes, version)
+    graph.bind("shapes", shapes_namespace, replace=True)
     graph.serialize(destination=path, format="turtle")
 
 
@@ -752,7 +763,8 @@ def copy_aux(schemas: list[Schema], out_dir: Path) -> None:
         # the validator can fetch them by URL like anything else -
         # without them, the "Other requires free text" rules are enforced
         # nowhere. They must target the ontology's classes and properties,
-        # and name their own shapes in SHAPES_BASE like the generated ones.
+        # and name their own shapes in their module's shapes namespace
+        # (shapes_iri(key) + "/") like the generated ones.
         target = out_dir / module
         for rules in sorted((ASSETS_MODEL_ROOT / module).glob("*-rules-shape.ttl")):
             target.mkdir(parents=True, exist_ok=True)

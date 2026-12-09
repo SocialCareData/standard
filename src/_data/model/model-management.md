@@ -229,10 +229,15 @@ would apply to every person.
 | `person/person-connected-shape.ttl` | `https://shapes.socialcaredata.io/person-connected` | `…/person-connected/1.0.0` | `https://shapes.socialcaredata.io/person-connected/0.1.0` |
 
 Each module's shapes are still meant to be used on their own, as the validator
-does: validating against the shared shapes graph gives different results, because
-shapes such as `shapes:AddressShape` are defined by several modules.
+does: validating against the whole shared shapes graph gives different results,
+because several modules have shapes for the same class (each has its own
+`AddressShape`, for example), and all of them apply.
 
-The shapes are named in `https://shapes.socialcaredata.io/` (`shapes:PersonShape`).
+Each module's shapes are named below its shapes ontology, e.g.
+`https://shapes.socialcaredata.io/placements/AddressShape` (written
+`shapes:AddressShape` in `placements-standard-shape.ttl`). That keeps each
+module's copy separate in the shared graph, so one standard's shapes can be
+queried out of it.
 A shapes file does not `owl:imports` its ontology, because data-standard-validator
 refuses shapes that do (`social-care-shape.ttl`, which only imports, is the
 exception: the validator is never pointed at it). Each ontology points to its
