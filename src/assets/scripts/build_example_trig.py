@@ -36,11 +36,14 @@ manifest in the style of the W3C SHACL test suite (``mf:``/``sht:``)::
   ``sht:Validate`` entry per JSON-LD example: its data graph (the example's
   graph above), its shapes graph and the expected ``sh:ValidationReport``.
 
-* **The shapes graph** is named
-  ``https://shapes.socialcaredata.io/<shape file stem>/<ontology_version>``,
-  e.g. ``.../person-connected/0.1.0`` for person-connected-shape.ttl - the
-  shapes validate_examples.py checks the folder against. That graph is not
-  published yet; the name is the one a TriG release of the shapes will take.
+* **The shapes graph** is the shapes file validate_examples.py checks the
+  folder against, by the ``owl:versionIRI`` build_ontology.py gives it, named
+  by the module or profile and its pinned version, e.g.
+  ``https://shapes.socialcaredata.io/placements/2.0.0`` for
+  placements-standard-shape.ttl. It is not the name of a TriG graph: the
+  published TriG puts all the release's shapes in one graph, and validating
+  against all of them at once gives different results. Each ontology links back to its manifest
+  with ``prof:hasResource`` / ``role:validation``.
 
 * **Every entry comes from expectations.json**, valid examples included: its
   ``conforms`` becomes ``sh:conforms``, and its hand-set ``validatorExample``
@@ -65,7 +68,6 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import re
 import sys
 from pathlib import Path
 
@@ -74,7 +76,18 @@ from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import RDF, RDFS, SH, XSD
 
-from build_ontology import MANIFEST, MODEL_ROOT, REPO_ROOT, BuildError
+from build_ontology import (
+    MANIFEST,
+    MODEL_ROOT,
+    IRI_SEGMENT,
+    REPO_ROOT,
+    TEST_BASE,
+    BuildError,
+    shapes_iri,
+    test_iri,
+    test_suites,
+    version_iri,
+)
 from trig_writer import NamedGraph, TrigError, write_trig
 from validate_examples import (
     EXAMPLES,
@@ -88,14 +101,12 @@ from validate_examples import (
 )
 
 GRAPH_BASE = "https://example.socialcaredata.io/"
-TEST_BASE = "https://test.socialcaredata.io/"
-SHAPES_BASE = "https://shapes.socialcaredata.io/"
 DC = Namespace("http://purl.org/dc/terms/")
 MF = Namespace("http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#")
 # Not dereferenceable; see https://w3c.github.io/data-shapes/data-shapes-test-suite/
 SHT = Namespace("http://www.w3.org/ns/shacl-test#")
 # Our own test vocabulary, for what the W3C test vocabularies have no term for.
-SCT = Namespace("https://test.socialcaredata.io/ns#")
+SCT = Namespace(f"{TEST_BASE}ns#")
 TEST_PREFIXES = {"dc": DC, "mf": MF, "rdfs": RDFS, "sct": SCT, "sh": SH, "sht": SHT, "xsd": XSD}
 VALIDATOR_EXAMPLE_COMMENT = (
     "Whether the test's data graph is offered as an example on the Social Care "
@@ -110,8 +121,6 @@ HEADER = [
     "",
     "Generated from {source} in SocialCareData/standard by build_example_trig.py - do not edit.",
 ]
-# A path segment of the graph IRI must need no escaping.
-IRI_SEGMENT = re.compile(r"[A-Za-z0-9._~-]+")
 
 
 def example_context(path: Path) -> dict:
@@ -187,7 +196,7 @@ def build(out_dir: Path) -> tuple[list[Path], list[Path]]:
     version = str(manifest["ontology_version"])
     if not IRI_SEGMENT.fullmatch(version):
         raise BuildError(f"ontology_version {version!r} cannot be used as an IRI path segment")
-    folders = sorted({p.parent for p in EXAMPLES.rglob("*.jsonld")})
+    folders = list(test_suites().values())
     examples = build_examples(out_dir, folders, version)
     tests = [build_tests(out_dir, folder, version, manifest) for folder in folders]
     return examples, tests
@@ -227,8 +236,8 @@ def build_tests(out_dir: Path, folder: Path, version: str, manifest: dict) -> Pa
         raise BuildError(f"examples/{rel_dir}: {slug!r} is not a module or profile pinned in manifest.yaml")
     expectations = load_expectations(folder)
     prefixes = context_prefixes(module_context(rel_dir.parts[0]))
-    shapes = folder_shapes(folder, out_dir)
-    shapes_graph = URIRef(f"{SHAPES_BASE}{shapes.name.removesuffix('-shape.ttl')}/{version}")
+    folder_shapes(folder, out_dir)  # fails early if the folder has no published shapes
+    shapes_graph = URIRef(version_iri(shapes_iri(slug), str(pins[slug])))
 
     graph = Graph(bind_namespaces="none")
     for prefix, namespace in prefixes.items():
@@ -236,7 +245,7 @@ def build_tests(out_dir: Path, folder: Path, version: str, manifest: dict) -> Pa
     for prefix, namespace in TEST_PREFIXES.items():
         graph.bind(prefix, namespace, override=True, replace=True)
 
-    suite = URIRef(f"{TEST_BASE}{slug}")
+    suite = URIRef(test_iri(slug))
     graph.add((suite, RDF.type, MF.Manifest))
     graph.add((suite, RDFS.label, Literal(f"SHACL tests for the {slug} examples")))
     graph.add((suite, DC.subject, URIRef(f"{manifest['namespace']}{slug}")))
@@ -296,7 +305,7 @@ def build_tests(out_dir: Path, folder: Path, version: str, manifest: dict) -> Pa
     try:
         write_trig(
             dest,
-            [NamedGraph(iri=f"{TEST_BASE}{slug}/{version}", graph=graph, comment=f"SHACL tests for the {slug} examples")],
+            [NamedGraph(iri=version_iri(test_iri(slug), version), graph=graph, comment=f"SHACL tests for the {slug} examples")],
             header=[line.format(source=source) for line in HEADER],
         )
     except TrigError as exc:

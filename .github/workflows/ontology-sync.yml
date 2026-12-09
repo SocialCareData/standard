@@ -44,12 +44,15 @@ jobs:
       - name: Install LinkML
         run: pip install -r src/assets/scripts/requirements.txt
 
+      # Also writes <name>.trig beside each ontology and shapes <name>.ttl: the
+      # same triples, in a graph named by the file's owl:versionIRI.
       - name: Generate ontology and shapes
         timeout-minutes: 15
         run: python src/assets/scripts/build_ontology.py --out "$RUNNER_TEMP/ontology"
 
-      # These two add to the tree build_ontology.py wrote (which it wipes
-      # first), for the same manifest-pinned schemas, so they must run after it.
+      # The steps below add to the tree build_ontology.py wrote (which it
+      # wipes first), for the same manifest-pinned schemas, so they must run
+      # after it.
       - name: Generate JSON Schema
         timeout-minutes: 10
         run: python src/assets/scripts/build_json_schema.py --out "$RUNNER_TEMP/ontology"
