@@ -941,8 +941,8 @@
       "@id": "ref:aboutMe",
       "@type": "@id"
     },
-    "accuracyIndicator": {
-      "@id": "ref:accuracyIndicator",
+    "accuracyIndicatorCode": {
+      "@id": "ref:accuracyIndicatorCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/date-accuracy-indicator-code#"
