@@ -94,6 +94,10 @@ test('resolveOptions builds a taxonomy link title, anchor and all labels', () =>
   const opts = resolveOptions(sampleModel(), 'UrgencyEnum')
   assert.equal(opts.title, 'Urgency Taxonomy')
   assert.equal(opts.anchor, 'urgency-taxonomy')
+  assert.deepEqual(opts.sections, [
+    { title: 'Urgency Taxonomy', anchor: 'urgency-taxonomy' },
+    { title: 'Urgency Vocabulary', anchor: 'urgency-vocabulary' }
+  ])
   assert.deepEqual(opts.labels, ['Today', 'Soon', 'Later', 'Never'])
 })
 
