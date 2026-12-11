@@ -18,6 +18,8 @@ editors:
     organisation: Social Finance
   - name: Huseyin Kir
     organisation: Open Data Institute
+  - name: Matthieu Bosquet
+    organisation: Open Data Institute
 other_formats:
   - label: Table view
     url: /PUB01_person_standard_table
