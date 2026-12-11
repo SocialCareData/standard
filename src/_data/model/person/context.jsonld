@@ -53,13 +53,6 @@
       "@id": "p:aboutMe",
       "@type": "@id"
     },
-    "accuracyIndicatorCode": {
-      "@id": "p:accuracyIndicatorCode",
-      "@type": "@vocab",
-      "@context": {
-        "@vocab": "https://ns.socialcaredata.io/date-accuracy-indicator-code#"
-      }
-    },
     "address": {
       "@id": "p:address",
       "@type": "@id",
@@ -105,6 +98,13 @@
     "date": {
       "@id": "p:date",
       "@type": "xsd:date"
+    },
+    "dateAccuracyIndicatorCode": {
+      "@id": "p:dateAccuracyIndicatorCode",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "https://ns.socialcaredata.io/date-accuracy-indicator-code#"
+      }
     },
     "dateOfBirth": {
       "@id": "p:dateOfBirth",
