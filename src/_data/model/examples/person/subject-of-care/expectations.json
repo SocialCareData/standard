@@ -2,7 +2,7 @@
   "invalid-bad-accuracy-indicator.jsonld": [
     {
       "focus": "PartialDate",
-      "path": "accuracyIndicatorCode",
+      "path": "dateAccuracyIndicatorCode",
       "constraint": "sh:in"
     }
   ],
