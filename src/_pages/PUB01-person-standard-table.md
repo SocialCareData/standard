@@ -71,6 +71,10 @@ data_model: src/_data/model/person/person-subject-of-care.yaml
 
 {% schema_table page.data_model ethnicityCode %}
 
+### Date Accuracy Indicator Code Taxonomy
+
+{% schema_table page.data_model accuracyIndicator %}
+
 ### Person Relationship Code Taxonomy
 
 {% schema_table page.data_model personRelationshipCode %}

@@ -941,7 +941,13 @@
       "@id": "ref:aboutMe",
       "@type": "@id"
     },
-    "accuracyIndicator": "ref:accuracyIndicator",
+    "accuracyIndicator": {
+      "@id": "ref:accuracyIndicator",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "https://ns.socialcaredata.io/date-accuracy-indicator-code#"
+      }
+    },
     "active": {
       "@id": "ref:active",
       "@type": "xsd:boolean"

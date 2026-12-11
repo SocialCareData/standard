@@ -3,7 +3,7 @@
     {
       "focus": "PartialDate",
       "path": "accuracyIndicator",
-      "constraint": "sh:pattern"
+      "constraint": "sh:in"
     }
   ],
   "invalid-bad-gender.jsonld": [

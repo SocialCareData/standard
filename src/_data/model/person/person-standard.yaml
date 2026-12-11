@@ -26,6 +26,7 @@ prefixes:
   psc: https://ns.socialcaredata.io/phenotypic-sex-code#
   ec: https://ns.socialcaredata.io/ethnicity-code#
   prc: https://ns.socialcaredata.io/person-relationship-code#
+  daic: https://ns.socialcaredata.io/date-accuracy-indicator-code#
   skos: http://www.w3.org/2004/02/skos/core#
   dct: http://purl.org/dc/terms/
   xsd: http://www.w3.org/2001/XMLSchema#
@@ -228,15 +229,12 @@ slots:
     description: ISO 8601-formatted date (YYYY-MM-DD).
   accuracyIndicator:
     slot_uri: p:accuracyIndicator
-    range: string
+    range: DateAccuracyIndicatorCode
     required: false
     multivalued: false
-    pattern: "^[AEU]{3}$"
     description: >-
-      A three-character code in day-month-year order indicating which parts of
-      the date are accurate (A), estimated (E), or unknown (U).
-    annotations:
-      sh:message: "Use three letters, each one A, E or U - for example `AEU`."
+      A three-letter code in day-month-year order indicating which parts of the
+      date are accurate (A), estimated (E), or unknown (U).
 
   aboutMe:
     slot_uri: p:aboutMe
@@ -411,6 +409,57 @@ enums:
       "-8":
         title: "Does not apply (Students and schoolchildren living away during term-time)"
         meaning: ec:DoesNotApply
+
+  DateAccuracyIndicatorCode:
+    enum_uri: p:date-accuracy-indicator-code
+    title: Date Accuracy Indicator Code
+    description: >-
+      How accurate each part of a date is, as three letters in day-month-year
+      order: A (accurate), E (estimated) or U (unknown). A part is never more
+      accurate than the parts to its right, so an accurate day implies an
+      accurate month and year. Aligned with the FHIR date-accuracy-indicator
+      extension pattern.
+    permissible_values:
+      AAA:
+        title: "AAA"
+        meaning: daic:AAA
+        description: "Accurate day, month and year."
+      EAA:
+        title: "EAA"
+        meaning: daic:EAA
+        description: "Estimated day, accurate month and year."
+      EEA:
+        title: "EEA"
+        meaning: daic:EEA
+        description: "Estimated day and month, accurate year."
+      EEE:
+        title: "EEE"
+        meaning: daic:EEE
+        description: "Estimated day, month and year."
+      UAA:
+        title: "UAA"
+        meaning: daic:UAA
+        description: "Unknown day, accurate month and year."
+      UEA:
+        title: "UEA"
+        meaning: daic:UEA
+        description: "Unknown day, estimated month, accurate year."
+      UEE:
+        title: "UEE"
+        meaning: daic:UEE
+        description: "Unknown day, estimated month and year."
+      UUA:
+        title: "UUA"
+        meaning: daic:UUA
+        description: "Unknown day and month, accurate year."
+      UUE:
+        title: "UUE"
+        meaning: daic:UUE
+        description: "Unknown day and month, estimated year."
+      UUU:
+        title: "UUU"
+        meaning: daic:UUU
+        description: "Unknown day, month and year."
 
   PersonRelationshipCode:
     enum_uri: p:person-relationship-code

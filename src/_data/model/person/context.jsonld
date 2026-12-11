@@ -53,7 +53,13 @@
       "@id": "p:aboutMe",
       "@type": "@id"
     },
-    "accuracyIndicator": "p:accuracyIndicator",
+    "accuracyIndicator": {
+      "@id": "p:accuracyIndicator",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "https://ns.socialcaredata.io/date-accuracy-indicator-code#"
+      }
+    },
     "address": {
       "@id": "p:address",
       "@type": "@id",
