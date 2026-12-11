@@ -1,6 +1,7 @@
 # Toolchain for scripts/build_ontology.py, scripts/build_json_schema.py,
-# scripts/build_er_diagrams.py and scripts/validate_examples.py — generating the
-# OWL, SHACL, JSON Schema and ER diagram artifacts published to
+# scripts/build_er_diagrams.py, scripts/build_example_trig.py and
+# scripts/validate_examples.py — generating the OWL, SHACL, JSON Schema, ER
+# diagram and TriG example artifacts published to
 # https://github.com/SocialCareData/ontology, and checking the examples against them.
 #
 # These are pinned rather than floated on purpose. LinkML's generators change

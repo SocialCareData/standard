@@ -68,9 +68,10 @@ IMPORTMAP = {
 XSD = "http://www.w3.org/2001/XMLSchema#"
 LINKML = "https://w3id.org/linkml/"
 # Example records name themselves ex:<id>. The prefix is defined here rather than
-# in the schemas so that example.org never leaks into the published ontology.
-EXAMPLE_BASE = "https://example.org/{module}/"
-EXAMPLE_BASE_OVERRIDES = {"placements": "https://example.org/placement/"}
+# in the schemas so that example IRIs never leak into the published ontology.
+# Every module shares one base, so ex: means the same thing in each module
+# context and in the release-wide context.jsonld that lists them all.
+EXAMPLE_BASE = "https://id.example.org/"
 # Datatypes that need no coercion: a JSON string already is an xsd:string literal.
 UNCOERCED = {XSD + "string", LINKML + "DateOrDatetime"}
 IRI_TYPES = {XSD + "anyURI"}
@@ -266,7 +267,7 @@ def build_context(schema_path: Path, module: str) -> dict:
     used = {p for p in iri.used if f'"{p}:' in json.dumps(body)}
     default_prefix = sv.schema.default_prefix
     prefixes = {p: iri.used[p] for p in sorted(used, key=lambda p: (p != default_prefix, p))}
-    prefixes["ex"] = EXAMPLE_BASE_OVERRIDES.get(module, EXAMPLE_BASE.format(module=module))
+    prefixes["ex"] = EXAMPLE_BASE
     return {"@context": {**prefixes, **body}}
 
 

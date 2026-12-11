@@ -28,6 +28,8 @@ config:
 | `context` | The module's `context.jsonld` in the ontology repository |
 | `examples` | The `valid-*` example files in this repository. Users can load them with one click. |
 
+Then mark the same files in their folder's [`expectations.json`](examples.md#expectationsjson) with `"validatorExample": true`, so the published tests record which examples the validator offers.
+
 For a standard with profiles, add one entry per profile, as Person does.
 
 ## Check it
