@@ -1,6 +1,7 @@
 'use strict'
 
 const { datatypeLabel, cardinality } = require('./format')
+const { optionsLink } = require('./model')
 
 const COLUMNS = ['Field name', 'Cardinality', 'Data Type', 'Description', 'Options']
 const VOCAB_COLUMNS = ['Code', 'Label', 'Definition']
@@ -92,13 +93,13 @@ function normalizeOptionsLimit (limit) {
  */
 function optionsCell (row, availableAnchors, optionsLimit = DEFAULT_OPTIONS_LIMIT, explainBoolean = false) {
   if (!row.options) return explainBoolean && isBooleanRow(row) ? BOOLEAN_OPTIONS.join(', ') : ''
-  const { title, anchor, labels } = row.options
-  const linked = !availableAnchors || availableAnchors.has(anchor)
-  if (linked) {
+  const { labels } = row.options
+  const link = optionsLink(row.options, availableAnchors)
+  if (link) {
     const limit = normalizeOptionsLimit(optionsLimit)
     const examples = labels.slice(0, limit)
     const tail = labels.length > examples.length ? ' …' : ''
-    return `[${title}](#${anchor}): ${examples.join(', ')}${tail}`
+    return `[${link.title}](#${link.anchor}): ${examples.join(', ')}${tail}`
   }
   return labels.join(', ')
 }

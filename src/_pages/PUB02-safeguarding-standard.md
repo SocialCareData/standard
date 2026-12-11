@@ -254,7 +254,7 @@ An individual acting in a formal role within an organisation who has responsibil
     "familyName": ["Doe"],
     "givenName": ["Jane", "Elizabeth"],
     "preferredName": "Janie",
-    "use": "official"
+    "nameUseCode": "official"
   },
   "role": ["Social Worker", "Team Lead - Referral & Assessment"],
   "workingStatus": true,

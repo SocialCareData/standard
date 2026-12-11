@@ -16,7 +16,7 @@ const { slugify } = require('./format')
 /**
  * Turns the LinkML model into the semantic rows the renderer needs:
  *   - {@link extractProperties} — the ordered property rows of a class;
- *   - {@link resolveOptions} — the taxonomy link + labels for an enum-ranged
+ *   - {@link resolveOptions} — the section link + labels for an enum-ranged
  *     (controlled-vocabulary) property's "Options" column;
  *   - {@link resolveVocabulary} — the Code / Description rows for an enum's
  *     collapsible vocabulary table, with any parent/child hierarchy the codes
@@ -66,24 +66,45 @@ function extractProperties (model, className) {
 // Controlled-vocabulary (enum) resolution
 // ---------------------------------------------------------------------------
 
-/** Append " Taxonomy" to an enum title unless it already ends in taxonomy/vocabulary. */
-function taxonomyTitle (rawTitle) {
-  return /(taxonomy|vocabulary)$/i.test(rawTitle) ? rawTitle : `${rawTitle} Taxonomy`
+// A page names an enum's section "<title> Taxonomy" or "<title> Vocabulary".
+const SECTION_SUFFIXES = ['Taxonomy', 'Vocabulary']
+
+/**
+ * The headings an enum's section may have on a page, preferred first: the
+ * title with " Taxonomy" or " Vocabulary" appended, or the title alone when it
+ * already ends in either word.
+ */
+function sectionTitles (rawTitle) {
+  if (/(taxonomy|vocabulary)$/i.test(rawTitle)) return [rawTitle]
+  return SECTION_SUFFIXES.map(suffix => `${rawTitle} ${suffix}`)
 }
 
 /**
- * Resolve an enum into the pieces the "Options" column needs: the taxonomy
- * title + anchor and the full list of value labels (permissible-value titles).
+ * Resolve an enum into the pieces the "Options" column needs: the section
+ * title + anchor to link to and the full list of value labels
+ * (permissible-value titles). `sections` lists every heading the section may
+ * have; `title` and `anchor` are the first, used when the page's headings are
+ * unknown. See {@link optionsLink}.
  *
- * @returns {{title,anchor,labels:string[]}}
+ * @returns {{title,anchor,sections:{title,anchor}[],labels:string[]}}
  */
 function resolveOptions (model, enumName) {
-  const title = taxonomyTitle(enumTitle(model, enumName))
+  const sections = sectionTitles(enumTitle(model, enumName)).map(title => ({ title, anchor: slugify(title) }))
   return {
-    title,
-    anchor: slugify(title),
+    ...sections[0],
+    sections,
     labels: permissibleValues(model, enumName).map(pv => pv.title)
   }
+}
+
+/**
+ * The section an "Options" cell links to: the first of `options.sections`
+ * whose anchor is on the page, or the preferred one when the page's anchors
+ * are unknown (`availableAnchors` undefined). Null when the page has none.
+ */
+function optionsLink (options, availableAnchors) {
+  if (!availableAnchors) return options.sections[0]
+  return options.sections.find(s => availableAnchors.has(s.anchor)) || null
 }
 
 // ---------------------------------------------------------------------------
@@ -189,6 +210,7 @@ function findVocabularyEnum (model, entity) {
 module.exports = {
   extractProperties,
   resolveOptions,
+  optionsLink,
   resolveVocabulary,
   findVocabularyEnum,
   addHierarchy,

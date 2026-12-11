@@ -64,6 +64,10 @@ test('renderMarkdown produces a header + separator + rows', () => {
 const OPTIONS = {
   title: 'Urgency Taxonomy',
   anchor: 'urgency-taxonomy',
+  sections: [
+    { title: 'Urgency Taxonomy', anchor: 'urgency-taxonomy' },
+    { title: 'Urgency Vocabulary', anchor: 'urgency-vocabulary' }
+  ],
   labels: ['Today', 'Soon', 'Later', 'Never']
 }
 
@@ -80,6 +84,16 @@ test('optionsCell lists ALL values when the section is absent from the page', ()
 test('optionsCell links when page context is unknown (no anchor set)', () => {
   assert.match(optionsCell({ options: OPTIONS }), /^\[Urgency Taxonomy\]\(#urgency-taxonomy\):/)
   assert.match(optionsCell({ options: OPTIONS }, null), /^\[Urgency Taxonomy\]/)
+})
+
+test('optionsCell links to a vocabulary section when the page names it that way', () => {
+  const cell = optionsCell({ options: OPTIONS }, new Set(['urgency-vocabulary']))
+  assert.equal(cell, '[Urgency Vocabulary](#urgency-vocabulary): Today, Soon, Later …')
+})
+
+test('optionsCell prefers the taxonomy section when the page has both', () => {
+  const cell = optionsCell({ options: OPTIONS }, new Set(['urgency-vocabulary', 'urgency-taxonomy']))
+  assert.match(cell, /^\[Urgency Taxonomy\]\(#urgency-taxonomy\):/)
 })
 
 test('optionsCell is empty for a non-vocabulary property', () => {

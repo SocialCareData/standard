@@ -49,28 +49,32 @@ data_model: src/_data/model/person/person-subject-of-care.yaml
 
 {% schema_table page.data_model Language %}
 
-## Taxonomies
+## Vocabularies
 
-### Name Use Code Taxonomy
+### Name Use Code Vocabulary
 
-{% schema_table page.data_model nameUse %}
+{% schema_table page.data_model nameUseCode %}
 
-### Address Use Code Taxonomy
+### Address Use Code Vocabulary
 
-{% schema_table page.data_model addressUse %}
+{% schema_table page.data_model addressUseCode %}
 
-### Gender Code Taxonomy
+### Gender Code Vocabulary
 
 {% schema_table page.data_model genderCode %}
 
-### Phenotypic Sex Code Taxonomy
+### Phenotypic Sex Code Vocabulary
 
-{% schema_table page.data_model sexCode %}
+{% schema_table page.data_model phenotypicSexCode %}
 
-### Ethnicity Code Taxonomy
+### Ethnicity Code Vocabulary
 
 {% schema_table page.data_model ethnicityCode %}
 
-### Person Relationship Code Taxonomy
+### Date Accuracy Indicator Code Vocabulary
 
-{% schema_table page.data_model relationship %}
+{% schema_table page.data_model accuracyIndicator %}
+
+### Person Relationship Code Vocabulary
+
+{% schema_table page.data_model personRelationshipCode %}

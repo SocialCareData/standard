@@ -40,7 +40,7 @@ a **profile** file (never the core), so `Person` carries a concrete cardinality.
 | `address` | 1..* | 0..* |
 | `contact` | 0..* | 0..1 |
 | `genderCode` | 1..1 | 0..1 |
-| `sexCode` | 0..1 | 0..1 |
+| `phenotypicSexCode` | 0..1 | 0..1 |
 | `ethnicityCode` | 1..1 | 0..1 |
 | `relatedPerson` | 0..* | 0..1 |
 | `primaryContactProfessional` | 0..* | 0..* |
