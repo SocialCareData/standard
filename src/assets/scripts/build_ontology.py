@@ -106,7 +106,7 @@ import yaml
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.compare import to_canonical_graph
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, SH
 from trig_writer import NamedGraph, TrigError, write_trig
 
 # src/assets/scripts/build_ontology.py -> repo root is four levels up.
@@ -335,7 +335,7 @@ def sort_ignored_properties(graph: Graph) -> None:
         sorted_head = BNode()
         Collection(graph, sorted_head, items)
         graph.add((owner, SH.ignoredProperties, sorted_head))
-        
+
 def concept_scheme_enums(schemas: list[Schema]) -> set[str]:
     """Names of the enums whose ``implements`` lists ``skos:ConceptScheme``.
 
