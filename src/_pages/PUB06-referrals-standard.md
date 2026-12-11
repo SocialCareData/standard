@@ -8,7 +8,7 @@ tags:
   - Joined Up Care
   - Publication
 reference: PUB06
-status: draft
+status: alpha
 data_model: src/_data/model/referrals/referrals-standard.yaml
 related:
   - /PUB01_person_standard

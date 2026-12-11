@@ -8,7 +8,7 @@ tags:
   - Joined Up Care
   - Publication
 reference: PUB05
-status: draft
+status: alpha
 data_model: src/_data/model/assessments-and-plans/assessments-and-plans-standard.yaml
 editors:
   - name: Neil Majithia

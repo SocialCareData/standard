@@ -9,7 +9,7 @@ tags:
   - Publication
 reference: PUB00
 version: latest
-status: draft
+status: beta
 data_model: src/_data/model/placements/placements-standard.yaml
 editors:
   - name: Ivjyot S. Oberoi
