@@ -9,7 +9,7 @@
         "constraint": "sh:in",
         "resultPath": "p:dateAccuracyIndicatorCode",
         "value": {
-          "@value": "ABC"
+          "@value": "p:date-accuracy-indicator-code#AUA"
         }
       }
     ]
