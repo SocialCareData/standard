@@ -73,7 +73,7 @@ data_model: src/_data/model/person/person-subject-of-care.yaml
 
 ### Date Accuracy Indicator Code Vocabulary
 
-{% schema_table page.data_model accuracyIndicator %}
+{% schema_table page.data_model accuracyIndicatorCode %}
 
 ### Person Relationship Code Vocabulary
 

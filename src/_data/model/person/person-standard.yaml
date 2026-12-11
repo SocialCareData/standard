@@ -95,7 +95,7 @@ classes:
       an accuracy indicator. Used for dates of birth and dates of death.
     slots:
       - date
-      - accuracyIndicator
+      - accuracyIndicatorCode
 
   Communication:
     class_uri: p:Communication
@@ -228,8 +228,8 @@ slots:
     required: true
     multivalued: false
     description: ISO 8601-formatted date (YYYY-MM-DD).
-  accuracyIndicator:
-    slot_uri: p:accuracyIndicator
+  accuracyIndicatorCode:
+    slot_uri: p:accuracyIndicatorCode
     range: DateAccuracyIndicatorCode
     required: false
     multivalued: false
