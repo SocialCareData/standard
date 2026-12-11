@@ -46,7 +46,7 @@ classes:
       - familyName
       - givenName
       - preferredName
-      - nameUse
+      - nameUseCode
 
   Address:
     class_uri: sc:Address
@@ -60,7 +60,7 @@ classes:
       - postcode
       - UPRN
       - USRN
-      - addressUse
+      - addressUseCode
 
   Contact:
     class_uri: sc:Contact
@@ -144,9 +144,8 @@ slots:
     description: >-
       Any preferred given or middle name used by the person - for example, "Joe"
       where their legal first name is "Joseph".
-  nameUse:
-    slot_uri: sc:use
-    title: use
+  nameUseCode:
+    slot_uri: sc:nameUseCode
     range: NameUseCode
     required: false
     multivalued: false
@@ -192,9 +191,8 @@ slots:
     required: false
     multivalued: false
     description: Unique Street Reference Number of the address.
-  addressUse:
-    slot_uri: sc:use
-    title: use
+  addressUseCode:
+    slot_uri: sc:addressUseCode
     range: AddressUseCode
     required: false
     multivalued: false

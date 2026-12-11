@@ -95,7 +95,7 @@ Describes a class's slots, in declared order (inherited slots first — see
 
 | Column | Source (LinkML) |
 | --- | --- |
-| **Field name** | the slot's `title` when set, else the slot name (a `title` lets the displayed key differ from the internal slot name — e.g. two `use` slots that map to distinct enums) |
+| **Field name** | the slot's `title` when set, else the slot name (a `title` lets the displayed key differ from the internal slot name — e.g. two slots shown under the same key that map to distinct enums) |
 | **Cardinality** | `min..max` where min = `required ? 1 : 0`, max = `multivalued ? * : 1` |
 | **Data Type** | for a type-ranged slot, a friendly label (`String` / `Date` / `Boolean` / `Integer` / `Decimal`, resolved via the type's `xsd` uri); `Categorical` when the range is an enum; a link to another class when the range is a class |
 | **Description** | the slot's `description` |

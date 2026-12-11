@@ -53,11 +53,11 @@ data_model: src/_data/model/person/person-subject-of-care.yaml
 
 ### Name Use Code Taxonomy
 
-{% schema_table page.data_model nameUse %}
+{% schema_table page.data_model nameUseCode %}
 
 ### Address Use Code Taxonomy
 
-{% schema_table page.data_model addressUse %}
+{% schema_table page.data_model addressUseCode %}
 
 ### Gender Code Taxonomy
 

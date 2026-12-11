@@ -27,24 +27,7 @@
     "svc": "https://ns.socialcaredata.io/service-code#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "ex": "https://example.org/referrals/",
-    "Address": {
-      "@id": "ref:Address",
-      "@context": {
-        "use": {
-          "@id": "ref:use",
-          "@type": "@vocab",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/address-use-code#",
-            "Temporary": "auc:Temp",
-            "billing": "auc:Billing",
-            "home": "auc:Home",
-            "old": "auc:Old",
-            "temp": "auc:Temp",
-            "work": "auc:Work"
-          }
-        }
-      }
-    },
+    "Address": "ref:Address",
     "AssessmentQuestion": {
       "@id": "ref:AssessmentQuestion",
       "@context": {
@@ -196,30 +179,7 @@
         }
       }
     },
-    "Name": {
-      "@id": "ref:Name",
-      "@context": {
-        "use": {
-          "@id": "ref:use",
-          "@type": "@vocab",
-          "@context": {
-            "@vocab": "https://ns.socialcaredata.io/name-use-code#",
-            "Maiden name": "nuc:Maiden",
-            "Official name": "nuc:Official",
-            "Old name": "nuc:Old",
-            "Temporary name": "nuc:Temp",
-            "Usual name": "nuc:Usual",
-            "anonymous": "nuc:Anonymous",
-            "maiden": "nuc:Maiden",
-            "nickname": "nuc:Nickname",
-            "official": "nuc:Official",
-            "old": "nuc:Old",
-            "temp": "nuc:Temp",
-            "usual": "nuc:Usual"
-          }
-        }
-      }
-    },
+    "Name": "ref:Name",
     "Observation": {
       "@id": "ref:Observation",
       "@context": {
@@ -1120,8 +1080,8 @@
       "@type": "@id",
       "@container": "@set"
     },
-    "addressUse": {
-      "@id": "ref:use",
+    "addressUseCode": {
+      "@id": "ref:addressUseCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/address-use-code#",
@@ -1563,8 +1523,8 @@
       "@type": "xsd:decimal"
     },
     "mimeType": "ref:documentMimeType",
-    "nameUse": {
-      "@id": "ref:use",
+    "nameUseCode": {
+      "@id": "ref:nameUseCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/name-use-code#",

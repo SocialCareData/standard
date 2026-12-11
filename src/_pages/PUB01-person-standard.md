@@ -137,7 +137,7 @@ The properties below describe a `Person` who is the **subject of care**: the cor
       "@type": "Name",
       "familyName": ["Doe"],
       "givenName": ["Jane"],
-      "use": "official"
+      "nameUseCode": "official"
   }],
   "dateOfBirth": {
     "@type": "PartialDate",
@@ -150,7 +150,7 @@ The properties below describe a `Person` who is the **subject of care**: the cor
       "line1": "1 High Street",
       "city": "Anytown",
       "postcode": "AB1 2CD",
-      "use": "home"
+      "addressUseCode": "home"
   }],
   "genderCode": "2",
   "sexCode": "2",
@@ -217,7 +217,7 @@ Container for a person's name parts, aligned with FHIR `HumanName`. A person may
 <span id="name-preferredName">preferredName</span>
 : Any preferred given or middle name(s) used by the person — for example, "Joe" where their legal first name is "Joseph". Optional. _String_.
 
-<span id="name-use-code">use</span>
+<span id="name-nameUseCode">nameUseCode</span>
 : The purpose of this name instance — current/official, former, nickname, etc. Optional. See the [Name Use Code Vocabulary](#name-use-code-vocabulary).
 
 #### Example
@@ -230,7 +230,7 @@ Container for a person's name parts, aligned with FHIR `HumanName`. A person may
   "familyName": ["Doe"],
   "givenName": ["Jane", "Elizabeth"],
   "preferredName": "Janie",
-  "use": "official"
+  "nameUseCode": "official"
 }
 {% endhighlight %}
 </div>
@@ -260,7 +260,7 @@ A postal address for the person. Aligned with FHIR `Address`. Addresses are post
 <span id="address-USRN">USRN</span>
 : Unique Street Reference Number of the address. Optional. _String_.
 
-<span id="address-use-code">use</span>
+<span id="address-addressUseCode">addressUseCode</span>
 : How this address is used — home, work, temp, etc. Optional. See the [Address Use Code Vocabulary](#address-use-code-vocabulary).
 
 
@@ -277,7 +277,7 @@ A postal address for the person. Aligned with FHIR `Address`. Addresses are post
   "postcode": "AB1 2CD",
   "UPRN": "100012345678",
   "USRN": "12345678",
-  "use": "home"
+  "addressUseCode": "home"
 }
 {% endhighlight %}
 </div>
@@ -439,7 +439,7 @@ A connected person is someone recorded because of their relationship to a subjec
       "@type": "Name",
       "familyName": ["Doe"],
       "givenName": ["Mary"],
-      "use": "official"
+      "nameUseCode": "official"
   }],
   "contact": {
     "@type": "Contact",
@@ -462,19 +462,19 @@ The model is parameterised by seven controlled vocabularies.
 
 ### Name Use Code Vocabulary
 
-Used by [`Name.use`](#name-use).
+Used by [`Name.nameUseCode`](#name-nameUseCode).
 
 Indicates the intended purpose of a person's name, allowing applications to select the appropriate name for specific contexts. A name is assumed to be current unless it is marked as `temp` or `old`. Aligned with the [FHIR `name-use`](https://hl7.org/fhir/valueset-name-use.html) value set.
 
-{% schema_table page.data_model nameUse expanded %}
+{% schema_table page.data_model nameUseCode expanded %}
 
 ### Address Use Code Vocabulary
 
-Used by [`Address.use`](#address-use-code).
+Used by [`Address.addressUseCode`](#address-addressUseCode).
 
 Specifies how an address is used, allowing applications to prioritise addresses based on context. Aligned with the [FHIR `address-use`](https://build.fhir.org/valueset-address-use.html) value set. Plays a similar role to the [GDS](https://www.digitalservicedesigner.com/dsdrender/?id=logicalmodel_699dbdcbf751de507cd22dc5_version_69baca1afdc87488d1f0af42) `Residence > Residence Status > Residence Type` attribute.
 
-{% schema_table page.data_model addressUse expanded %}
+{% schema_table page.data_model addressUseCode expanded %}
 
 ### Gender Code Vocabulary
 
