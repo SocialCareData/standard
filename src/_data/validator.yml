@@ -2,83 +2,63 @@ config:
   standards:
     - name: Person - subject of care
       description: A person receiving care, with the fuller identity and demographic detail that role requires.
-      shapes: http://localhost:8080/shape?id=https://shapes.socialcaredata.io/person-subject-of-care/1.0.0&format=ttl
+      shapes: https://github.com/SocialCareData/ontology/blob/main/person/person-subject-of-care-shape.ttl
       context: https://github.com/SocialCareData/ontology/blob/main/person/context.jsonld
       examples:
-        - name: valid-subject-of-care
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/person-subject-of-care-valid-subject-of-care/0.1.0&format=jsonld
-        - name: valid-subject-of-care-full
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/person-subject-of-care-valid-subject-of-care-full/0.1.0&format=jsonld
-        - name: invalid-subject-of-care
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/person-subject-of-care-invalid-subject-of-care/0.1.0&format=jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/person/subject-of-care/valid-subject-of-care.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/person/subject-of-care/valid-subject-of-care-full.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/person/subject-of-care/invalid-subject-of-care.jsonld
 
     - name: Person - connected person
       description: Someone connected to a subject of care - a relative, carer or contact - held to a lighter standard.
-      shapes: http://localhost:8080/shape?id=https://shapes.socialcaredata.io/person-connected/1.0.0&format=ttl
+      shapes: https://github.com/SocialCareData/ontology/blob/main/person/person-connected-shape.ttl
       context: https://github.com/SocialCareData/ontology/blob/main/person/context.jsonld
       examples:
-        - name: valid-connected
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/person-connected-valid-connected/0.1.0&format=jsonld
-        - name: valid-connected-full
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/person-connected-valid-connected-full/0.1.0&format=jsonld
-        - name: invalid-connected
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/person-connected-invalid-connected/0.1.0&format=jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/person/connected/valid-connected.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/person/connected/valid-connected-full.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/person/connected/invalid-connected.jsonld
 
     - name: Children's Social Care Placements
       description: A placement record across its whole lifecycle, from requirements through to quality assurance.
-      shapes: http://localhost:8080/shape?id=https://shapes.socialcaredata.io/placements/2.0.0&format=ttl
+      shapes: https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard-shape.ttl
       context: https://github.com/SocialCareData/ontology/blob/main/placements/context.jsonld
       csvMetadata: https://github.com/SocialCareData/ontology/blob/main/placements/csv-metadata.json
       examples:
-        - name: valid-placement
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/placements-valid-placement/0.1.0&format=jsonld
-        - name: valid-placement-full
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/placements-valid-placement-full/0.1.0&format=jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/placements/valid-placement.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/placements/valid-placement-full.jsonld
         - https://github.com/SocialCareData/ontology/blob/main/examples/placements/valid-placement.csv
         - https://github.com/SocialCareData/ontology/blob/main/examples/placements/valid-placements-several-rows.csv
-        - name: invalid-placement
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/placements-invalid-placement/0.1.0&format=jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/placements/invalid-placement.jsonld
         - https://github.com/SocialCareData/ontology/blob/main/examples/placements/invalid-placement.csv
 
     - name: Safeguarding
       description: Organisations, services, professionals and service episodes involved in safeguarding.
-      shapes: http://localhost:8080/shape?id=https://shapes.socialcaredata.io/safeguarding/1.1.0&format=ttl
+      shapes: https://github.com/SocialCareData/ontology/blob/main/safeguarding/safeguarding-standard-shape.ttl
       context: https://github.com/SocialCareData/ontology/blob/main/safeguarding/context.jsonld
       examples:
-        - name: valid-safeguarding
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/safeguarding-valid-safeguarding/0.1.0&format=jsonld
-        - name: valid-safeguarding-full
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/safeguarding-valid-safeguarding-full/0.1.0&format=jsonld
-        - name: invalid-safeguarding
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/safeguarding-invalid-safeguarding/0.1.0&format=jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/safeguarding/valid-safeguarding.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/safeguarding/valid-safeguarding-full.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/safeguarding/invalid-safeguarding.jsonld
 
     - name: Care Needs Assessments and Care Plans
       description: Care needs assessments and the care plans that follow from them.
-      shapes: http://localhost:8080/shape?id=https://shapes.socialcaredata.io/assessments-and-plans/1.0.0&format=ttl
+      shapes: https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/assessments-and-plans-standard-shape.ttl
       context: https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/context.jsonld
       examples:
-        - name: valid-assessments-and-plans
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/assessments-and-plans-valid-assessments-and-plans/0.1.0&format=jsonld
-        - name: valid-assessments-and-plans-full
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/assessments-and-plans-valid-assessments-and-plans-full/0.1.0&format=jsonld
-        - name: invalid-assessments-and-plans
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/assessments-and-plans-invalid-assessments-and-plans/0.1.0&format=jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/assessments-and-plans/valid-assessments-and-plans.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/assessments-and-plans/valid-assessments-and-plans-full.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/assessments-and-plans/invalid-assessments-and-plans.jsonld
 
     - name: Referrals and Requests
       description: Referrals, requests, and quality-of-care concerns.
-      shapes: http://localhost:8080/shape?id=https://shapes.socialcaredata.io/referrals/1.0.0&format=ttl
+      shapes: https://github.com/SocialCareData/ontology/blob/main/referrals/referrals-standard-shape.ttl
       context: https://github.com/SocialCareData/ontology/blob/main/referrals/context.jsonld
       examples:
-        - name: valid-referral
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/referrals-valid-referral/0.1.0&format=jsonld
-        - name: valid-referral-unnamed-subject
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/referrals-valid-referral-unnamed-subject/0.1.0&format=jsonld
-        - name: valid-request
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/referrals-valid-request/0.1.0&format=jsonld
-        - name: valid-qoc-concern
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/referrals-valid-qoc-concern/0.1.0&format=jsonld
-        - name: invalid-referral
-          url: http://localhost:8080/example?id=https://example.socialcaredata.io/referrals-invalid-referral/0.1.0&format=jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/referrals/valid-referral.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/referrals/valid-referral-unnamed-subject.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/referrals/valid-request.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/referrals/valid-qoc-concern.jsonld
+        - https://github.com/SocialCareData/ontology/blob/main/examples/referrals/invalid-referral.jsonld
 
   placeholder: |-
     {
