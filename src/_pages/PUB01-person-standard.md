@@ -352,7 +352,7 @@ Container for a date that may not be fully known or precise, extended with an ac
 : ISO 8601-formatted date (`YYYY-MM-DD`). _Date_.
 
 <span id="partialdate-accuracyIndicator">accuracyIndicator</span>
-: A three-character code in day–month–year order indicating which parts of the date are accurate, estimated, or unknown. Optional. See the [Date Accuracy Indicator Vocabulary](#date-accuracy-indicator-vocabulary).
+: A three-character code in day–month–year order indicating which parts of the date are accurate, estimated, or unknown. Optional. See the [Date Accuracy Indicator Format](#date-accuracy-indicator-format).
 
 #### Example
 
@@ -458,7 +458,7 @@ A connected person is someone recorded because of their relationship to a subjec
 
 ## Vocabularies
 
-The model is parameterised by seven controlled vocabularies.
+The model is parameterised by six controlled vocabularies.
 
 ### Name Use Code Vocabulary
 
@@ -500,7 +500,20 @@ The person's stated ethnicity. Uses [ONS Census 2021 Ethnic group classification
 
 {% schema_table page.data_model ethnicityCode expanded %}
 
-### Date Accuracy Indicator Vocabulary
+### Person Relationship Code Vocabulary
+
+Used by [`PersonRelationship.personRelationshipCode`](#personrelationship-personRelationshipCode).
+
+Characterises personal relationships between individuals, including family, spousal, foster, adoptive, and other social connections. Aligned with the HL7 v3 [`PersonalRelationshipRoleType`](https://terminology.hl7.org/CodeSystem-v3-RoleCode.html) value set.
+
+{% schema_table page.data_model personRelationshipCode %}
+
+
+## Formats
+
+Some properties hold a structured string rather than a code from a vocabulary.
+
+### Date Accuracy Indicator Format
 
 Used by [`PartialDate.accuracyIndicator`](#partialdate-accuracyIndicator).
 
@@ -530,13 +543,6 @@ Worked examples:
 
 Aligned with the FHIR [`date-accuracy-indicator`](https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-date-accuracy-indicator.html) extension pattern.
 
-### Person Relationship Code Vocabulary
-
-Used by [`PersonRelationship.personRelationshipCode`](#personrelationship-personRelationshipCode).
-
-Characterises personal relationships between individuals, including family, spousal, foster, adoptive, and other social connections. Aligned with the HL7 v3 [`PersonalRelationshipRoleType`](https://terminology.hl7.org/CodeSystem-v3-RoleCode.html) value set.
-
-{% schema_table page.data_model personRelationshipCode %}
 
 ## Alignment with other specifications
 
