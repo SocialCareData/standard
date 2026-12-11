@@ -28,6 +28,7 @@ prefixes:
   prc: https://ns.socialcaredata.io/person-relationship-code#
   daic: https://ns.socialcaredata.io/date-accuracy-indicator-code#
   skos: http://www.w3.org/2004/02/skos/core#
+  owl: http://www.w3.org/2002/07/owl#
   dct: http://purl.org/dc/terms/
   xsd: http://www.w3.org/2001/XMLSchema#
   sh: http://www.w3.org/ns/shacl#
@@ -295,6 +296,9 @@ enums:
 
   GenderCode:
     enum_uri: p:gender-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Gender Code
     description: >-
       A person's stated gender identity, as distinct from biological sex. Aligned
@@ -319,6 +323,9 @@ enums:
 
   PhenotypicSexCode:
     enum_uri: p:phenotypic-sex-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Phenotypic Sex Code
     description: >-
       Observed phenotypic sex where recorded, representing biological
@@ -344,6 +351,9 @@ enums:
 
   EthnicityCode:
     enum_uri: p:ethnicity-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Ethnicity Code
     description: >-
       The person's stated ethnicity. Uses ONS Census 2021 Ethnic group
@@ -412,6 +422,9 @@ enums:
 
   DateAccuracyIndicatorCode:
     enum_uri: p:date-accuracy-indicator-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Date Accuracy Indicator Code
     description: >-
       How accurate each part of a date is, as three letters in day-month-year
@@ -463,6 +476,9 @@ enums:
 
   PersonRelationshipCode:
     enum_uri: p:person-relationship-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Person Relationship Code
     description: >-
       HL7 v3 PersonalRelationshipRoleType concepts describing personal

@@ -55,7 +55,7 @@ from pathlib import Path
 import yaml
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.compare import to_canonical_graph
-from rdflib.namespace import DCTERMS, OWL, RDF
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
 
 # src/assets/scripts/build_ontology.py -> repo root is four levels up.
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -79,6 +79,10 @@ PUBLISHED_BASE = "https://raw.githubusercontent.com/SocialCareData/ontology/main
 # already writes each schema's `version` as pav:version, so the versions the
 # release records line up with the ones each module states about itself.
 PAV = Namespace("http://purl.org/pav/")
+# gen-owl links each enum to its values with linkml:permissible_values.
+LINKML_PERMISSIBLE_VALUES = URIRef("https://w3id.org/linkml/permissible_values")
+# An enum whose `implements` lists this is published as a SKOS concept scheme.
+SKOS_CONCEPT_SCHEME = "skos:ConceptScheme"
 # A trailing version marker on a schema file stem, e.g. "-v1" or "-v1_1" in
 # placements-standard-v1_1.yaml. It is dropped from the published file name, so
 # whichever version the manifest pins is always served at the same URL.
@@ -209,6 +213,78 @@ def canonicalise(path: Path) -> None:
         if str(namespace) not in CSV_MAPPING_NAMESPACES:
             out.bind(prefix, namespace)
     out.serialize(destination=path, format="turtle")
+
+
+def concept_scheme_enums(schemas: list[Schema]) -> set[str]:
+    """Names of the enums whose ``implements`` lists ``skos:ConceptScheme``.
+
+    gen-owl cannot emit SKOS: :func:`publish_as_skos` adds it afterwards. Such an
+    enum must also implement ``owl:NamedIndividual``, which makes gen-owl emit
+    its values as individuals of the enum class rather than as subclasses of it.
+    """
+    names: set[str] = set()
+    for schema in schemas:
+        doc = yaml.safe_load(schema.path.read_text(encoding="utf-8"))
+        for name, enum in (doc.get("enums") or {}).items():
+            implements = (enum or {}).get("implements") or []
+            if SKOS_CONCEPT_SCHEME in implements:
+                if "owl:NamedIndividual" not in implements:
+                    raise BuildError(
+                        f"{schema.rel}: enum {name} implements {SKOS_CONCEPT_SCHEME} "
+                        "but not owl:NamedIndividual; add both"
+                    )
+                names.add(name)
+    return names
+
+
+def publish_as_skos(path: Path, enum_names: set[str]) -> None:
+    """Describe each of ``enum_names`` found in ``path`` as a SKOS concept scheme.
+
+    gen-owl already writes, for an enum whose values are individuals::
+
+        p:gender-code a owl:Class ; rdfs:label "GenderCode" ; dct:title "Gender Code" ;
+            owl:oneOf ( gc:Male ... ) ; linkml:permissible_values gc:Male, ... .
+        gc:Male a owl:NamedIndividual, p:gender-code ; rdfs:label "1" ; dct:title "Male" .
+
+    This adds the SKOS reading of the same list, leaving the OWL in place::
+
+        p:gender-code a skos:ConceptScheme ; skos:prefLabel "Gender Code" ;
+            skos:hasTopConcept gc:Male, ... ; rdfs:isDefinedBy p:person .
+        gc:Male a skos:Concept ; skos:inScheme p:gender-code ; skos:topConceptOf p:gender-code ;
+            skos:notation "1" ; skos:prefLabel "Male" .
+
+    The code lists are flat, so every concept is a top concept.
+    """
+    graph = Graph()
+    graph.parse(path, format="turtle")
+    changed = False
+    for scheme, _, name in list(graph.triples((None, RDFS.label, None))):
+        if str(name) not in enum_names or (scheme, LINKML_PERMISSIBLE_VALUES, None) not in graph:
+            continue
+        changed = True
+        graph.add((scheme, RDF.type, SKOS.ConceptScheme))
+        # gen-owl puts every element "in scheme" of its module. Said of a concept
+        # scheme, that would make the module a concept scheme too: say where the
+        # scheme is defined instead.
+        for module in list(graph.objects(scheme, SKOS.inScheme)):
+            graph.remove((scheme, SKOS.inScheme, module))
+            graph.add((scheme, RDFS.isDefinedBy, module))
+        for title in graph.objects(scheme, DCTERMS.title):
+            graph.add((scheme, SKOS.prefLabel, title))
+        for concept in list(graph.objects(scheme, LINKML_PERMISSIBLE_VALUES)):
+            if (concept, RDF.type, OWL.NamedIndividual) not in graph:
+                raise BuildError(f"{path.name}: {concept} in {name} is not an owl:NamedIndividual")
+            graph.add((concept, RDF.type, SKOS.Concept))
+            graph.add((concept, SKOS.inScheme, scheme))
+            graph.add((concept, SKOS.topConceptOf, scheme))
+            graph.add((scheme, SKOS.hasTopConcept, concept))
+            for code in graph.objects(concept, RDFS.label):
+                graph.add((concept, SKOS.notation, code))
+            for label in graph.objects(concept, DCTERMS.title):
+                graph.add((concept, SKOS.prefLabel, label))
+    if changed:
+        graph.bind("skos", SKOS)
+        graph.serialize(destination=path, format="turtle")
 
 
 def load_schemas() -> list[Schema]:
@@ -573,6 +649,11 @@ def build(out_dir: Path) -> list[Schema]:
         )
         generated.extend([social_care_ttl, social_care_shape])
         print("  social-care.yaml: OWL (imports pinned modules) + merged SHACL")
+
+    skos_enums = concept_scheme_enums(pinned)
+    for path in generated:
+        if not path.name.endswith("-shape.ttl"):
+            publish_as_skos(path, skos_enums)
 
     print(f"canonicalising {len(generated)} files")
     for path in generated:
