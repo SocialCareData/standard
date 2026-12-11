@@ -144,7 +144,7 @@ The properties below describe a `Person` who is the **subject of care**: the cor
   "dateOfBirth": {
     "@type": "PartialDate",
     "date": "1972-01-15",
-    "accuracyIndicatorCode": "UAA"
+    "dateAccuracyIndicatorCode": "UAA"
   },
   "isDeceased": false,
   "address": [{
@@ -353,7 +353,7 @@ Container for a date that may not be fully known or precise, extended with an ac
 <span id="partialdate-date">date</span>
 : ISO 8601-formatted date (`YYYY-MM-DD`). _Date_.
 
-<span id="partialdate-accuracyIndicatorCode">accuracyIndicatorCode</span>
+<span id="partialdate-dateAccuracyIndicatorCode">dateAccuracyIndicatorCode</span>
 : A three-letter code in day–month–year order indicating which parts of the date are accurate, estimated, or unknown. Optional. See the [Date Accuracy Indicator Code Vocabulary](#date-accuracy-indicator-code-vocabulary).
 
 #### Example
@@ -364,7 +364,7 @@ Container for a date that may not be fully known or precise, extended with an ac
 {
   "@type": "PartialDate",
   "date": "2017-09-01",
-  "accuracyIndicatorCode": "AAA"
+  "dateAccuracyIndicatorCode": "AAA"
 }
 {% endhighlight %}
 </div>
@@ -504,7 +504,7 @@ The person's stated ethnicity. Uses [ONS Census 2021 Ethnic group classification
 
 ### Date Accuracy Indicator Code Vocabulary
 
-Used by [`PartialDate.accuracyIndicatorCode`](#partialdate-accuracyIndicatorCode).
+Used by [`PartialDate.dateAccuracyIndicatorCode`](#partialdate-dateAccuracyIndicatorCode).
 
 Indicates how accurate each part of a date is, as three letters in **day–month–year** order:
 
@@ -514,7 +514,7 @@ Indicates how accurate each part of a date is, as three letters in **day–month
 
 A part is never more accurate than the parts to its right: an accurate day implies an accurate month and year. Only the ten codes below are valid. With `UUU`, the date is a placeholder and should not be relied on. Aligned with the FHIR [`date-accuracy-indicator`](https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-date-accuracy-indicator.html) extension pattern.
 
-{% schema_table page.data_model accuracyIndicatorCode expanded %}
+{% schema_table page.data_model dateAccuracyIndicatorCode expanded %}
 
 ### Person Relationship Code Vocabulary
 
@@ -539,7 +539,7 @@ In creating this specification we reviewed and aligned with:
 - iStandUK Scalable Approach to Vulnerability via Interoperability (SAVVI)
 - GDS / DSIT [Person Domain Logical Model](https://www.digitalservicedesigner.com/dsdrender/?id=logicalmodel_699dbdcbf751de507cd22dc5_version_69baca1afdc87488d1f0af42)
 
-The Person Standard is a reduced subset of the FHIR `Patient` resource, extended where social-care-specific use cases require it (e.g. `ethnicityCode` with ONS 18+1, the `accuracyIndicatorCode` on `PartialDate`, and `matchedPersonRef` for cross-system matches). A subset of its properties can be used to query the NHS PDS directly.
+The Person Standard is a reduced subset of the FHIR `Patient` resource, extended where social-care-specific use cases require it (e.g. `ethnicityCode` with ONS 18+1, the `dateAccuracyIndicatorCode` on `PartialDate`, and `matchedPersonRef` for cross-system matches). A subset of its properties can be used to query the NHS PDS directly.
 
 ### See also
 

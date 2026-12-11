@@ -12,9 +12,9 @@
     { "@type": "Name", "familyName": ["Lopez"], "givenName": ["Ana", "Maria"], "preferredName": "Ana", "nameUseCode": "usual" }
   ],
 
-  "dateOfBirth":  { "@type": "PartialDate", "date": "1962-07-09", "accuracyIndicatorCode": "AAA" },
+  "dateOfBirth":  { "@type": "PartialDate", "date": "1962-07-09", "dateAccuracyIndicatorCode": "AAA" },
   "isDeceased":   true,
-  "deceasedDate": { "@type": "PartialDate", "date": "2026-01-20", "accuracyIndicatorCode": "AAA" },
+  "deceasedDate": { "@type": "PartialDate", "date": "2026-01-20", "dateAccuracyIndicatorCode": "AAA" },
 
   "address": [
     { "@type": "Address", "line1": "8 Riverside Walk", "line2": "Flat 2", "city": "Anytown", "postcode": "AB1 2CD", "UPRN": "100012349999", "USRN": "12349999", "addressUseCode": "home" }

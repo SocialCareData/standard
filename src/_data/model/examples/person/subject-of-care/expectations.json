@@ -5,9 +5,9 @@
     "violations": [
       {
         "focus": "PartialDate",
-        "path": "accuracyIndicator",
+        "path": "dateAccuracyIndicatorCode",
         "constraint": "sh:in",
-        "resultPath": "p:accuracyIndicator",
+        "resultPath": "p:dateAccuracyIndicatorCode",
         "value": {
           "@value": "ABC"
         }

@@ -5,7 +5,7 @@
 
   "identifier":    [ { "@type": "Identifier", "value": "9006789012", "system": "https://fhir.nhs.uk/Id/nhs-number" } ],
   "name":          [ { "@type": "Name", "familyName": ["Doe"], "givenName": ["John"], "nameUseCode": "official" } ],
-  "dateOfBirth":   { "@type": "PartialDate", "date": "1990-06-01", "accuracyIndicatorCode": "AAA" },
+  "dateOfBirth":   { "@type": "PartialDate", "date": "1990-06-01", "dateAccuracyIndicatorCode": "AAA" },
   "isDeceased":    false,
   "genderCode":    "1",
   "ethnicityCode": "13"

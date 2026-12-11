@@ -941,13 +941,6 @@
       "@id": "ref:aboutMe",
       "@type": "@id"
     },
-    "accuracyIndicatorCode": {
-      "@id": "ref:accuracyIndicatorCode",
-      "@type": "@vocab",
-      "@context": {
-        "@vocab": "https://ns.socialcaredata.io/date-accuracy-indicator-code#"
-      }
-    },
     "active": {
       "@id": "ref:active",
       "@type": "xsd:boolean"
@@ -1056,6 +1049,13 @@
     "date": {
       "@id": "ref:date",
       "@type": "xsd:date"
+    },
+    "dateAccuracyIndicatorCode": {
+      "@id": "ref:dateAccuracyIndicatorCode",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "https://ns.socialcaredata.io/date-accuracy-indicator-code#"
+      }
     },
     "dateCompleted": {
       "@id": "ref:dateCompleted",
