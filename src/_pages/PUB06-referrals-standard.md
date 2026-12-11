@@ -607,7 +607,7 @@ Once the person is matched, their details can be completed and checked against t
 #### Properties
 
 <span id="intakeperson-person">Person properties</span>
-: `identifier`, `name`, `dateOfBirth`, `isDeceased`, `deceasedDate`, `address`, `contact`, `genderCode`, `sexCode`, `ethnicityCode`, `relatedPerson`, `primaryContactProfessional`, `aboutMe` and `communication`, as defined in the [Person Standard](/PUB01_person_standard#person). All are optional.
+: `identifier`, `name`, `dateOfBirth`, `isDeceased`, `deceasedDate`, `address`, `contact`, `genderCode`, `phenotypicSexCode`, `ethnicityCode`, `relatedPerson`, `primaryContactProfessional`, `aboutMe` and `communication`, as defined in the [Person Standard](/PUB01_person_standard#person). All are optional.
 
 <span id="intakeperson-matchedPersonRef">matchedPersonRef</span>
 : References to existing records for this person, such as their record in the local authority's case management system, once they have been matched. Usually added at triage, not by the referrer. Multi-valued (`0..*`). Optional. *Identifier object*. See [Identifier](#identifier) and [Matching to an existing record](#matching-to-an-existing-record).

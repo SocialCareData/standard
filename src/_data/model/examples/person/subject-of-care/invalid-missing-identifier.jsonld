@@ -4,7 +4,7 @@
   "@type": "Person",
 
   "name": [
-    { "@type": "Name", "familyName": ["Doe"], "givenName": ["John"], "use": "official" }
+    { "@type": "Name", "familyName": ["Doe"], "givenName": ["John"], "nameUseCode": "official" }
   ],
 
   "dateOfBirth":   { "@type": "PartialDate", "date": "1990-06-01", "accuracyIndicator": "AAA" },

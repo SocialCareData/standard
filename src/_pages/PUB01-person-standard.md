@@ -18,6 +18,8 @@ editors:
     organisation: Social Finance
   - name: Huseyin Kir
     organisation: Open Data Institute
+  - name: Matthieu Bosquet
+    organisation: Open Data Institute
 other_formats:
   - label: Table view
     url: /PUB01_person_standard_table
@@ -98,7 +100,7 @@ The properties below describe a `Person` who is the **subject of care**: the cor
 <span id="person-genderCode">genderCode</span>
 : The person's stated gender. Required (`1..1`). See the [Gender Code Vocabulary](#gender-code-vocabulary).
 
-<span id="person-sexCode">sexCode</span>
+<span id="person-phenotypicSexCode">phenotypicSexCode</span>
 : Observed phenotypic sex, where recorded. Optional (`0..1`). See the [Phenotypic Sex Code Vocabulary](#phenotypic-sex-code-vocabulary).
 
 <span id="person-ethnicityCode">ethnicityCode</span>
@@ -137,7 +139,7 @@ The properties below describe a `Person` who is the **subject of care**: the cor
       "@type": "Name",
       "familyName": ["Doe"],
       "givenName": ["Jane"],
-      "use": "official"
+      "nameUseCode": "official"
   }],
   "dateOfBirth": {
     "@type": "PartialDate",
@@ -150,15 +152,15 @@ The properties below describe a `Person` who is the **subject of care**: the cor
       "line1": "1 High Street",
       "city": "Anytown",
       "postcode": "AB1 2CD",
-      "use": "home"
+      "addressUseCode": "home"
   }],
   "genderCode": "2",
-  "sexCode": "2",
+  "phenotypicSexCode": "2",
   "ethnicityCode": "17",
   "relatedPerson": [{
       "@type": "PersonRelationship",
       "identifier": { "@type": "Identifier", "value": "9009999991", "system": "https://fhir.nhs.uk/Id/nhs-number"},
-      "relationship": ["MTH"]
+      "personRelationshipCode": ["MTH"]
   }],
   "primaryContactProfessional": [
     { "@type": "Identifier", "value": "GMC-1234567", "system": "https://example.org/Id/gmc-number" }
@@ -217,7 +219,7 @@ Container for a person's name parts, aligned with FHIR `HumanName`. A person may
 <span id="name-preferredName">preferredName</span>
 : Any preferred given or middle name(s) used by the person — for example, "Joe" where their legal first name is "Joseph". Optional. _String_.
 
-<span id="name-use-code">use</span>
+<span id="name-nameUseCode">nameUseCode</span>
 : The purpose of this name instance — current/official, former, nickname, etc. Optional. See the [Name Use Code Vocabulary](#name-use-code-vocabulary).
 
 #### Example
@@ -230,7 +232,7 @@ Container for a person's name parts, aligned with FHIR `HumanName`. A person may
   "familyName": ["Doe"],
   "givenName": ["Jane", "Elizabeth"],
   "preferredName": "Janie",
-  "use": "official"
+  "nameUseCode": "official"
 }
 {% endhighlight %}
 </div>
@@ -260,7 +262,7 @@ A postal address for the person. Aligned with FHIR `Address`. Addresses are post
 <span id="address-USRN">USRN</span>
 : Unique Street Reference Number of the address. Optional. _String_.
 
-<span id="address-use-code">use</span>
+<span id="address-addressUseCode">addressUseCode</span>
 : How this address is used — home, work, temp, etc. Optional. See the [Address Use Code Vocabulary](#address-use-code-vocabulary).
 
 
@@ -277,7 +279,7 @@ A postal address for the person. Aligned with FHIR `Address`. Addresses are post
   "postcode": "AB1 2CD",
   "UPRN": "100012345678",
   "USRN": "12345678",
-  "use": "home"
+  "addressUseCode": "home"
 }
 {% endhighlight %}
 </div>
@@ -321,7 +323,7 @@ A typed reference from one person to another. The reference is by `Identifier` (
 <span id="personrelationship-identifier">identifier</span>
 : Reference to the related person's `Identifier` (system + value). See [Identifier](#identifier).
 
-<span id="personrelationship-relationship">relationship</span>
+<span id="personrelationship-personRelationshipCode">personRelationshipCode</span>
 : One or more codes describing the kind of relationship. Multi-valued. See the [Person Relationship Code Vocabulary](#person-relationship-code-vocabulary).
 
 #### Example
@@ -336,7 +338,7 @@ A typed reference from one person to another. The reference is by `Identifier` (
     "value": "12345",
     "system": "https://example.org/Id/local-person-id"
   },
-  "relationship": ["MTH"]
+  "personRelationshipCode": ["MTH"]
 }
 {% endhighlight %}
 </div>
@@ -352,7 +354,7 @@ Container for a date that may not be fully known or precise, extended with an ac
 : ISO 8601-formatted date (`YYYY-MM-DD`). _Date_.
 
 <span id="partialdate-accuracyIndicator">accuracyIndicator</span>
-: A three-character code in day–month–year order indicating which parts of the date are accurate, estimated, or unknown. Optional. See the [Date Accuracy Indicator Vocabulary](#date-accuracy-indicator-vocabulary).
+: A three-letter code in day–month–year order indicating which parts of the date are accurate, estimated, or unknown. Optional. See the [Date Accuracy Indicator Code Vocabulary](#date-accuracy-indicator-code-vocabulary).
 
 #### Example
 
@@ -439,7 +441,7 @@ A connected person is someone recorded because of their relationship to a subjec
       "@type": "Name",
       "familyName": ["Doe"],
       "givenName": ["Mary"],
-      "use": "official"
+      "nameUseCode": "official"
   }],
   "contact": {
     "@type": "Contact",
@@ -449,7 +451,7 @@ A connected person is someone recorded because of their relationship to a subjec
   "relatedPerson": {
     "@type": "PersonRelationship",
     "identifier": { "@type": "Identifier", "value": "LA-12345", "system": "https://example.org/Id/local-authority-id" },
-    "relationship": ["DAU"]
+    "personRelationshipCode": ["DAU"]
   }
 }
 {% endhighlight %}
@@ -462,19 +464,19 @@ The model is parameterised by seven controlled vocabularies.
 
 ### Name Use Code Vocabulary
 
-Used by [`Name.use`](#name-use).
+Used by [`Name.nameUseCode`](#name-nameUseCode).
 
 Indicates the intended purpose of a person's name, allowing applications to select the appropriate name for specific contexts. A name is assumed to be current unless it is marked as `temp` or `old`. Aligned with the [FHIR `name-use`](https://hl7.org/fhir/valueset-name-use.html) value set.
 
-{% schema_table page.data_model nameUse expanded %}
+{% schema_table page.data_model nameUseCode expanded %}
 
 ### Address Use Code Vocabulary
 
-Used by [`Address.use`](#address-use-code).
+Used by [`Address.addressUseCode`](#address-addressUseCode).
 
 Specifies how an address is used, allowing applications to prioritise addresses based on context. Aligned with the [FHIR `address-use`](https://build.fhir.org/valueset-address-use.html) value set. Plays a similar role to the [GDS](https://www.digitalservicedesigner.com/dsdrender/?id=logicalmodel_699dbdcbf751de507cd22dc5_version_69baca1afdc87488d1f0af42) `Residence > Residence Status > Residence Type` attribute.
 
-{% schema_table page.data_model addressUse expanded %}
+{% schema_table page.data_model addressUseCode expanded %}
 
 ### Gender Code Vocabulary
 
@@ -486,11 +488,11 @@ Represents a person's stated gender identity, as distinct from biological sex. A
 
 ### Phenotypic Sex Code Vocabulary
 
-Used by [`Person.sexCode`](#person-sexCode).
+Used by [`Person.phenotypicSexCode`](#person-phenotypicSexCode).
 
 Documents observed phenotypic sex where recorded, representing biological characteristics rather than gender identity. Aligned with NHS PDS `PERSON_PHENOTYPIC_SEX`.
 
-{% schema_table page.data_model sexCode expanded %}
+{% schema_table page.data_model phenotypicSexCode expanded %}
 
 ### Ethnicity Code Vocabulary
 
@@ -500,43 +502,28 @@ The person's stated ethnicity. Uses [ONS Census 2021 Ethnic group classification
 
 {% schema_table page.data_model ethnicityCode expanded %}
 
-### Date Accuracy Indicator Vocabulary
+### Date Accuracy Indicator Code Vocabulary
 
 Used by [`PartialDate.accuracyIndicator`](#partialdate-accuracyIndicator).
 
-A three-character code indicating the accuracy of each component of a date, in **day–month–year** order. Each position uses one of three letters:
+Indicates how accurate each part of a date is, as three letters in **day–month–year** order:
 
 - **`A`** — Accurate. The component is known to be correct.
 - **`E`** — Estimated. The component has been estimated from other evidence.
 - **`U`** — Unknown. The component is not known.
 
-| Position | Component |
-| :--- | :--- |
-| 1 | Day |
-| 2 | Month |
-| 3 | Year |
-{:.table-bordered}
+A part is never more accurate than the parts to its right: an accurate day implies an accurate month and year. Only the ten codes below are valid. With `UUU`, the date is a placeholder and should not be relied on. Aligned with the FHIR [`date-accuracy-indicator`](https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-date-accuracy-indicator.html) extension pattern.
 
-Worked examples:
-
-| Code | Meaning |
-| :--- | :--- |
-| `AAA` | Day, month, and year are all known to be accurate. |
-| `UUE` | Day and month are unknown; year is estimated. |
-| `UAA` | Day is unknown; month and year are accurate. |
-| `EEA` | Day and month are estimated; year is accurate. |
-| `UUU` | The full date is unknown (placeholder date should be treated as a guess). |
-{:.table-bordered}
-
-Aligned with the FHIR [`date-accuracy-indicator`](https://build.fhir.org/ig/hl7au/au-fhir-base/StructureDefinition-date-accuracy-indicator.html) extension pattern.
+{% schema_table page.data_model accuracyIndicator expanded %}
 
 ### Person Relationship Code Vocabulary
 
-Used by [`PersonRelationship.relationship`](#personrelationship-relationship).
+Used by [`PersonRelationship.personRelationshipCode`](#personrelationship-personRelationshipCode).
 
 Characterises personal relationships between individuals, including family, spousal, foster, adoptive, and other social connections. Aligned with the HL7 v3 [`PersonalRelationshipRoleType`](https://terminology.hl7.org/CodeSystem-v3-RoleCode.html) value set.
 
-{% schema_table page.data_model relationship %}
+{% schema_table page.data_model personRelationshipCode %}
+
 
 ## Alignment with other specifications
 

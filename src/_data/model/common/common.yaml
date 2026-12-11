@@ -14,6 +14,7 @@ prefixes:
   auc: https://ns.socialcaredata.io/address-use-code#
   at: https://ns.socialcaredata.io/answer-type#
   skos: http://www.w3.org/2004/02/skos/core#
+  owl: http://www.w3.org/2002/07/owl#
   dct: http://purl.org/dc/terms/
   xsd: http://www.w3.org/2001/XMLSchema#
   sh: http://www.w3.org/ns/shacl#
@@ -46,7 +47,7 @@ classes:
       - familyName
       - givenName
       - preferredName
-      - nameUse
+      - nameUseCode
 
   Address:
     class_uri: sc:Address
@@ -60,7 +61,7 @@ classes:
       - postcode
       - UPRN
       - USRN
-      - addressUse
+      - addressUseCode
 
   Contact:
     class_uri: sc:Contact
@@ -144,9 +145,8 @@ slots:
     description: >-
       Any preferred given or middle name used by the person - for example, "Joe"
       where their legal first name is "Joseph".
-  nameUse:
-    slot_uri: sc:use
-    title: use
+  nameUseCode:
+    slot_uri: sc:nameUseCode
     range: NameUseCode
     required: false
     multivalued: false
@@ -192,9 +192,8 @@ slots:
     required: false
     multivalued: false
     description: Unique Street Reference Number of the address.
-  addressUse:
-    slot_uri: sc:use
-    title: use
+  addressUseCode:
+    slot_uri: sc:addressUseCode
     range: AddressUseCode
     required: false
     multivalued: false
@@ -291,6 +290,9 @@ enums:
 
   NameUseCode:
     enum_uri: sc:name-use-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Name Use Code
     description: >-
       The intended purpose of a person's name. Aligned with the FHIR name-use
@@ -327,6 +329,9 @@ enums:
 
   AddressUseCode:
     enum_uri: sc:address-use-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Address Use Code
     description: >-
       How an address is used. Aligned with the FHIR address-use value set.

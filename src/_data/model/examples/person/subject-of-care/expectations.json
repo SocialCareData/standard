@@ -6,7 +6,7 @@
       {
         "focus": "PartialDate",
         "path": "accuracyIndicator",
-        "constraint": "sh:pattern",
+        "constraint": "sh:in",
         "resultPath": "p:accuracyIndicator",
         "value": {
           "@value": "ABC"

@@ -1,7 +1,7 @@
 'use strict'
 
 const { getClass } = require('./linkml')
-const { extractProperties, resolveVocabulary } = require('./model')
+const { extractProperties, resolveVocabulary, optionsLink } = require('./model')
 const { cardinality, datatypeLabel } = require('./format')
 const {
   escapeHtml, normalizeOptionsLimit, hasHierarchy, vocabularyColumns, isBooleanRow,
@@ -56,15 +56,15 @@ function optionsCellDiff (row, availableAnchors, optionsLimit, explainBoolean = 
     const text = BOOLEAN_OPTIONS.join(', ')
     return { text, html: escapeHtml(text) }
   }
-  const { title, anchor, labels } = row.options
+  const { title, labels } = row.options
   const text = `${title}: ${labels.join(', ')}`
-  const linked = !availableAnchors || availableAnchors.has(anchor)
-  if (linked) {
+  const link = optionsLink(row.options, availableAnchors)
+  if (link) {
     const limit = normalizeOptionsLimit(optionsLimit)
     const shown = labels.slice(0, limit)
     const examples = shown.join(', ')
     const tail = labels.length > shown.length ? ' …' : ''
-    return { text, html: `<a href="#${anchor}">${escapeHtml(title)}</a>: ${escapeHtml(examples + tail)}` }
+    return { text, html: `<a href="#${link.anchor}">${escapeHtml(link.title)}</a>: ${escapeHtml(examples + tail)}` }
   }
   return { text, html: escapeHtml(labels.join(', ')) }
 }

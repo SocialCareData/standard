@@ -26,7 +26,9 @@ prefixes:
   psc: https://ns.socialcaredata.io/phenotypic-sex-code#
   ec: https://ns.socialcaredata.io/ethnicity-code#
   prc: https://ns.socialcaredata.io/person-relationship-code#
+  daic: https://ns.socialcaredata.io/date-accuracy-indicator-code#
   skos: http://www.w3.org/2004/02/skos/core#
+  owl: http://www.w3.org/2002/07/owl#
   dct: http://purl.org/dc/terms/
   xsd: http://www.w3.org/2001/XMLSchema#
   sh: http://www.w3.org/ns/shacl#
@@ -63,7 +65,7 @@ classes:
       - address
       - contact
       - genderCode
-      - sexCode
+      - phenotypicSexCode
       - ethnicityCode
       - relatedPerson
       - primaryContactProfessional
@@ -79,7 +81,7 @@ classes:
       qualified by one or more relationship codes.
     slots:
       - identifier
-      - relationship
+      - personRelationshipCode
     slot_usage:
       identifier:
         required: true
@@ -171,8 +173,8 @@ slots:
     multivalued: false
     required: false
     description: The person's stated gender.
-  sexCode:
-    slot_uri: p:sexCode
+  phenotypicSexCode:
+    slot_uri: p:phenotypicSexCode
     range: PhenotypicSexCode
     multivalued: false
     required: false
@@ -212,8 +214,8 @@ slots:
       identified. Uses the Identifier structure.
 
   # --- PersonRelationship ---
-  relationship:
-    slot_uri: p:relationship
+  personRelationshipCode:
+    slot_uri: p:personRelationshipCode
     range: PersonRelationshipCode
     required: true
     multivalued: true
@@ -228,15 +230,12 @@ slots:
     description: ISO 8601-formatted date (YYYY-MM-DD).
   accuracyIndicator:
     slot_uri: p:accuracyIndicator
-    range: string
+    range: DateAccuracyIndicatorCode
     required: false
     multivalued: false
-    pattern: "^[AEU]{3}$"
     description: >-
-      A three-character code in day-month-year order indicating which parts of
-      the date are accurate (A), estimated (E), or unknown (U).
-    annotations:
-      sh:message: "Use three letters, each one A, E or U - for example `AEU`."
+      A three-letter code in day-month-year order indicating which parts of the
+      date are accurate (A), estimated (E), or unknown (U).
 
   aboutMe:
     slot_uri: p:aboutMe
@@ -297,6 +296,9 @@ enums:
 
   GenderCode:
     enum_uri: p:gender-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Gender Code
     description: >-
       A person's stated gender identity, as distinct from biological sex. Aligned
@@ -321,6 +323,9 @@ enums:
 
   PhenotypicSexCode:
     enum_uri: p:phenotypic-sex-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Phenotypic Sex Code
     description: >-
       Observed phenotypic sex where recorded, representing biological
@@ -346,6 +351,9 @@ enums:
 
   EthnicityCode:
     enum_uri: p:ethnicity-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Ethnicity Code
     description: >-
       The person's stated ethnicity. Uses ONS Census 2021 Ethnic group
@@ -412,8 +420,65 @@ enums:
         title: "Does not apply (Students and schoolchildren living away during term-time)"
         meaning: ec:DoesNotApply
 
+  DateAccuracyIndicatorCode:
+    enum_uri: p:date-accuracy-indicator-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
+    title: Date Accuracy Indicator Code
+    description: >-
+      How accurate each part of a date is, as three letters in day-month-year
+      order: A (accurate), E (estimated) or U (unknown). A part is never more
+      accurate than the parts to its right, so an accurate day implies an
+      accurate month and year. Aligned with the FHIR date-accuracy-indicator
+      extension pattern.
+    permissible_values:
+      AAA:
+        title: "AAA"
+        meaning: daic:AAA
+        description: "Accurate day, month and year."
+      EAA:
+        title: "EAA"
+        meaning: daic:EAA
+        description: "Estimated day, accurate month and year."
+      EEA:
+        title: "EEA"
+        meaning: daic:EEA
+        description: "Estimated day and month, accurate year."
+      EEE:
+        title: "EEE"
+        meaning: daic:EEE
+        description: "Estimated day, month and year."
+      UAA:
+        title: "UAA"
+        meaning: daic:UAA
+        description: "Unknown day, accurate month and year."
+      UEA:
+        title: "UEA"
+        meaning: daic:UEA
+        description: "Unknown day, estimated month, accurate year."
+      UEE:
+        title: "UEE"
+        meaning: daic:UEE
+        description: "Unknown day, estimated month and year."
+      UUA:
+        title: "UUA"
+        meaning: daic:UUA
+        description: "Unknown day and month, accurate year."
+      UUE:
+        title: "UUE"
+        meaning: daic:UUE
+        description: "Unknown day and month, estimated year."
+      UUU:
+        title: "UUU"
+        meaning: daic:UUU
+        description: "Unknown day, month and year."
+
   PersonRelationshipCode:
     enum_uri: p:person-relationship-code
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Person Relationship Code
     description: >-
       HL7 v3 PersonalRelationshipRoleType concepts describing personal
