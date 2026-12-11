@@ -41,7 +41,7 @@ imports:
 ```
 
 - `id` is `https://ns.socialcaredata.io/<module>`. Keep it the same across versions.
-- `version` uses `major.minor.patch`. Change it when you release (see [Versions and diffs](versions.md)).
+- `version` uses `major.minor.patch`. A new standard starts at `0.1.0`. Change it when you release (see [Versions and diffs](versions.md)).
 - Each module has its own short prefix for the shared namespace (`pl`, `sg`, `p`, `ap`, `ref`).
 
 ## 2. Classes

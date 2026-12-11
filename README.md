@@ -13,7 +13,7 @@ This GitHub repository is the source for [standard.socialcaredata.io](https://st
 Pages and posts have additional properties for organising information that can be used in their Front Matter.
 
 - `reference`: The identifier of this piece of content, could be the same accross serveral versions.
-- `status`: Used to indicate the status of a publication, could be `draft`, `proposed`, `effective`, `obsolete`.
+- `status`: Used to indicate the status of a publication, could be `draft`, `alpha`, `beta`, `release candidate`, `stable`, `deprecated`, `archived`. Shown in the "About this version" block. What each status means is set out in [PUB07 Standards Versioning and Status](src/_pages/PUB07-standards-versioning-and-status.md).
 - `version`: The version number of a document, for example: `00`, `01`, `02`.
 - `related`: Pages to show first in the page's "Related pages" sidebar, as a list of URLs, for example `- /PUB01_person_standard`. Up to five; remaining slots are filled automatically at build time.
 - `related_pages`: Set to `false` to hide the "Related pages" sidebar on this page. The page can still appear in other pages' sidebars. The sidebar appears wherever `{% include related_pages.html %}` is used, in a layout or in a page.
