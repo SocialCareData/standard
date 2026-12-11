@@ -98,7 +98,7 @@ The properties below describe a `Person` who is the **subject of care**: the cor
 <span id="person-genderCode">genderCode</span>
 : The person's stated gender. Required (`1..1`). See the [Gender Code Vocabulary](#gender-code-vocabulary).
 
-<span id="person-sexCode">sexCode</span>
+<span id="person-phenotypicSexCode">phenotypicSexCode</span>
 : Observed phenotypic sex, where recorded. Optional (`0..1`). See the [Phenotypic Sex Code Vocabulary](#phenotypic-sex-code-vocabulary).
 
 <span id="person-ethnicityCode">ethnicityCode</span>
@@ -153,12 +153,12 @@ The properties below describe a `Person` who is the **subject of care**: the cor
       "addressUseCode": "home"
   }],
   "genderCode": "2",
-  "sexCode": "2",
+  "phenotypicSexCode": "2",
   "ethnicityCode": "17",
   "relatedPerson": [{
       "@type": "PersonRelationship",
       "identifier": { "@type": "Identifier", "value": "9009999991", "system": "https://fhir.nhs.uk/Id/nhs-number"},
-      "relationship": ["MTH"]
+      "personRelationshipCode": ["MTH"]
   }],
   "primaryContactProfessional": [
     { "@type": "Identifier", "value": "GMC-1234567", "system": "https://example.org/Id/gmc-number" }
@@ -321,7 +321,7 @@ A typed reference from one person to another. The reference is by `Identifier` (
 <span id="personrelationship-identifier">identifier</span>
 : Reference to the related person's `Identifier` (system + value). See [Identifier](#identifier).
 
-<span id="personrelationship-relationship">relationship</span>
+<span id="personrelationship-personRelationshipCode">personRelationshipCode</span>
 : One or more codes describing the kind of relationship. Multi-valued. See the [Person Relationship Code Vocabulary](#person-relationship-code-vocabulary).
 
 #### Example
@@ -336,7 +336,7 @@ A typed reference from one person to another. The reference is by `Identifier` (
     "value": "12345",
     "system": "https://example.org/Id/local-person-id"
   },
-  "relationship": ["MTH"]
+  "personRelationshipCode": ["MTH"]
 }
 {% endhighlight %}
 </div>
@@ -449,7 +449,7 @@ A connected person is someone recorded because of their relationship to a subjec
   "relatedPerson": {
     "@type": "PersonRelationship",
     "identifier": { "@type": "Identifier", "value": "LA-12345", "system": "https://example.org/Id/local-authority-id" },
-    "relationship": ["DAU"]
+    "personRelationshipCode": ["DAU"]
   }
 }
 {% endhighlight %}
@@ -486,11 +486,11 @@ Represents a person's stated gender identity, as distinct from biological sex. A
 
 ### Phenotypic Sex Code Vocabulary
 
-Used by [`Person.sexCode`](#person-sexCode).
+Used by [`Person.phenotypicSexCode`](#person-phenotypicSexCode).
 
 Documents observed phenotypic sex where recorded, representing biological characteristics rather than gender identity. Aligned with NHS PDS `PERSON_PHENOTYPIC_SEX`.
 
-{% schema_table page.data_model sexCode expanded %}
+{% schema_table page.data_model phenotypicSexCode expanded %}
 
 ### Ethnicity Code Vocabulary
 
@@ -532,11 +532,11 @@ Aligned with the FHIR [`date-accuracy-indicator`](https://build.fhir.org/ig/hl7a
 
 ### Person Relationship Code Vocabulary
 
-Used by [`PersonRelationship.relationship`](#personrelationship-relationship).
+Used by [`PersonRelationship.personRelationshipCode`](#personrelationship-personRelationshipCode).
 
 Characterises personal relationships between individuals, including family, spousal, foster, adoptive, and other social connections. Aligned with the HL7 v3 [`PersonalRelationshipRoleType`](https://terminology.hl7.org/CodeSystem-v3-RoleCode.html) value set.
 
-{% schema_table page.data_model relationship %}
+{% schema_table page.data_model personRelationshipCode %}
 
 ## Alignment with other specifications
 

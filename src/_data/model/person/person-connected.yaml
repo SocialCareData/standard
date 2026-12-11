@@ -37,7 +37,7 @@ imports:
 #   address                     0..*
 #   contact                     0..1
 #   genderCode                  0..1
-#   sexCode                     0..1
+#   phenotypicSexCode           0..1
 #   ethnicityCode               0..1
 #   relatedPerson               0..1
 #   primaryContactProfessional  0..*
@@ -60,7 +60,7 @@ classes:
       - address
       - contact
       - genderCode
-      - sexCode
+      - phenotypicSexCode
       - ethnicityCode
       - relatedPerson
       - primaryContactProfessional

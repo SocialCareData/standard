@@ -25,14 +25,14 @@
   ],
 
   "genderCode":    "2",
-  "sexCode":       "2",
+  "phenotypicSexCode": "2",
   "ethnicityCode": "17",
 
   "relatedPerson": [
     {
       "@type": "PersonRelationship",
       "identifier": { "@type": "Identifier", "value": "9100099999", "system": "https://fhir.nhs.uk/Id/nhs-number" },
-      "relationship": ["DAU"]
+      "personRelationshipCode": ["DAU"]
     }
   ],
 

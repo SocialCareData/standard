@@ -65,7 +65,7 @@ data_model: src/_data/model/person/person-subject-of-care.yaml
 
 ### Phenotypic Sex Code Taxonomy
 
-{% schema_table page.data_model sexCode %}
+{% schema_table page.data_model phenotypicSexCode %}
 
 ### Ethnicity Code Taxonomy
 
@@ -73,4 +73,4 @@ data_model: src/_data/model/person/person-subject-of-care.yaml
 
 ### Person Relationship Code Taxonomy
 
-{% schema_table page.data_model relationship %}
+{% schema_table page.data_model personRelationshipCode %}

@@ -63,7 +63,7 @@ classes:
       - address
       - contact
       - genderCode
-      - sexCode
+      - phenotypicSexCode
       - ethnicityCode
       - relatedPerson
       - primaryContactProfessional
@@ -79,7 +79,7 @@ classes:
       qualified by one or more relationship codes.
     slots:
       - identifier
-      - relationship
+      - personRelationshipCode
     slot_usage:
       identifier:
         required: true
@@ -171,8 +171,8 @@ slots:
     multivalued: false
     required: false
     description: The person's stated gender.
-  sexCode:
-    slot_uri: p:sexCode
+  phenotypicSexCode:
+    slot_uri: p:phenotypicSexCode
     range: PhenotypicSexCode
     multivalued: false
     required: false
@@ -212,8 +212,8 @@ slots:
       identified. Uses the Identifier structure.
 
   # --- PersonRelationship ---
-  relationship:
-    slot_uri: p:relationship
+  personRelationshipCode:
+    slot_uri: p:personRelationshipCode
     range: PersonRelationshipCode
     required: true
     multivalued: true

@@ -27,19 +27,19 @@
   ],
 
   "genderCode":    "2",
-  "sexCode":       "2",
+  "phenotypicSexCode": "2",
   "ethnicityCode": "13",
 
   "relatedPerson": [
     {
       "@type": "PersonRelationship",
       "identifier": { "@type": "Identifier", "value": "9009999991", "system": "https://fhir.nhs.uk/Id/nhs-number" },
-      "relationship": ["MTH"]
+      "personRelationshipCode": ["MTH"]
     },
     {
       "@type": "PersonRelationship",
       "identifier": { "@type": "Identifier", "value": "LA-67890", "system": "https://example.org/Id/local-authority-id" },
-      "relationship": ["HUSB", "SPS"]
+      "personRelationshipCode": ["HUSB", "SPS"]
     }
   ],
 

@@ -204,23 +204,8 @@
         "usual": "nuc:Usual"
       }
     },
-    "postcode": "p:postcode",
-    "preferredName": "p:preferredName",
-    "primaryContactProfessional": {
-      "@id": "p:primaryContactProfessional",
-      "@type": "@id",
-      "@container": "@set"
-    },
-    "proficiencyLevel": "p:proficiencyLevel",
-    "questionId": "p:questionId",
-    "questionText": "p:questionText",
-    "relatedPerson": {
-      "@id": "p:relatedPerson",
-      "@type": "@id",
-      "@container": "@set"
-    },
-    "relationship": {
-      "@id": "p:relationship",
+    "personRelationshipCode": {
+      "@id": "p:personRelationshipCode",
       "@type": "@vocab",
       "@container": "@set",
       "@context": {
@@ -333,12 +318,8 @@
         "Wife": "prc:WIFE"
       }
     },
-    "required": {
-      "@id": "p:required",
-      "@type": "xsd:boolean"
-    },
-    "sexCode": {
-      "@id": "p:sexCode",
+    "phenotypicSexCode": {
+      "@id": "p:phenotypicSexCode",
       "@type": "@vocab",
       "@context": {
         "@vocab": "https://ns.socialcaredata.io/phenotypic-sex-code#",
@@ -348,6 +329,25 @@
         "Not Known": "psc:NotKnown",
         "X": "psc:NotKnown"
       }
+    },
+    "postcode": "p:postcode",
+    "preferredName": "p:preferredName",
+    "primaryContactProfessional": {
+      "@id": "p:primaryContactProfessional",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "proficiencyLevel": "p:proficiencyLevel",
+    "questionId": "p:questionId",
+    "questionText": "p:questionText",
+    "relatedPerson": {
+      "@id": "p:relatedPerson",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "required": {
+      "@id": "p:required",
+      "@type": "xsd:boolean"
     },
     "specialCommunicationNeeds": "p:specialCommunicationNeeds",
     "startDateTime": {
