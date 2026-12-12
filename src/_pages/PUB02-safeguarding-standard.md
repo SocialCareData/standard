@@ -10,7 +10,7 @@ tags:
   - Publication
   - Safeguarding
 reference: PUB02
-status: draft
+status: alpha
 data_model: src/_data/model/safeguarding/safeguarding-standard.yaml
 editors:
   - name: Neil Majithia

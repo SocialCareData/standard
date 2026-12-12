@@ -11,7 +11,7 @@ tags:
 reference: PUB03
 publication_group: guide
 status: draft
-version_number: "1.0"
+version_number: "0.1.0"
 editors:
   - name: Andrew Newman
     organisation: Open Data Institute

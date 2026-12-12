@@ -10,7 +10,8 @@ tags:
   - MAIS
 reference: PUB04
 publication_group: guide
-version_number: "1.0"
+status: draft
+version_number: "0.1.0"
 editors:
   - name: Matthieu Bosquet
     organisation: Open Data Institute

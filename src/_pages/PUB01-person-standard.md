@@ -9,7 +9,7 @@ tags:
   - Person
   - Publication
 reference: PUB01
-status: draft
+status: alpha
 data_model: src/_data/model/person/person-standard.yaml
 editors:
   - name: Neil Majithia
