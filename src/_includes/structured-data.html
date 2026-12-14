@@ -3,7 +3,8 @@
 
   - Homepage:        Organization + WebSite
   - Standards pages: TechArticle (any page using layout: publication), with
-                     Ontology/SHACL .ttl files from other_formats as `encoding`
+                     Ontology/SHACL .trig (or older .ttl) files from
+                     other_formats as `encoding`
   - Article pages:   Article (any page using layout: article)
   - Posts:           Article (any page located under /_posts)
 
@@ -78,7 +79,7 @@
 <!-- Publication structured data -->
 {%- elsif page.layout == "publication" %}
 {%- assign version_number = page.version_number | default: page.model_version %}
-{%- assign rdf_formats = page.other_formats | where_exp: "format", "format.url contains '.ttl'" %}
+{%- assign rdf_formats = page.other_formats | where_exp: "format", "format.url contains '.trig' or format.url contains '.ttl'" %}
         <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -97,7 +98,7 @@
     {
       "@type": "MediaObject",
       "name": {{ format.label | jsonify }},
-      "encodingFormat": "text/turtle",
+      "encodingFormat": {% if format.url contains '.trig' %}"application/trig"{% else %}"text/turtle"{% endif %},
       "url": {{ format.url | jsonify }},
       "contentUrl": {{ format.url | replace_first: "https://github.com/", "https://raw.githubusercontent.com/" | replace_first: "/blob/", "/" | jsonify }}
     }{% unless forloop.last %},{% endunless %}{% endfor %}

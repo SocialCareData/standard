@@ -1,8 +1,8 @@
 name: Sync ontology
 
-# Regenerates the OWL, SHACL, JSON Schema and ER diagram artifacts from the
-# LinkML schemas, converts the JSON-LD examples and their expectations.json to
-# TriG (examples/ and tests/), and opens a pull request on
+# Regenerates the OWL and SHACL (as TriG), JSON Schema and ER diagram artifacts
+# from the LinkML schemas, converts the JSON-LD examples and their
+# expectations.json to TriG (examples/ and tests/), and opens a pull request on
 # SocialCareData/ontology with whatever changed.
 
 on:
@@ -44,8 +44,9 @@ jobs:
       - name: Install LinkML
         run: pip install -r src/assets/scripts/requirements.txt
 
-      # Also writes <name>.trig beside each ontology and shapes <name>.ttl: the
-      # same triples, in a graph named by the file's owl:versionIRI.
+      # Writes each ontology and its shapes as <name>.trig and <name>-shape.trig.
+      # LinkML's Turtle is only a build step: it is deleted, so only the TriG is
+      # published (and rsync --delete below removes any old .ttl downstream).
       - name: Generate ontology and shapes
         timeout-minutes: 15
         run: python src/assets/scripts/build_ontology.py --out "$RUNNER_TEMP/ontology"

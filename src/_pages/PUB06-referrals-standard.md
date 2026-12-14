@@ -24,9 +24,9 @@ other_formats:
   - label: Table view
     url: /PUB06_referrals_standard_table
   - label: Ontology
-    url: https://github.com/SocialCareData/ontology/blob/main/referrals/referrals-standard.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/referrals/referrals-standard.trig
   - label: SHACL
-    url: https://github.com/SocialCareData/ontology/blob/main/referrals/referrals-standard-shape.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/referrals/referrals-standard-shape.trig
 non_technical_summary: |
   Referrals, requests, and quality-of-care concerns are often captured in questionnaire-style forms and exchanged inconsistently between organisations, with a heavy reliance on manual form-filling. In turn, this limits the reusability of information across systems and creates inefficiency for practitioners and partner organisations. Where integrations do exist, the underlying information is often specific to one pathway and cannot easily be reused across similar referral, request, notification or transition scenarios.
 
@@ -884,8 +884,8 @@ What a response says. Each status is what the responder said at one point in tim
 
 This standard is also published as machine-readable files in the [SocialCareData/ontology](https://github.com/SocialCareData/ontology) repository:
 
-- [referrals-standard.ttl](https://github.com/SocialCareData/ontology/blob/main/referrals/referrals-standard.ttl) - the ontology (OWL, in Turtle): classes, properties and controlled vocabularies.
-- [referrals-standard-shape.ttl](https://github.com/SocialCareData/ontology/blob/main/referrals/referrals-standard-shape.ttl) - the SHACL shape: the rules a record must meet, such as required fields, allowed values and formats.
+- [referrals-standard.trig](https://github.com/SocialCareData/ontology/blob/main/referrals/referrals-standard.trig) - the ontology (OWL, in TriG): classes, properties and controlled vocabularies.
+- [referrals-standard-shape.trig](https://github.com/SocialCareData/ontology/blob/main/referrals/referrals-standard-shape.trig) - the SHACL shape: the rules a record must meet, such as required fields, allowed values and formats.
 - [context.jsonld](https://github.com/SocialCareData/ontology/blob/main/referrals/context.jsonld) - the JSON-LD context, which maps the field names in a JSON record to the ontology.
 
 To check your data:

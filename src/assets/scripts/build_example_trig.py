@@ -38,13 +38,12 @@ manifest in the style of the W3C SHACL test suite (``mf:``/``sht:``)::
   (the example's graph above), its shapes graph and the expected
   ``sh:ValidationReport``.
 
-* **The shapes graph** is the shapes file validate_examples.py checks the
-  folder against, by the ``owl:versionIRI`` build_ontology.py gives it, named
-  by the module or profile and its pinned version, e.g.
-  ``https://shapes.socialcaredata.io/placements/2.0.0`` for
-  placements-standard-shape.ttl. It is not the name of a TriG graph: the
-  published TriG puts all the release's shapes in one graph, and validating
-  against all of them at once gives different results. Each ontology links back to its manifest
+* **The shapes graph** is the shapes validate_examples.py checks the folder
+  against, by the ``owl:versionIRI`` build_ontology.py gives them, named by the
+  module or profile and its pinned version, e.g.
+  ``https://shapes.socialcaredata.io/placements/2.0.0``. It is not the name of
+  a TriG graph: the published TriG puts all the release's shapes in one graph,
+  and validating against all of them at once gives different results. Each ontology links back to its manifest
   with ``prof:hasResource`` / ``role:validation``.
 
 * **Every entry comes from expectations.json**, valid examples included: its
@@ -85,6 +84,8 @@ from build_ontology import (
     REPO_ROOT,
     TEST_BASE,
     BuildError,
+    load_schemas,
+    resolve_pins,
     shapes_iri,
     test_iri,
     test_suites,
@@ -99,7 +100,6 @@ from validate_examples import (
     expand_iri,
     load_example,
     module_context,
-    shape_path,
 )
 
 GRAPH_BASE = "https://example.socialcaredata.io/"
@@ -137,12 +137,17 @@ def example_context(path: Path) -> dict:
     return json.loads(target.read_text(encoding="utf-8"))["@context"]
 
 
-def folder_shapes(folder: Path, shapes_root: Path) -> Path:
-    """The shape file the folder's examples are validated against."""
-    try:
-        return shape_path(folder, shapes_root)
-    except FileNotFoundError as exc:
-        raise BuildError(f"{exc}; run build_ontology.py --out {shapes_root} first") from exc
+def folder_slug(folder: Path) -> str:
+    """The examples folder's path below examples/ joined by ``-``: its module or profile's manifest key."""
+    return "-".join(folder.relative_to(EXAMPLES).parts)
+
+
+def shapes_graph(folder: Path, pins: dict[str, str]) -> str:
+    """The version IRI of the shapes the folder's examples are validated against."""
+    slug = folder_slug(folder)
+    if slug not in pins:
+        raise BuildError(f"examples/{folder.relative_to(EXAMPLES)}: {slug!r} is not a module or profile pinned in manifest.yaml")
+    return version_iri(shapes_iri(slug), str(pins[slug]))
 
 
 def example_graph_iri(path: Path, version: str) -> str:
@@ -154,10 +159,10 @@ def example_graph_iri(path: Path, version: str) -> str:
     return f"{GRAPH_BASE}{slug}/{version}"
 
 
-def graph_comment(path: Path, entry: dict, shapes_root: Path) -> str:
-    """What the record demonstrates: conformance, or the violations it is pinned to."""
+def graph_comment(path: Path, entry: dict, shapes: str) -> str:
+    """What the record demonstrates: conformance to ``shapes``, or the violations it is pinned to."""
     if entry["conforms"]:
-        return f"conforms to {folder_shapes(path.parent, shapes_root).name}"
+        return f"conforms to {shapes}"
     violations = entry["violations"]
     if not violations:
         return "invalid example"
@@ -198,16 +203,19 @@ def build(out_dir: Path) -> tuple[list[Path], list[Path]]:
     version = str(manifest["ontology_version"])
     if not IRI_SEGMENT.fullmatch(version):
         raise BuildError(f"ontology_version {version!r} cannot be used as an IRI path segment")
+    # The version each module or profile resolves to, "latest" included.
+    pins = {key: schema.version for key, schema in resolve_pins(load_schemas(), manifest).items()}
     folders = list(test_suites().values())
-    examples = build_examples(out_dir, folders, version)
-    tests = [build_tests(out_dir, folder, version, manifest) for folder in folders]
+    examples = build_examples(out_dir, folders, version, pins)
+    tests = [build_tests(out_dir, folder, version, manifest, pins) for folder in folders]
     return examples, tests
 
 
-def build_examples(out_dir: Path, folders: list[Path], version: str) -> list[Path]:
+def build_examples(out_dir: Path, folders: list[Path], version: str, pins: dict[str, str]) -> list[Path]:
     """One examples/<path>/<name>.trig per JSON-LD example."""
     written: list[Path] = []
     for folder in folders:
+        shapes = shapes_graph(folder, pins)
         expectations = load_expectations(folder)
         for path in sorted(folder.glob("*.jsonld")):
             rel = path.relative_to(EXAMPLES)
@@ -217,7 +225,7 @@ def build_examples(out_dir: Path, folders: list[Path], version: str) -> list[Pat
             named = NamedGraph(
                 iri=example_graph_iri(path, version),
                 graph=graph,
-                comment=graph_comment(path, expectation_for(path, expectations), out_dir),
+                comment=graph_comment(path, expectation_for(path, expectations), shapes),
             )
             dest = out_dir / "examples" / rel.with_suffix(".trig")
             header = [line.format(source=f"src/_data/model/examples/{rel}") for line in HEADER]
@@ -229,17 +237,13 @@ def build_examples(out_dir: Path, folders: list[Path], version: str) -> list[Pat
     return written
 
 
-def build_tests(out_dir: Path, folder: Path, version: str, manifest: dict) -> Path:
+def build_tests(out_dir: Path, folder: Path, version: str, manifest: dict, pins: dict[str, str]) -> Path:
     """tests/<folder>.trig: the folder's expectations.json as a SHACL test manifest."""
     rel_dir = folder.relative_to(EXAMPLES)
-    slug = "-".join(rel_dir.parts)
-    pins = {**(manifest.get("modules") or {}), **(manifest.get("profiles") or {})}
-    if slug not in pins:
-        raise BuildError(f"examples/{rel_dir}: {slug!r} is not a module or profile pinned in manifest.yaml")
+    slug = folder_slug(folder)
+    shapes = shapes_graph(folder, pins)
     expectations = load_expectations(folder)
     prefixes = context_prefixes(module_context(rel_dir.parts[0]))
-    folder_shapes(folder, out_dir)  # fails early if the folder has no published shapes
-    shapes_graph = URIRef(version_iri(shapes_iri(slug), str(pins[slug])))
 
     graph = Graph(bind_namespaces="none")
     for prefix, namespace in prefixes.items():
@@ -266,12 +270,12 @@ def build_tests(out_dir: Path, folder: Path, version: str, manifest: dict) -> Pa
         entries.append(entry)
         graph.add((entry, RDF.type, SHT.Validate))
         graph.add((entry, MF.name, Literal(path.stem)))
-        graph.add((entry, RDFS.label, Literal(f"{path.name} {graph_comment(path, pinned, out_dir)}")))
+        graph.add((entry, RDFS.label, Literal(f"{path.name} {graph_comment(path, pinned, shapes)}")))
         graph.add((entry, SCT.validatorExample, Literal(bool(pinned["validatorExample"]))))
         action = BNode()
         graph.add((entry, MF.action, action))
         graph.add((action, SHT.dataGraph, URIRef(example_graph_iri(path, version))))
-        graph.add((action, SHT.shapesGraph, shapes_graph))
+        graph.add((action, SHT.shapesGraph, URIRef(shapes)))
         report = BNode()
         graph.add((entry, MF.result, report))
         graph.add((report, RDF.type, SH.ValidationReport))

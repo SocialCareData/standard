@@ -396,7 +396,7 @@ def check(shapes_root: Path, update: bool) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--shapes", type=Path,
-                        help="tree written by build_ontology.py --out; built afresh if omitted")
+                        help="tree written by build_ontology.py --out --keep-turtle; built afresh if omitted")
     parser.add_argument("--update", action="store_true",
                         help=f"rewrite each folder's {EXPECTATIONS} from the current shapes")
     args = parser.parse_args()
@@ -409,7 +409,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         shapes_root = Path(tmp) / "ontology"
         try:
-            build_ontology.build(shapes_root)
+            build_ontology.build(shapes_root, keep_turtle=True)
         except build_ontology.BuildError as exc:
             print(f"::error::could not build the shapes: {exc}", file=sys.stderr)
             return 1

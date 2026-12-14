@@ -5,7 +5,7 @@ description: >-
   A single LinkML data model for the Care Needs Assessments and Care Plans Standard (PUB05).
   This standard defines the shared, back-end fields of information for assessments and care plans.
 license: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-version: 1.0.0
+version: 0.1.0
 
 prefixes:
   linkml: https://w3id.org/linkml/

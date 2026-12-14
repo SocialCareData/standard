@@ -12,7 +12,7 @@ description: >-
   SHACL generated from this file is the LinkML equivalent of the hand-written
   manual-person-subject-of-care-shacl-shape.ttl.
 license: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-version: 1.0.0
+version: 0.1.0
 
 prefixes:
   linkml: https://w3id.org/linkml/

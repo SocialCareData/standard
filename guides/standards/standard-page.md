@@ -25,9 +25,9 @@ other_formats:
   - label: Table view
     url: /PUB00_placements_standard_table
   - label: Ontology
-    url: https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard.trig
   - label: SHACL
-    url: https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard-shape.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard-shape.trig
 changelog:
   - Added placementSource property
 data_model_diff: /PUB00_placements_standard_diff_v1_v2
@@ -144,7 +144,7 @@ Take the values from the files in `src/_data/model/examples/`, so the page shows
 
 ## Other sections
 
-- **Ontology**: link to the release, for example `[placements-standard.ttl](https://github.com/SocialCareData/ontology/releases/latest)`.
+- **Ontology**: link to the release, for example `[placements-standard.trig](https://github.com/SocialCareData/ontology/releases/latest)`.
 - **Taxonomies**: one subsection per vocabulary. See [Vocabularies](vocabularies.md).
 - **Validation**: what the SHACL shape checks, a link to [/validator](https://standard.socialcaredata.io/validator) and the `npx` command. Copy this section from PUB00 and change the shape name.
 - **Report an issue** and **Changelog**: keep the two includes as they are.

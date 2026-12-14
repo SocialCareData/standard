@@ -23,9 +23,9 @@ other_formats:
   - label: Table view
     url: /PUB02_safeguarding_standard_table
   - label: Ontology
-    url: https://github.com/SocialCareData/ontology/blob/main/safeguarding/safeguarding-standard.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/safeguarding/safeguarding-standard.trig
   - label: SHACL
-    url: https://github.com/SocialCareData/ontology/blob/main/safeguarding/safeguarding-standard-shape.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/safeguarding/safeguarding-standard-shape.trig
 non_technical_summary: |
   The Person Standard enables us to describe core attributes of a person in care, like their name or age, but not any safeguarding information about them. To that end we've built the Safeguarding Standard, a set of connected points of data that, together, can build a picture of a person's context and care history.
 
@@ -786,8 +786,8 @@ Used by [`LinkedRecord.recordRelationship`](#linkedrecord-recordRelationship). C
 
 This standard is also published as machine-readable files in the [SocialCareData/ontology](https://github.com/SocialCareData/ontology) repository:
 
-- [safeguarding-standard.ttl](https://github.com/SocialCareData/ontology/blob/main/safeguarding/safeguarding-standard.ttl) - the ontology (OWL, in Turtle): classes, properties and controlled vocabularies.
-- [safeguarding-standard-shape.ttl](https://github.com/SocialCareData/ontology/blob/main/safeguarding/safeguarding-standard-shape.ttl) - the SHACL shape: the rules a record must meet, such as required fields, allowed values and formats.
+- [safeguarding-standard.trig](https://github.com/SocialCareData/ontology/blob/main/safeguarding/safeguarding-standard.trig) - the ontology (OWL, in TriG): classes, properties and controlled vocabularies.
+- [safeguarding-standard-shape.trig](https://github.com/SocialCareData/ontology/blob/main/safeguarding/safeguarding-standard-shape.trig) - the SHACL shape: the rules a record must meet, such as required fields, allowed values and formats.
 - [context.jsonld](https://github.com/SocialCareData/ontology/blob/main/safeguarding/context.jsonld) - the JSON-LD context, which maps the field names in a JSON record to the ontology.
 
 To check your data:

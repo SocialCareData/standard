@@ -24,9 +24,9 @@ other_formats:
   - label: Table view
     url: /PUB00_placements_standard_table
   - label: Ontology
-    url: https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard.trig
   - label: SHACL
-    url: https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard-shape.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard-shape.trig
 changelog:
   - Removed unused quality assurance fields
   - Added data validation rules
@@ -482,8 +482,8 @@ Used by `additionalSupport` on [PlacementRequirements](#placementrequirements).
 
 This standard is also published as machine-readable files in the [SocialCareData/ontology](https://github.com/SocialCareData/ontology) repository:
 
-- [placements-standard.ttl](https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard.ttl) - the ontology (OWL, in Turtle): classes, properties and controlled vocabularies.
-- [placements-standard-shape.ttl](https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard-shape.ttl) - the SHACL shape: the rules a record must meet, such as required fields, allowed values and formats.
+- [placements-standard.trig](https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard.trig) - the ontology (OWL, in TriG): classes, properties and controlled vocabularies.
+- [placements-standard-shape.trig](https://github.com/SocialCareData/ontology/blob/main/placements/placements-standard-shape.trig) - the SHACL shape: the rules a record must meet, such as required fields, allowed values and formats.
 - [context.jsonld](https://github.com/SocialCareData/ontology/blob/main/placements/context.jsonld) - the JSON-LD context, which maps the field names in a JSON record to the ontology.
 - [csv-metadata.json](https://github.com/SocialCareData/ontology/blob/main/placements/csv-metadata.json) - CSV on the Web metadata, which maps CSV columns to the same fields.
 

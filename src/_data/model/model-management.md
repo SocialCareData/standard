@@ -10,7 +10,7 @@ too, but are committed here (see [JSON-LD contexts](#json-ld-contexts)).
 | Repository | Holds |
 | --- | --- |
 | this one | LinkML schemas, generated JSON-LD contexts, JSON-LD examples, release manifest |
-| [SocialCareData/ontology](https://github.com/SocialCareData/ontology) | generated OWL (`*.ttl`) and SHACL (`*-shape.ttl`), and a copy of the contexts |
+| [SocialCareData/ontology](https://github.com/SocialCareData/ontology) | generated OWL (`*.trig`) and SHACL (`*-shape.trig`), as TriG, and a copy of the contexts |
 
 Each module's own `README.md` covers what is specific to that module.
 
@@ -218,13 +218,15 @@ the CSVW it supports.
 request on [SocialCareData/ontology](https://github.com/SocialCareData/ontology)
 with:
 
-- `<module>/<schema>.ttl` (OWL) and `<module>/<schema>-shape.ttl` (SHACL) for every schema;
-- `social-care.ttl` at the root, which `owl:imports` each module at the version
-  pinned in `manifest.yaml`;
-- `social-care-shape.ttl` at the root, which likewise `owl:imports` each of
-  those modules' shapes files;
-- a `.trig` beside each of those `.ttl` files, with the same triples in one named
-  graph, written by `build_ontology.py` from the Turtle.
+- `<module>/<schema>.trig` (OWL) and `<module>/<schema>-shape.trig` (SHACL) for every schema;
+- `social-care.trig` at the root, which `owl:imports` each module's `.trig` at
+  the version pinned in `manifest.yaml`;
+- `social-care-shape.trig` at the root, which likewise `owl:imports` each of
+  those modules' `-shape.trig` files.
+
+Each file holds its triples in one named graph. LinkML generates Turtle, so the
+build writes each file as `.ttl` first and then converts it, but only the TriG
+is published (`build_ontology.py --keep-turtle` keeps the `.ttl` locally).
 
 Every ontology and shapes file is a versioned `owl:Ontology`. A module and its
 shapes carry the module's version; the release and its shapes carry
@@ -239,12 +241,12 @@ would apply to every person.
 
 | File | Ontology | Version IRI | TriG graph |
 |---|---|---|---|
-| `placements/placements-standard.ttl` | `https://ns.socialcaredata.io/placements` | `…/placements/2.0.0` | `https://ns.socialcaredata.io/0.1.0` |
-| `placements/placements-standard-shape.ttl` | `https://shapes.socialcaredata.io/placements` | `…/placements/2.0.0` | `https://shapes.socialcaredata.io/0.1.0` |
-| `social-care.ttl` | `https://ns.socialcaredata.io/` | `…/0.1.0` | `https://ns.socialcaredata.io/0.1.0` |
-| `social-care-shape.ttl` | `https://shapes.socialcaredata.io/` | `…/0.1.0` | `https://shapes.socialcaredata.io/0.1.0` |
-| `person/person-connected.ttl` | `https://ns.socialcaredata.io/person-connected` | `…/person-connected/1.0.0` | `https://ns.socialcaredata.io/person-connected/0.1.0` |
-| `person/person-connected-shape.ttl` | `https://shapes.socialcaredata.io/person-connected` | `…/person-connected/1.0.0` | `https://shapes.socialcaredata.io/person-connected/0.1.0` |
+| `placements/placements-standard.trig` | `https://ns.socialcaredata.io/placements` | `…/placements/2.0.0` | `https://ns.socialcaredata.io/0.1.0` |
+| `placements/placements-standard-shape.trig` | `https://shapes.socialcaredata.io/placements` | `…/placements/2.0.0` | `https://shapes.socialcaredata.io/0.1.0` |
+| `social-care.trig` | `https://ns.socialcaredata.io/` | `…/0.1.0` | `https://ns.socialcaredata.io/0.1.0` |
+| `social-care-shape.trig` | `https://shapes.socialcaredata.io/` | `…/0.1.0` | `https://shapes.socialcaredata.io/0.1.0` |
+| `person/person-connected.trig` | `https://ns.socialcaredata.io/person-connected` | `…/person-connected/1.0.0` | `https://ns.socialcaredata.io/person-connected/0.1.0` |
+| `person/person-connected-shape.trig` | `https://shapes.socialcaredata.io/person-connected` | `…/person-connected/1.0.0` | `https://shapes.socialcaredata.io/person-connected/0.1.0` |
 
 Each module's shapes are still meant to be used on their own, as the validator
 does: validating against the whole shared shapes graph gives different results,
@@ -253,17 +255,17 @@ because several modules have shapes for the same class (each has its own
 
 Each module's shapes are named below its shapes ontology, e.g.
 `https://shapes.socialcaredata.io/placements/AddressShape` (written
-`shapes:AddressShape` in `placements-standard-shape.ttl`). That keeps each
+`shapes:AddressShape` in `placements-standard-shape.trig`). That keeps each
 module's copy separate in the shared graph, so one standard's shapes can be
 queried out of it.
 A shapes file does not `owl:imports` its ontology, because data-standard-validator
-refuses shapes that do (`social-care-shape.ttl`, which only imports, is the
+refuses shapes that do (`social-care-shape.trig`, which only imports, is the
 exception: the validator is never pointed at it). Each ontology points to its
 shapes' version IRI with `sh:shapesGraph`, and lists them and its
 SHACL test manifest (see [Validation](#validation)) as
 [`prof:hasResource`](https://www.w3.org/TR/dx-prof/) with the roles
 `role:constraints` and `role:validation`. The release links to
-`social-care-shape.ttl` and to every test manifest.
+`social-care-shape.trig` and to every test manifest.
 
 To cut a release, update the module versions and `ontology_version` in
 `manifest.yaml`. `social-care.yaml` declares no version: the build gives it
@@ -328,7 +330,7 @@ npx @theodi/data-standard-validator -s https://raw.githubusercontent.com/SocialC
 
 The shapes for every standard are published to
 [SocialCareData/ontology](https://github.com/SocialCareData/ontology), as
-`<module>/<module>-standard-shape.ttl`.
+`<module>/<module>-standard-shape.trig`.
 
 Or use the browser version at <https://standard.socialcaredata.io/validator>.
 It fetches shapes and contexts from

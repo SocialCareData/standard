@@ -34,7 +34,7 @@ modules:
   placements: 2.0.0
 ```
 
-The version must match the `version:` in the model file exactly. A standard with profiles, such as person, lists them under `profiles:`.
+The version must match the `version:` in the model file exactly. To take the highest version in the model files instead, leave it empty (`placements:`) or write `latest`. A standard with profiles, such as person, lists them under `profiles:`.
 
 `imports.json` (paths are relative to a module folder, without `.yaml`):
 
@@ -65,7 +65,7 @@ merge to main ──► Sync ontology workflow ──► pull request on SocialC
 
 1. **Pin the versions.** In `manifest.yaml`, set each module to the version you want to release, and set `ontology_version` to today's date, for example `v2026-11-09`.
 2. **Merge to `main`.** Any change under `src/_data/model/` starts the **Sync ontology** workflow. It runs [`build_ontology.py`](../../src/assets/scripts/build_ontology.py) and opens (or updates) a pull request on the ontology repository called **Sync ontology from standard**.
-3. **Review and merge that pull request.** Check the `.ttl` changes look as you expect.
+3. **Review and merge that pull request.** Check the `.trig` changes look as you expect.
 4. **Publish a release** on the ontology repository:
     1. Go to **Releases > Draft a new release**.
     2. Create a tag with the same name as `ontology_version`, for example `v2026-11-09`.

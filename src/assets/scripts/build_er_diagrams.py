@@ -8,7 +8,7 @@ never be hand-edited. Run it after build_ontology.py, into the same tree::
     python src/assets/scripts/build_ontology.py    --out build/ontology
     python src/assets/scripts/build_er_diagrams.py --out build/ontology
 
-It writes ``<module>/<stem>-erdiagram.md`` next to each ``<stem>.ttl``, plus
+It writes ``<module>/<stem>-erdiagram.md`` next to each ``<stem>.trig``, plus
 ``social-care-erdiagram.md`` for the whole release at the root. Each is a
 Markdown file holding a Mermaid ``erDiagram``, which GitHub renders in place.
 The diagrams cover exactly the schemas build_ontology.py publishes (see

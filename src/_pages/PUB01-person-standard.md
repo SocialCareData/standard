@@ -24,11 +24,11 @@ other_formats:
   - label: Table view
     url: /PUB01_person_standard_table
   - label: Ontology
-    url: https://github.com/SocialCareData/ontology/blob/main/person/person-standard.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/person/person-standard.trig
   - label: SHACL (subject of care)
-    url: https://github.com/SocialCareData/ontology/blob/main/person/person-subject-of-care-shape.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/person/person-subject-of-care-shape.trig
   - label: SHACL (connected person)
-    url: https://github.com/SocialCareData/ontology/blob/main/person/person-connected-shape.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/person/person-connected-shape.trig
 non_technical_summary: |
   The core objective of our work is to facilitate the sharing of information about a person in care (whether a child or an adult) between agencies and organisations across the country (multi-agency information sharing). To do so, each of these agencies and organisations must be speaking the same "language" talking about the person, communicating with each other in the same way. This requires a common data model for identifying and describing a person across data systems, which we have designed here in our **Person Standard**.
 
@@ -549,9 +549,9 @@ The Person Standard is a reduced subset of the FHIR `Patient` resource, extended
 
 This standard is also published as machine-readable files in the [SocialCareData/ontology](https://github.com/SocialCareData/ontology) repository:
 
-- [person-standard.ttl](https://github.com/SocialCareData/ontology/blob/main/person/person-standard.ttl) - the ontology (OWL, in Turtle): classes, properties and controlled vocabularies.
-- [person-subject-of-care-shape.ttl](https://github.com/SocialCareData/ontology/blob/main/person/person-subject-of-care-shape.ttl) - the SHACL shape for a person who is the subject of care: the rules a record must meet, such as required fields, allowed values and formats.
-- [person-connected-shape.ttl](https://github.com/SocialCareData/ontology/blob/main/person/person-connected-shape.ttl) - the SHACL shape for a connected person, such as a relative or carer, with fewer required fields (see [Connected Person profile](#connected-person-profile)).
+- [person-standard.trig](https://github.com/SocialCareData/ontology/blob/main/person/person-standard.trig) - the ontology (OWL, in TriG): classes, properties and controlled vocabularies.
+- [person-subject-of-care-shape.trig](https://github.com/SocialCareData/ontology/blob/main/person/person-subject-of-care-shape.trig) - the SHACL shape for a person who is the subject of care: the rules a record must meet, such as required fields, allowed values and formats.
+- [person-connected-shape.trig](https://github.com/SocialCareData/ontology/blob/main/person/person-connected-shape.trig) - the SHACL shape for a connected person, such as a relative or carer, with fewer required fields (see [Connected Person profile](#connected-person-profile)).
 - [context.jsonld](https://github.com/SocialCareData/ontology/blob/main/person/context.jsonld) - the JSON-LD context, which maps the field names in a JSON record to the ontology.
 
 To check your data:

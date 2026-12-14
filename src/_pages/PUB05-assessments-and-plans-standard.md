@@ -21,9 +21,9 @@ other_formats:
   - label: Table view
     url: /PUB05_assessments_and_plans_standard_table
   - label: Ontology
-    url: https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/assessments-and-plans-standard.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/assessments-and-plans-standard.trig
   - label: SHACL
-    url: https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/assessments-and-plans-standard-shape.ttl
+    url: https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/assessments-and-plans-standard-shape.trig
 non_technical_summary: |
   As part of the joined-up care workstream, we’re working on standardising care needs assessments and plans. Each are important components of an adult’s social care: an assessment is conducted when an adult contacts (or is referred to) a local authority’s social services team, and a social care plan is created immediately after if the person is assessed to be eligible.
 
@@ -450,8 +450,8 @@ The model is parameterised by the following controlled vocabularies.
 
 This standard is also published as machine-readable files in the [SocialCareData/ontology](https://github.com/SocialCareData/ontology) repository:
 
-- [assessments-and-plans-standard.ttl](https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/assessments-and-plans-standard.ttl) - the ontology (OWL, in Turtle): classes, properties and controlled vocabularies.
-- [assessments-and-plans-standard-shape.ttl](https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/assessments-and-plans-standard-shape.ttl) - the SHACL shape: the rules a record must meet, such as required fields, allowed values and formats.
+- [assessments-and-plans-standard.trig](https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/assessments-and-plans-standard.trig) - the ontology (OWL, in TriG): classes, properties and controlled vocabularies.
+- [assessments-and-plans-standard-shape.trig](https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/assessments-and-plans-standard-shape.trig) - the SHACL shape: the rules a record must meet, such as required fields, allowed values and formats.
 - [context.jsonld](https://github.com/SocialCareData/ontology/blob/main/assessments-and-plans/context.jsonld) - the JSON-LD context, which maps the field names in a JSON record to the ontology.
 
 To check your data:
