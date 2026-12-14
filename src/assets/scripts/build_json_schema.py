@@ -8,7 +8,7 @@ never be hand-edited. Run it after build_ontology.py, into the same tree::
     python src/assets/scripts/build_ontology.py    --out build/ontology
     python src/assets/scripts/build_json_schema.py --out build/ontology
 
-It writes ``<module>/<stem>.schema.json`` next to each ``<stem>.ttl``. The
+It writes ``<module>/<stem>.schema.json`` next to each ``<stem>.trig``. The
 schemas are exactly the ones build_ontology.py publishes (see
 :func:`build_ontology.pinned_build`): only the versions pinned in
 ``manifest.yaml``, under their unversioned names, resolved through the same

@@ -23,7 +23,9 @@ as a shared core plus two profiles:
 
 Each profile fully redefines `Person` (LinkML replaces, rather than merges, an
 imported class), so generating SHACL from a profile emits exactly one
-`p:PersonShape` plus the shared sub-entity shapes — no stray shapes. Because both
+`PersonShape` (named below the profile's shapes ontology, e.g.
+`https://shapes.socialcaredata.io/person-connected/PersonShape`) plus the shared
+sub-entity shapes — no stray shapes. Because both
 profiles inherit the identical sub-entity and vocabulary definitions from the
 core, those shapes come out equivalent across the two files. Always generate from
 a **profile** file (never the core), so `Person` carries a concrete cardinality.

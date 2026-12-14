@@ -17,7 +17,7 @@ description: >-
   the subject of care versus a related/connected person. SHACL is generated from
   the two profile files.
 license: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-version: 1.0.0
+version: 0.1.0
 
 prefixes:
   linkml: https://w3id.org/linkml/

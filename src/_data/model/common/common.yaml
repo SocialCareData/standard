@@ -5,7 +5,7 @@ description: >-
   The shared, cross-cutting objects of the Social Care MAIS ontology: the
   building blocks reused by every domain module.
 license: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
-version: 1.0.0
+version: 0.1.0
 
 prefixes:
   linkml: https://w3id.org/linkml/

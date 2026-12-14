@@ -9,13 +9,17 @@ Run it with::
 
     python src/assets/scripts/build_ontology.py --out build/ontology
 
-which produces a tree mirroring ``src/_data/model`` but carrying ``.ttl``
-ontologies and ``-shape.ttl`` SHACL shapes in place of the YAML.
+which produces a tree mirroring ``src/_data/model`` but carrying ``.trig``
+ontologies and ``-shape.trig`` SHACL shapes in place of the YAML. LinkML
+generates Turtle, so each file is first built as ``.ttl``, then written as TriG
+(see :func:`write_trig_copies`) and the Turtle deleted: only the TriG is
+published. ``--keep-turtle`` leaves the ``.ttl`` in place, which
+validate_examples.py needs to validate against the shapes.
 
 Only the schema versions pinned in ``manifest.yaml`` are published, and each is
 published under its unversioned name: if the manifest pins ``placements: 1.0.0``
 and that version lives in ``placements-standard-v1.yaml``, it is written as
-``placements/placements-standard.ttl`` (and ``placements-standard-shape.ttl``).
+``placements/placements-standard.trig`` (and ``placements-standard-shape.trig``).
 Unpinned versions are not published at all.
 
 Here are things to keep in mind:
@@ -31,10 +35,58 @@ Here are things to keep in mind:
   exactly one directory below ``src/_data/model``. The umbrella schema sits at
   the model root, so it is built against an absolute copy of the map.
 
-* **social-care.ttl is not merged.** It ``owl:imports`` the raw ``main``-branch
-  file of each module at the version pinned in ``manifest.yaml``, and describes
-  that manifest in RDF (see :func:`describe_release`), so the standard versions
-  a release is made of can be read from the ontology alone.
+* **social-care.trig and social-care-shape.trig are not merged.**
+  social-care.trig ``owl:imports`` the raw ``main``-branch ``.trig`` of each
+  module at the version pinned in ``manifest.yaml``, and describes that
+  manifest in RDF (see :func:`describe_release`), so the standard versions a
+  release is made of can be read from the ontology alone. social-care-shape.trig
+  likewise only ``owl:imports`` the shapes ``.trig`` of each of those modules
+  (see :func:`release_shapes`).
+
+* **Every ontology and shapes file is versioned.** Each declares an
+  ``owl:Ontology`` with an ``owl:versionIRI``. A module and its shapes carry the
+  module's version; the release and its shapes carry ``ontology_version``::
+
+      https://ns.socialcaredata.io/placements          owl:versionIRI .../placements/2.0.0
+      https://shapes.socialcaredata.io/placements      owl:versionIRI .../placements/2.0.0
+      https://ns.socialcaredata.io/                    owl:versionIRI .../0.1.0
+      https://shapes.socialcaredata.io/                owl:versionIRI .../0.1.0
+
+  The shapes themselves are named below their shapes ontology, one namespace
+  per module or profile (``https://shapes.socialcaredata.io/placements/AddressShape``),
+  not in the ontology's. Several modules generate a shape for the same class
+  (each module's AddressShape is its own copy), so in the shared TriG graph
+  only these names keep one module's shapes apart from another's: they are
+  what lets a query return the shapes of a single standard. A shapes file does
+  not ``owl:imports`` its ontology, unlike volunteeringdata's shapes.trig:
+  data-standard-validator refuses a shapes graph with ``owl:imports`` ("importGraph
+  parameter is required"). The link runs from the ontology to its shapes only.
+  social-care-shape.trig is the exception: it holds only imports, and the
+  validator is never pointed at it.
+
+* **Each ontology links to its shapes and tests** with ``prof:hasResource``
+  (W3C Profiles Vocabulary): ``role:constraints`` for its shapes and
+  ``role:validation`` for the SHACL test manifest build_example_trig.py writes
+  for its examples, named ``https://test.socialcaredata.io/<key>/<ontology_version>``.
+  See :func:`describe_ontology`.
+
+* **The TriG puts the release in two graphs**: every ontology the release is
+  made of (social-care.yaml and everything it imports, directly or not) in
+  ``https://ns.socialcaredata.io/<ontology_version>``, and all their shapes in
+  ``https://shapes.socialcaredata.io/<ontology_version>``, so loading the
+  release into a quad store gives one ontology graph and one shapes graph. A
+  profile the release does not import (person-connected) gets graphs of its
+  own, ``.../person-connected/<ontology_version>``: its Person shape conflicts
+  with person-subject-of-care's, and in one graph both would apply to every
+  Person. Each module's shapes are still validated on their own, as
+  validator.yml and validate_examples.py do, so the links to shapes
+  (``sh:shapesGraph``, ``prof:hasArtifact``, ``sht:shapesGraph``) name each
+  shapes file's ``owl:versionIRI``, not a TriG graph. See :func:`trig_graphs`.
+
+* **The TriG is read from the intermediate Turtle**, so it holds exactly the
+  triples LinkML generated (after the rewrites above); trig_writer checks each
+  written file reads back as the same graph. It is laid out like
+  volunteeringdata's ``ontology.trig`` and ``shapes.trig``.
 """
 
 from __future__ import annotations
@@ -53,18 +105,20 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
-from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
+from rdflib.collection import Collection
 from rdflib.compare import to_canonical_graph
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, SH
+from trig_writer import NamedGraph, TrigError, write_trig
 
 # src/assets/scripts/build_ontology.py -> repo root is four levels up.
 REPO_ROOT = Path(__file__).resolve().parents[3]
 MODEL_ROOT = REPO_ROOT / "src" / "_data" / "model"
-ASSETS_MODEL_ROOT = REPO_ROOT / "src" / "assets" / "model"
 IMPORTS_JSON = MODEL_ROOT / "imports.json"
 MANIFEST = MODEL_ROOT / "manifest.yaml"
 UMBRELLA = MODEL_ROOT / "social-care.yaml"
 CONTEXT = MODEL_ROOT / "context.jsonld"
+EXAMPLES = MODEL_ROOT / "examples"
 # Annotation namespaces that describe the CSV representation of a model (see
 # build_csvw.py). gen-owl and gen-shacl --include-annotations copy every slot
 # annotation into their output; these belong in csv-metadata.json only, so
@@ -79,6 +133,22 @@ PUBLISHED_BASE = "https://raw.githubusercontent.com/SocialCareData/ontology/main
 # already writes each schema's `version` as pav:version, so the versions the
 # release records line up with the ones each module states about itself.
 PAV = Namespace("http://purl.org/pav/")
+# Where the shapes and the SHACL test manifests are named (see the module
+# docstring): https://shapes.socialcaredata.io/placements/2.0.0 and
+# https://test.socialcaredata.io/placements/0.1.0.
+SHAPES_BASE = "https://shapes.socialcaredata.io/"
+TEST_BASE = "https://test.socialcaredata.io/"
+# W3C Profiles Vocabulary, linking each ontology to its shapes and tests.
+PROF = Namespace("http://www.w3.org/ns/dx/prof/")
+ROLE = Namespace("http://www.w3.org/ns/dx/prof/role/")
+TEST_MANIFEST = URIRef("http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#")
+MEDIA_TYPES = "https://www.iana.org/assignments/media-types/"
+LINKML = "https://w3id.org/linkml/"
+# A manifest.yaml entry with this value, or none, takes the highest version.
+LATEST = "latest"
+SEMVER = re.compile(r"(\d+)\.(\d+)\.(\d+)")
+# A version (or slug) must be usable as an IRI path segment as it is.
+IRI_SEGMENT = re.compile(r"[A-Za-z0-9._~-]+")
 # gen-owl links each enum to its values with linkml:permissible_values.
 LINKML_PERMISSIBLE_VALUES = URIRef("https://w3id.org/linkml/permissible_values")
 # An enum whose `implements` lists this is published as a SKOS concept scheme.
@@ -107,7 +177,7 @@ SHACL_FLAGS = ["--non-closed", "--suffix", "Shape", "--include-annotations"]
 # person-standard.yaml is the shared core: its Person is deliberately permissive
 # so the two profiles can tighten it. src/_data/model/person/README.md is
 # explicit that shapes must only ever be generated from a profile, so publishing
-# a person-standard-shape.ttl would ship a shape the modellers forbid. The OWL
+# a person-standard-shape.trig would ship a shape the modellers forbid. The OWL
 # is still generated - it is the vocabulary the profiles build on.
 SHACL_SKIP = {"person/person-standard.yaml"}
 
@@ -147,7 +217,11 @@ class Schema:
 
     @property
     def published_url(self) -> str:
-        return f"{PUBLISHED_BASE}{self.published_rel}.ttl"
+        return f"{PUBLISHED_BASE}{self.published_rel}.trig"
+
+    @property
+    def published_shapes_url(self) -> str:
+        return f"{PUBLISHED_BASE}{self.published_rel}-shape.trig"
 
 
 def own_tree_root(path: Path) -> str | None:
@@ -163,6 +237,38 @@ def own_tree_root(path: Path) -> str | None:
     if len(roots) > 1:
         raise BuildError(f"{path.name} declares more than one tree_root: {', '.join(roots)}")
     return roots[0] if roots else None
+
+
+def version_iri(iri: str, version: str) -> str:
+    """The IRI of one version of ``iri``: ``.../placements`` -> ``.../placements/2.0.0``."""
+    if not IRI_SEGMENT.fullmatch(version):
+        raise BuildError(f"version {version!r} cannot be used as an IRI path segment")
+    return f"{iri.rstrip('/')}/{version}"
+
+
+def shapes_iri(key: str = "") -> str:
+    """The shapes ontology of a module or profile, by manifest key; the release's with no key."""
+    return f"{SHAPES_BASE}{key}"
+
+
+def test_iri(slug: str) -> str:
+    """The SHACL test manifest of an examples folder, by slug (its path joined by -)."""
+    return f"{TEST_BASE}{slug}"
+
+
+def test_suites() -> dict[str, Path]:
+    """Each examples folder holding JSON-LD, by slug: build_example_trig.py writes a test manifest for each.
+
+    The slug is the folder's path below examples/ joined by ``-``
+    (``person/connected`` -> ``person-connected``), which is the manifest key
+    of the module or profile the folder's examples are validated against.
+    """
+    folders = sorted({p.parent for p in EXAMPLES.rglob("*.jsonld")})
+    suites = {"-".join(f.relative_to(EXAMPLES).parts): f for f in folders}
+    for slug in suites:
+        if not IRI_SEGMENT.fullmatch(slug):
+            raise BuildError(f"examples folder {slug!r} cannot be used as an IRI path segment")
+    return suites
 
 
 def run(cmd: list[str], cwd: Path, dest: Path) -> None:
@@ -199,11 +305,16 @@ def canonicalise(path: Path) -> None:
 
     The CSV mapping annotations are dropped here too: they only feed
     csv-metadata.json and say nothing about the ontology or its constraints.
+
+    gen-shacl also writes each ``sh:ignoredProperties`` list in an order that
+    varies between runs (it comes from a Python set). SHACL reads that list as
+    a set, so it is sorted.
     """
     graph = Graph()
     graph.parse(path, format="turtle")
     for triple in [t for t in graph if str(t[1]).startswith(CSV_MAPPING_NAMESPACES)]:
         graph.remove(triple)
+    sort_ignored_properties(graph)
     canonical = to_canonical_graph(graph)
 
     out = Graph()
@@ -214,6 +325,20 @@ def canonicalise(path: Path) -> None:
             out.bind(prefix, namespace)
     out.serialize(destination=path, format="turtle")
 
+
+def sort_ignored_properties(graph: Graph) -> None:
+    """Rewrite every ``sh:ignoredProperties`` list in ``graph`` in sorted order."""
+    for owner, head in list(graph.subject_objects(SH.ignoredProperties)):
+        items = sorted(Collection(graph, head), key=str)
+        node = head
+        while node != RDF.nil:
+            rest = graph.value(node, RDF.rest)
+            graph.remove((node, None, None))
+            node = rest
+        graph.remove((owner, SH.ignoredProperties, head))
+        sorted_head = BNode()
+        Collection(graph, sorted_head, items)
+        graph.add((owner, SH.ignoredProperties, sorted_head))
 
 def concept_scheme_enums(schemas: list[Schema]) -> set[str]:
     """Names of the enums whose ``implements`` lists ``skos:ConceptScheme``.
@@ -329,19 +454,25 @@ def resolve_pins(schemas: list[Schema], manifest: dict) -> dict[str, Schema]:
     does not describe a buildable ontology. That is always fatal - falling back
     to "whatever imports.json points at" would publish a release whose contents
     contradict its own manifest.
+
+    A key with no version (``placements:``) or with ``latest`` takes the highest
+    semantic version among the schemas declaring its id.
     """
     namespace = manifest["namespace"]
-    pins: dict[str, str] = {}
+    pins: dict[str, str | None] = {}
     pins.update(manifest.get("modules") or {})
     pins.update(manifest.get("profiles") or {})
 
     resolved: dict[str, Schema] = {}
     for key, version in pins.items():
-        version = str(version)
         expected_id = f"{namespace}{key}"
-        matches = [s for s in schemas if s.id == expected_id and s.version == version]
+        near = [s for s in schemas if s.id == expected_id]
+        if version is None or str(version) == LATEST:
+            version = latest_version(key, near)
+            print(f"  {key}: latest is {version}")
+        version = str(version)
+        matches = [s for s in near if s.version == version]
         if not matches:
-            near = [s for s in schemas if s.id == expected_id]
             detail = (
                 "available versions: " + ", ".join(sorted(s.version for s in near))
                 if near
@@ -358,6 +489,22 @@ def resolve_pins(schemas: list[Schema], manifest: dict) -> dict[str, Schema]:
         resolved[key] = matches[0]
 
     return resolved
+
+
+def latest_version(key: str, schemas: list[Schema]) -> str:
+    """The highest ``MAJOR.MINOR.PATCH`` version among ``schemas``, all declaring ``key``'s id."""
+    if not schemas:
+        raise BuildError(f"manifest asks for the latest {key}, but no schema declares its id")
+    by_number: dict[tuple[int, int, int], str] = {}
+    for schema in schemas:
+        match = SEMVER.fullmatch(schema.version)
+        if not match:
+            raise BuildError(
+                f"{schema.rel}: version {schema.version!r} is not MAJOR.MINOR.PATCH, so the latest "
+                f"{key} cannot be chosen; pin a version in manifest.yaml"
+            )
+        by_number[tuple(int(n) for n in match.groups())] = schema.version
+    return by_number[max(by_number)]
 
 
 def versioned_umbrella(manifest: dict, dest_dir: Path) -> Path:
@@ -438,6 +585,211 @@ def describe_release(path: Path, resolved: dict[str, Schema]) -> None:
     graph.serialize(destination=path, format="turtle")
 
 
+def single_ontology(graph: Graph, path: Path) -> URIRef:
+    """The one owl:Ontology a published file declares."""
+    ontologies = list(graph.subjects(RDF.type, OWL.Ontology))
+    if len(ontologies) != 1:
+        raise BuildError(f"{path.name} declares {len(ontologies)} ontologies; expected exactly 1")
+    return ontologies[0]
+
+
+def add_resource(graph: Graph, ontology: URIRef, role: URIRef, artifact: str, conforms_to: URIRef, media_type: str) -> None:
+    """``ontology prof:hasResource [ a prof:ResourceDescriptor ; prof:hasRole role ; ... ]``."""
+    descriptor = BNode()
+    graph.add((ontology, PROF.hasResource, descriptor))
+    graph.add((descriptor, RDF.type, PROF.ResourceDescriptor))
+    graph.add((descriptor, PROF.hasRole, role))
+    graph.add((descriptor, PROF.hasArtifact, URIRef(artifact)))
+    graph.add((descriptor, DCTERMS.conformsTo, conforms_to))
+    graph.add((descriptor, DCTERMS.format, URIRef(f"{MEDIA_TYPES}{media_type}")))
+
+
+def describe_ontology(path: Path, version: str, shapes: str | None, tests: list[str]) -> None:
+    """Give the ontology in ``path`` its version IRI, and link it to its shapes and tests.
+
+    ``shapes`` is the version IRI of its shapes (also stated as
+    ``sh:shapesGraph``, which tells a SHACL processor what to validate data
+    described with this ontology against), and ``tests`` those of the SHACL test
+    manifests exercising them, as in volunteeringdata's ontology.trig::
+
+        p:placements owl:versionIRI <https://ns.socialcaredata.io/placements/2.0.0> ;
+            sh:shapesGraph <https://shapes.socialcaredata.io/placements/2.0.0> ;
+            prof:hasResource [ prof:hasRole role:constraints ; prof:hasArtifact <shapes> ; ... ],
+                [ prof:hasRole role:validation ; prof:hasArtifact <tests> ; ... ] .
+
+    Everything is published as TriG, so both are described as application/trig.
+    """
+    graph = Graph()
+    graph.parse(path, format="turtle")
+    ontology = single_ontology(graph, path)
+    graph.add((ontology, OWL.versionIRI, URIRef(version_iri(str(ontology), version))))
+    if shapes:
+        graph.add((ontology, SH.shapesGraph, URIRef(shapes)))
+        add_resource(graph, ontology, ROLE.constraints, shapes, URIRef(str(SH)), "application/trig")
+    for tests_iri in tests:
+        add_resource(graph, ontology, ROLE.validation, tests_iri, TEST_MANIFEST, "application/trig")
+    for prefix, namespace in (("sh", SH), ("prof", PROF), ("role", ROLE)):
+        graph.bind(prefix, namespace)
+    graph.serialize(destination=path, format="turtle")
+
+
+def describe_shapes(path: Path, ontology_path: Path, shapes: str, version: str, namespace: str) -> None:
+    """Name the shapes in ``path`` in the shapes namespace, and declare them a versioned ontology.
+
+    gen-shacl names each shape after its class (``p:PersonShape``), in the
+    ontology's own namespace. They are renamed into ``<shapes>/``
+    (``https://shapes.socialcaredata.io/placements/PersonShape``, written
+    ``shapes:PersonShape``) wherever they occur, and so is a shape for one of
+    LinkML's own classes (``linkml:AnyShape``), which every module would
+    otherwise share. See the module docstring. The file then gets an
+    ``owl:Ontology`` header like volunteeringdata's shapes.trig, with the title
+    and licence of the ontology in ``ontology_path``::
+
+        <https://shapes.socialcaredata.io/placements> a owl:Ontology ;
+            owl:versionIRI <https://shapes.socialcaredata.io/placements/2.0.0> ;
+            pav:version "2.0.0" ; dcterms:title "... - SHACL shapes" ; dcterms:license ... .
+
+    Unlike shapes.trig, it does not ``owl:imports`` the ontology: see the
+    module docstring.
+    """
+    graph = Graph()
+    graph.parse(path, format="turtle")
+    if list(graph.subjects(RDF.type, OWL.Ontology)):
+        raise BuildError(f"{path.name} already declares an ontology")
+    shapes_namespace = f"{shapes}/"
+    renamed: dict[URIRef, URIRef] = {}
+    for shape in sorted(set(graph.subjects(RDF.type, SH.NodeShape))):
+        if not isinstance(shape, URIRef):
+            raise BuildError(f"{path.name}: a shape is a blank node")
+        # LinkML's own, e.g. linkml:AnyShape for its built-in Any class, or ours.
+        prefix = LINKML if str(shape).startswith(LINKML) else namespace
+        if not str(shape).startswith(prefix):
+            raise BuildError(f"{path.name}: shape {shape} is not named in {namespace}")
+        name = URIRef(f"{shapes_namespace}{str(shape).removeprefix(prefix)}")
+        if name in renamed.values():
+            raise BuildError(f"{path.name}: two shapes would both be named {name}")
+        renamed[shape] = name
+    for s, p, o in list(graph):
+        if s in renamed or o in renamed:
+            graph.remove((s, p, o))
+            graph.add((renamed.get(s, s), p, renamed.get(o, o)))
+
+    add_shapes_header(graph, ontology_path, shapes, version)
+    graph.bind("shapes", shapes_namespace, replace=True)
+    graph.serialize(destination=path, format="turtle")
+
+
+def add_shapes_header(graph: Graph, ontology_path: Path, shapes: str, version: str) -> URIRef:
+    """Declare ``shapes`` a versioned ``owl:Ontology`` in ``graph``, titled and licensed like ``ontology_path``."""
+    owl = Graph()
+    owl.parse(ontology_path, format="turtle")
+    ontology = single_ontology(owl, ontology_path)
+    node = URIRef(shapes)
+    graph.add((node, RDF.type, OWL.Ontology))
+    graph.add((node, OWL.versionIRI, URIRef(version_iri(shapes, version))))
+    graph.add((node, PAV.version, Literal(version)))
+    for title in owl.objects(ontology, DCTERMS.title):
+        graph.add((node, DCTERMS.title, Literal(f"{title} - SHACL shapes")))
+    for licence in owl.objects(ontology, DCTERMS.license):
+        graph.add((node, DCTERMS.license, licence))
+    for prefix, ns in (("shapes", SHAPES_BASE), ("owl", OWL), ("pav", PAV), ("dcterms", DCTERMS)):
+        graph.bind(prefix, ns)
+    return node
+
+
+def release_shapes(path: Path, release_path: Path, resolved: dict[str, Schema], version: str) -> None:
+    """Write social-care-shape.ttl: the release's shapes header, importing each module's shapes.
+
+    It mirrors social-care.ttl, which this reads: for every module ``.trig``
+    that ``owl:imports``, the module's ``-shape.trig`` is imported, from the
+    same published location::
+
+        <https://shapes.socialcaredata.io/> a owl:Ontology ;
+            owl:versionIRI <https://shapes.socialcaredata.io/0.1.0> ;
+            owl:imports <.../placements/placements-standard-shape.trig>, ... .
+    """
+    by_url = {s.published_url: s for s in resolved.values()}
+    release = Graph()
+    release.parse(release_path, format="turtle")
+    graph = Graph()
+    node = add_shapes_header(graph, release_path, shapes_iri(), version)
+    for target in release.objects(single_ontology(release, release_path), OWL.imports):
+        schema = by_url.get(str(target))
+        if schema is None:
+            raise BuildError(f"{release_path.name} imports {target}, which is not a published module")
+        if schema.rel in SHACL_SKIP:
+            raise BuildError(f"{release_path.name} imports {schema.rel}, which publishes no shapes")
+        graph.add((node, OWL.imports, URIRef(schema.published_shapes_url)))
+    graph.serialize(destination=path, format="turtle")
+
+
+TRIG_HEADER = [
+    "SPDX-License-Identifier: OGL-UK-3.0",
+    "",
+    "Generated from the LinkML schemas in SocialCareData/standard by",
+    "build_ontology.py - do not edit.",
+]
+
+
+def release_members(umbrella: Path, resolved: dict[str, Schema]) -> set[Schema]:
+    """The pinned schemas the release is made of: everything ``umbrella`` imports, directly or not."""
+    by_id = {s.id: s for s in resolved.values()}
+    members: set[Schema] = set()
+    todo = list(yaml.safe_load(umbrella.read_text()).get("imports") or [])
+    while todo:
+        schema = by_id.get(todo.pop())
+        if schema is None or schema in members:
+            continue  # linkml:types and the like are not published
+        members.add(schema)
+        todo.extend(yaml.safe_load(schema.path.read_text()).get("imports") or [])
+    return members
+
+
+def trig_graphs(pb: PinnedBuild, key_of: dict[Schema, str], out_dir: Path) -> dict[Path, str]:
+    """The TriG graph each ontology and shapes ``.ttl`` the build writes goes in.
+
+    The release and everything it is made of share one ontology graph and one
+    shapes graph, named by ``ontology_version``; a schema outside the release
+    gets its own pair, named by its manifest key. See the module docstring.
+    """
+    members = release_members(pb.umbrella, pb.resolved)
+    ontologies = version_iri(pb.namespace, pb.release_version)
+    shapes = version_iri(shapes_iri(), pb.release_version)
+    graphs = {out_dir / "social-care.ttl": ontologies, out_dir / "social-care-shape.ttl": shapes}
+    for schema in pb.pinned:
+        key = key_of[schema]
+        base = out_dir / schema.module / schema.published_stem
+        shared = schema in members
+        graphs[Path(f"{base}.ttl")] = ontologies if shared else version_iri(schema.id, pb.release_version)
+        if schema.rel not in SHACL_SKIP:
+            graphs[Path(f"{base}-shape.ttl")] = shapes if shared else version_iri(shapes_iri(key), pb.release_version)
+    return graphs
+
+
+def to_named_graph(path: Path, iri: str) -> NamedGraph:
+    """The triples in ``path``, in the graph ``iri``, with its ontology's title and version as comment."""
+    graph = Graph()
+    graph.parse(path, format="turtle")
+    ontology = single_ontology(graph, path)
+    title = graph.value(ontology, DCTERMS.title) or graph.value(ontology, RDFS.label) or ontology
+    version = graph.value(ontology, PAV.version)
+    comment = f"{title} {version}" if version else str(title)
+    return NamedGraph(iri=iri, graph=graph, comment=comment)
+
+
+def write_trig_copies(graphs: dict[Path, str], out_dir: Path) -> None:
+    """Write ``<name>.trig`` beside each ``<name>.ttl`` in ``graphs``, in the named graph given.
+
+    Each holds the same triples as its Turtle; run it on the canonicalised files.
+    """
+    for path, iri in sorted(graphs.items()):
+        rel = path.relative_to(out_dir).as_posix()
+        try:
+            write_trig(path.with_suffix(".trig"), [to_named_graph(path, iri)], header=TRIG_HEADER)
+        except TrigError as exc:
+            raise BuildError(f"{rel}: {exc}") from exc
+
+
 def assert_unique_published_names(resolved: dict[str, Schema]) -> None:
     """No two pinned schemas may publish to the same file once versions are stripped."""
     seen: dict[str, Schema] = {}
@@ -446,7 +798,7 @@ def assert_unique_published_names(resolved: dict[str, Schema]) -> None:
         if other is not None:
             raise BuildError(
                 f"{schema.rel} and {other.rel} would both be published as "
-                f"{schema.published_rel}.ttl"
+                f"{schema.published_rel}.trig"
             )
         seen[schema.published_rel] = schema
 
@@ -482,8 +834,6 @@ def assert_unique_ontology_iris(out_dir: Path) -> None:
     """
     seen: dict[str, str] = {}
     for path in sorted(out_dir.rglob("*.ttl")):
-        if path.name.endswith("-shape.ttl"):
-            continue  # shapes declare no ontology node
         graph = Graph()
         graph.parse(path, format="turtle")
         for subject in graph.subjects(RDF.type, OWL.Ontology):
@@ -505,18 +855,7 @@ def copy_aux(schemas: list[Schema], out_dir: Path) -> None:
             src = MODEL_ROOT / module / name
             if src.exists():  # only some modules have a CSV form
                 shutil.copy2(src, out_dir / module / name)
-        # The hand-maintained *-rules-shape.ttl files carry the conditional
-        # constraints gen-shacl cannot produce, because it ignores LinkML
-        # `rules:`. They are published alongside the generated shapes so that
-        # the validator can fetch them by URL like anything else -
-        # without them, the "Other requires free text" rules are enforced
-        # nowhere. They must use the same flat namespace as the generated
-        # shapes or they match nothing.
-        target = out_dir / module
-        for rules in sorted((ASSETS_MODEL_ROOT / module).glob("*-rules-shape.ttl")):
-            target.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(rules, target / rules.name)
-    # manifest.yaml is not published as a file: social-care.ttl carries it in RDF
+    # manifest.yaml is not published as a file: social-care.trig carries it in RDF
     # (see describe_release).
     shutil.copy2(CONTEXT, out_dir / CONTEXT.name)
     # The ontology repo's README links to model-management.md. Being
@@ -539,6 +878,8 @@ class PinnedBuild:
     resolved: dict[str, Schema]  # manifest key -> pinned schema
     importmap: Path  # the manifest-pinned import map, absolute paths
     umbrella: Path  # social-care.yaml carrying the manifest's ontology_version
+    release_version: str  # the manifest's ontology_version
+    namespace: str  # the manifest's namespace, e.g. https://ns.socialcaredata.io/
 
 
 @contextmanager
@@ -572,14 +913,28 @@ def pinned_build() -> Generator[PinnedBuild, None, None]:
         importmap_path = Path(tmp) / "resolved-imports.json"
         importmap_path.write_text(json.dumps(resolved_importmap(resolved), indent=2))
         umbrella = versioned_umbrella(manifest, Path(tmp))
-        yield PinnedBuild(pinned=pinned, resolved=resolved, importmap=importmap_path, umbrella=umbrella)
+        yield PinnedBuild(
+            pinned=pinned,
+            resolved=resolved,
+            importmap=importmap_path,
+            umbrella=umbrella,
+            release_version=str(manifest["ontology_version"]),
+            namespace=manifest["namespace"],
+        )
 
 
-def build(out_dir: Path) -> list[Schema]:
+def build(out_dir: Path, keep_turtle: bool = False) -> list[Schema]:
+    """Write the publishable tree to ``out_dir``: TriG only, unless ``keep_turtle``."""
     generated: list[Path] = []
 
     with pinned_build() as pb:
         pinned, resolved, importmap_path, umbrella = pb.pinned, pb.resolved, pb.importmap, pb.umbrella
+        key_of = {schema: key for key, schema in resolved.items()}
+        suites = test_suites()
+        unknown = sorted(set(suites) - set(resolved))
+        if unknown:
+            raise BuildError(f"examples folder(s) {', '.join(unknown)} match no module or profile pinned in manifest.yaml")
+        tests = {slug: version_iri(test_iri(slug), pb.release_version) for slug in suites}
 
         if out_dir.exists():
             shutil.rmtree(out_dir)
@@ -608,8 +963,12 @@ def build(out_dir: Path) -> list[Schema]:
                 dest=owl_dest,
             )
             generated.append(owl_dest)
+            key = key_of[schema]
+            has_shapes = schema.rel not in SHACL_SKIP
+            shapes = version_iri(shapes_iri(key), schema.version) if has_shapes else None
+            describe_ontology(owl_dest, schema.version, shapes, [tests[key]] if key in tests else [])
 
-            if schema.rel in SHACL_SKIP:
+            if not has_shapes:
                 print(f"  {label}: OWL only (core schema, see person/README.md)")
                 continue
 
@@ -619,6 +978,7 @@ def build(out_dir: Path) -> list[Schema]:
                 cwd=module_dir,
                 dest=shacl_dest,
             )
+            describe_shapes(shacl_dest, owl_dest, shapes_iri(key), schema.version, pb.namespace)
             generated.append(shacl_dest)
             print(f"  {label}: OWL + SHACL")
 
@@ -641,14 +1001,18 @@ def build(out_dir: Path) -> list[Schema]:
         )
         point_imports_at_published(social_care_ttl, resolved)
         describe_release(social_care_ttl, resolved)
-        social_care_shape = out_dir / "social-care-shape.ttl"
-        run(
-            ["gen-shacl", *SHACL_FLAGS, "-im", str(importmap_path), str(umbrella)],
-            cwd=MODEL_ROOT,
-            dest=social_care_shape,
+        # The release links to its shapes and to every test manifest.
+        describe_ontology(
+            social_care_ttl,
+            pb.release_version,
+            version_iri(shapes_iri(), pb.release_version),
+            [tests[slug] for slug in sorted(tests)],
         )
+        social_care_shape = out_dir / "social-care-shape.ttl"
+        release_shapes(social_care_shape, social_care_ttl, resolved, pb.release_version)
         generated.extend([social_care_ttl, social_care_shape])
-        print("  social-care.yaml: OWL (imports pinned modules) + merged SHACL")
+        print("  social-care.yaml: OWL + SHACL (each imports the pinned modules')")
+        graphs = trig_graphs(pb, key_of, out_dir)
 
     skos_enums = concept_scheme_enums(pinned)
     for path in generated:
@@ -660,6 +1024,13 @@ def build(out_dir: Path) -> list[Schema]:
         canonicalise(path)
 
     assert_unique_ontology_iris(out_dir)
+    if set(graphs) != set(generated):
+        raise BuildError(f"no TriG graph decided for {sorted(map(str, set(generated) ^ set(graphs)))}")
+    print(f"writing {len(graphs)} TriG files")
+    write_trig_copies(graphs, out_dir)
+    if not keep_turtle:
+        for path in generated:
+            path.unlink()
     copy_aux(pinned, out_dir)
     warn_on_stale_aux(resolved)
     return pinned
@@ -673,11 +1044,16 @@ def main() -> int:
         required=True,
         help="directory to write the publishable ontology tree into",
     )
+    parser.add_argument(
+        "--keep-turtle",
+        action="store_true",
+        help="also keep the intermediate .ttl beside each .trig (validate_examples.py --shapes needs them)",
+    )
     args = parser.parse_args()
 
     try:
         print(f"generating from {MODEL_ROOT.relative_to(REPO_ROOT)}")
-        build(args.out.resolve())
+        build(args.out.resolve(), keep_turtle=args.keep_turtle)
     except BuildError as exc:
         print(f"\nerror: {exc}", file=sys.stderr)
         return 1

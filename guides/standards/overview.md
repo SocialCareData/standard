@@ -2,7 +2,7 @@
 
 A published standard is made of several files that need to stay in step. This page lists them and the order to work in.
 
-The LinkML model is the source of truth. The ontology (`.ttl`) and SHACL shapes are generated from it, so never edit them by hand.
+The LinkML model is the source of truth. The ontology (`.trig`) and SHACL shapes are generated from it, so never edit them by hand.
 
 ## The pieces
 
