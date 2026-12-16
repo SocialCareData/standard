@@ -35,10 +35,16 @@ nav:
     children:
       - title: About standards
         url: /learn_about_the_standards
-        description: What the standards are and why they matter.
+        description: What data standards are and why they matter.
+      - title: How standards help
+        url: /learn_about_the_standards
+        description: How standards can make a difference in social care.
+      - title: Our approach
+        url: /learn_about_the_standards
+        description: How we develop standards with the people who will use them, and how we pilot them.
       - title: Use cases
         url: /use_cases
-        description: The real situations the standards have to serve.
+        description: The real situations the standards are designed to support.
       # - title: Pilots
       #   url: /placements_impact_story
       #   description: Pilot projects testing the standards in real-world settings.
@@ -57,10 +63,10 @@ nav:
     children:
       - title: Our working groups
         url: /standards_working_groups
-        description: Working groups shaping each standard.
+        description: Ways to take part, from the mailing list to the working groups shaping each standard.
       - title: Programme updates
         url: /updates
-        description: Latest news and updates from the programme.
+        description: Minutes from our working groups, alongside our newsletter.
   - title: About Us
     children:
       - title: Governance
