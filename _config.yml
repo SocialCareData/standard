@@ -51,7 +51,7 @@ nav:
         url: /publications
         description: Check your data against our standards using the web or command-line validator.
       - title: Raise an issue
-        url: /raise_issue
+        url: /updates
         description: Report a problem or suggest a change to the standards via GitHub or email.
   - title: Get Involved
     children:
