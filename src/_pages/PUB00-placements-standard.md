@@ -342,11 +342,7 @@ Indicates whether the total weekly cost includes charges for support or services
 {% highlight json %}
 {
   "@type": "ActualPlacement",
-  "coreWeeklyCost":              "2500.00",
-  "additionalSupportWeeklyCost": "1500.00",
-  "educationWeeklyCost":            "0.00",
-  "otherWeeklyCost":              "500.00",
-  "totalWeeklyCost":             "4500.00",
+  "totalWeeklyCost": "4500.00",
   "costIncludesAdditionalPackages": true,
   "placementLocation": "N18",
   "isLocationPreferred": true,
@@ -356,7 +352,7 @@ Indicates whether the total weekly cost includes charges for support or services
   "siblingsPlacedTogether": 1,
   "placementType": "Residential",
   "placementStartDate": "2024-03-21",
-  "placementSource": "Block contract",
+  "placementSource": "Block contract"
 }
 {% endhighlight %}
 </div>

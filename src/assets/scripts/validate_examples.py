@@ -14,6 +14,10 @@ included, as {"conforms", "validatorExample", "violations"}:
   the focus node, path IRI and value the report gives - so it cannot start
   failing for the wrong reason, or for more reasons than intended, without
   someone noticing;
+* every property and type name a .jsonld example uses must be defined by its
+  module's context, valid and invalid examples alike: JSON-LD would otherwise
+  drop the key silently, and a property removed from the schema would go
+  unnoticed in the examples;
 * validatorExample is set by hand: whether the validator page offers the file
   as an example. It is never checked against the shapes, and --update keeps it.
 
@@ -133,6 +137,30 @@ def load_example(path: Path, context: dict) -> Graph:
     data = json.loads(path.read_text())
     data["@context"] = context
     return Graph().parse(data=json.dumps(data), format="json-ld")
+
+
+# Stands in for every term the module context does not define; see undefined_terms().
+UNDEFINED_TERM = "urn:x-undefined-term:"
+
+
+def undefined_terms(path: Path, context: dict) -> list[str]:
+    """Property and type names in the example that the module context does not define.
+
+    JSON-LD silently drops a key it cannot expand to an IRI, so a property
+    removed from a schema (and so from the generated context) would vanish from
+    the graph before SHACL sees it, and the example would still pass. Parsing
+    once more with a fallback @vocab in a sentinel namespace turns each such
+    key, or @type name, into an IRI that can be found and reported.
+    """
+    data = json.loads(path.read_text())
+    data["@context"] = {**context, "@vocab": UNDEFINED_TERM}
+    graph = Graph().parse(data=json.dumps(data), format="json-ld")
+    return sorted({
+        str(node).removeprefix(UNDEFINED_TERM)
+        for triple in graph
+        for node in triple
+        if isinstance(node, URIRef) and str(node).startswith(UNDEFINED_TERM)
+    })
 
 
 def constraint_name(component: URIRef) -> str:
@@ -337,6 +365,20 @@ def check(shapes_root: Path, update: bool) -> int:
                 continue
 
             checked += 1
+            if path.suffix == ".jsonld":
+                try:
+                    unknown = undefined_terms(path, raw_context)
+                except Exception as e:
+                    print(f"::error file={rel}::{rel}: could not parse: {e}")
+                    failures += 1
+                    continue
+                if unknown:
+                    failures += 1
+                    print(f"FAIL  {rel}")
+                    print(f"::error file={rel}::{rel}: uses terms that "
+                          f"{rel_dir.parts[0]}/context.jsonld does not define, so JSON-LD "
+                          f"drops them unchecked: {', '.join(unknown)}")
+                    continue
             try:
                 if path.suffix == ".csv":
                     conforms, actual, report = validate_csv(path, shape_path(example_dir, shapes_root))
