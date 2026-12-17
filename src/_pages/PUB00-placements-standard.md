@@ -4,6 +4,8 @@ title: Children's Social Care Placements Standard
 description: The children's social care placements standard helps regions answer their sufficiency questions by establishing a common data model to gather data about placements.
 breadcrumbs:
   - Publications
+related_pages:
+  max_links: 3
 tags:
   - Placements
   - Publication
