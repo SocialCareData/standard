@@ -215,6 +215,22 @@ test('vocabularyColumns drops only the Label column', () => {
   assert.deepEqual(vocabularyColumns(), ['Code', 'Label', 'Definition'])
   assert.deepEqual(vocabularyColumns(true), ['Code', 'Label', 'Definition'])
   assert.deepEqual(vocabularyColumns(false), ['Code', 'Definition'])
+  assert.deepEqual(vocabularyColumns(true, true), ['Label', 'Definition'])
+  assert.deepEqual(vocabularyColumns(false, true), ['Label', 'Definition'])
+})
+
+test('renderVocabularyTable can head the Code column Label', () => {
+  const concepts = [
+    { code: 'Today', label: 'Today', description: 'Needed today.' },
+    { code: '< 5 days', label: 'Within 5 days', description: 'Needed soon.' }
+  ]
+  assert.equal(renderVocabularyTable(concepts, { collapsible: false, codeAsLabel: true }), [
+    '| Label | Definition |',
+    '| :--- | :--- |',
+    '| `Today` | Needed today. |',
+    '| `< 5 days` | Needed soon. |',
+    '{: .table-bordered}'
+  ].join('\n'))
 })
 
 test('renderVocabularyTable can omit the Label column', () => {

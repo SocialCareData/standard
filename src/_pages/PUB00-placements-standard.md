@@ -61,7 +61,7 @@ The children's social care placements standard helps regions to answer their suf
 
 The following diagram illustrates the elements of the Children's Social Care Placements data model.
 
-<p class="data-model-diagram"><img src="/assets/img/placements/placements-data-model-v2.svg" alt="Placements Data Model" title="Placements Data Model"/></p>
+<p class="data-model-diagram"><img src="/assets/img/placements/placements-data-model-2026-12-17.svg" alt="Placements Data Model" title="Placements Data Model"/></p>
 
 A `Placement` is the top-level record covering the full lifecycle of a placement instance. It aggregates six sub-components: the referral availability, the social-worker recommendation, the requirements describing the child's needs, the risk assessment, optionally the actual placement that was arranged, and quality-assurance metadata about who recorded each part and when.
 
@@ -123,7 +123,7 @@ The referral request: how urgently the child needs to be placed and how many sib
 #### Properties
 
 <span id="availability-neededBy">neededBy</span>
-: By when does the child need to find a home/ be placed by? Captures urgency rather than an absolute date. Allowed values are: `'Today'`, `'< 5 days'`, `'> 5 days'`.  See the [Placement Urgency Taxonomy](#placement-urgency-taxonomy).
+: By when does the child need to find a home/ be placed by? Captures urgency rather than an absolute date. Allowed values are: `'Today'`, `'< 5 days'`, `'> 5 days'`.  See the [Placement Urgency Vocabulary](#placement-urgency-vocabulary).
 
 <span id="availability-siblingCount">siblingCount</span>
 : How many siblings should the child be placed together with? If child has no siblings/ does not need to be placed with siblings then input 0. _Integer_.
@@ -155,7 +155,7 @@ The child's needs that the placement must accommodate: communication, cultural, 
 : Whether the child has any communication, language or learning needs.  Allowed values are: `'Yes'`, `'No'`, `'Not Specified'`.
 
 <span id="requirements-specificCommunicationRequirement">specificCommunicationRequirement</span>
-: Specific communication or language requirements such as `'ESOL'`, `'BSL'` etc. and use `'None'` if not applicable. Multi-valued. See the [Communication Need Taxonomy](#communication-need-taxonomy).
+: Specific communication or language requirements such as `'ESOL'`, `'BSL'` etc. and use `'None'` if not applicable. Multi-valued. See the [Communication Need Vocabulary](#communication-need-vocabulary).
 
 <span id="requirements-homeAdaptationRequired">homeAdaptationRequired</span>
 : Whether adaptations to the home are required to accommodate the child's needs. _Boolean_.
@@ -164,19 +164,19 @@ The child's needs that the placement must accommodate: communication, cultural, 
 : Whether the placement must accommodate specific cultural needs (e.g. access to places of worship, religious activities).  Allowed values are: `'Required'`, `'Not Required'`, `'Not Known'`, `'Other'`.
 
 <span id="requirements-livingCompanions">livingCompanions</span>
-: Are there any restrictions on who else can live in the same home? Or, would it help to have them living with other young people? See the [Living Arrangement Taxonomy](#living-arrangement-taxonomy).
+: Are there any restrictions on who else can live in the same home? Or, would it help to have them living with other young people? See the [Living Arrangement Vocabulary](#living-arrangement-vocabulary).
 
 <span id="requirements-pets">pets</span>
 : Whether the child can live in a home with pets / animals. Allowed values are: `'Yes-must'`, `'Yes-can'`, `'No'`, `'Not known'`.
 
 <span id="requirements-additionalSupport">additionalSupport</span>
-: Additional support provision required. Multi-valued. Some allowed values are: `'Additional supervision'`, `'Therapeutic support'`, `'A worker for respite'`, `'Taxis to school'` etc.  See the [Support Type Taxonomy](#support-type-taxonomy).
+: Additional support provision required. Multi-valued. Some allowed values are: `'Additional supervision'`, `'Therapeutic support'`, `'A worker for respite'`, `'Taxis to school'` etc.  See the [Support Type Vocabulary](#support-type-vocabulary).
 
 <span id="requirements-deprivationOfLiberty">deprivationOfLiberty</span>
 : Whether the child has a Deprivation of Liberty Order (DOL). _Boolean_.
 
 <span id="requirements-needsAssessmentMethod">needsAssessmentMethod</span>
-: How were the child's needs assessed? Allowed values are: `'BERRI'`, `'CANS'`, `'Other formalised tool'`, `'Other social worker assessment'`. See the [Needs Assessment Method Taxonomy](#needs-assessment-method-taxonomy).
+: How were the child's needs assessed? Allowed values are: `'BERRI'`, `'CANS'`, `'Other formalised tool'`, `'Other social worker assessment'`. See the [Needs Assessment Method Vocabulary](#needs-assessment-method-vocabulary).
 
 #### Example
 
@@ -317,7 +317,7 @@ Indicates whether the total weekly cost includes charges for support or services
 : Whether the actual placement location was a preferred location. _Boolean_.
 
 <span id="actual-nonPreferredLocationReason">nonPreferredLocationReason</span>
-: If the placement was not found in the preferred location, the reason why. Use `'Not applicable'` when the placement was in the preferred location. See the [Non-Preferred Location Reason Taxonomy](#non-preferred-location-reason-taxonomy).
+: If the placement was not found in the preferred location, the reason why. Use `'Not applicable'` when the placement was in the preferred location. See the [Non-Preferred Location Reason Vocabulary](#non-preferred-location-reason-vocabulary).
 
 <span id="actual-isEducationContinuous">isEducationContinuous</span>
 : Was child's education disrupted as a result of this placement? _Boolean_.
@@ -329,13 +329,13 @@ Indicates whether the total weekly cost includes charges for support or services
 : How many siblings were actually placed together. _Integer_.
 
 <span id="actual-placementType">placementType</span>
-: Record the type of placement the child received either foster, residential or supported accommodation. See the [Placement Type Taxonomy](#placement-type-taxonomy).
+: Record the type of placement the child received either foster, residential or supported accommodation. See the [Placement Type Vocabulary](#placement-type-vocabulary).
 
 <span id="actual-placementStartDate">placementStartDate</span>
 : The date the placement started. _Date_.
 
 <span id="actual-placementSource">placementSource</span>
-: How was the placement sourced? Allowed values are: `'RCC contract'`, `'Other regional contract'`, `'Direct award off framework'`, `'Local contract or framework'`, `'Block contract'`, `'Remand'`, `'Secure Welfare Hub'`. See the [Placement Source Taxonomy](#placement-source-taxonomy).
+: How was the placement sourced? Allowed values are: `'RCC contract'`, `'Other regional contract'`, `'Direct award off framework'`, `'Local contract or framework'`, `'Block contract'`, `'Remand'`, `'Secure Welfare Hub'`. See the [Placement Source Vocabulary](#placement-source-vocabulary).
 
 #### Example
 
@@ -407,71 +407,71 @@ LA-internal metadata about who recorded each part of the placement record (refer
 </div>
 
 
-## Taxonomies
+## Vocabularies
 
 The model is parameterised by eight SKOS controlled vocabularies.
 
-### Communication Need Taxonomy
+### Communication Need Vocabulary
 
 Specific communication and language requirements a child may have. Multi-valued: enter all that apply, or `None` if not applicable.
 
-{% schema_table page.data_model specificCommunicationRequirement expanded no-label %}
+{% schema_table page.data_model specificCommunicationRequirement expanded code-as-label %}
 
 Used by `specificCommunicationRequirement` on [PlacementRequirements](#placementrequirements).
 
-### Living Arrangement Taxonomy
+### Living Arrangement Vocabulary
 
 Recommendations for who the child can be cared for alongside in a placement.
 
-{% schema_table page.data_model livingCompanions expanded no-label %}
+{% schema_table page.data_model livingCompanions expanded code-as-label %}
 
 Used by `livingCompanions` on [PlacementRequirements](#placementrequirements).
 
-### Needs Assessment Method Taxonomy
+### Needs Assessment Method Vocabulary
 
 How the child's needs were assessed.
 
-{% schema_table page.data_model needsAssessmentMethod expanded no-label %}
+{% schema_table page.data_model needsAssessmentMethod expanded code-as-label %}
 
 Used by `needsAssessmentMethod` on [PlacementRequirements](#placementrequirements).
 
-### Placement Source Taxonomy
+### Placement Source Vocabulary
 
 How the placement was sourced.
 
-{% schema_table page.data_model placementSource expanded no-label %}
+{% schema_table page.data_model placementSource expanded code-as-label %}
 
 Used by `placementSource` on [ActualPlacement](#actualplacement).
 
-### Placement Type Taxonomy
+### Placement Type Vocabulary
 
 The type of placement the child receives.
 
-{% schema_table page.data_model placementType expanded no-label %}
+{% schema_table page.data_model placementType expanded code-as-label %}
 
 Used by `placementType` on [ActualPlacement](#actualplacement).
 
-### Non-Preferred Location Reason Taxonomy
+### Non-Preferred Location Reason Vocabulary
 
 The reason a placement was not found in the preferred location. Used on `ActualPlacement` by `nonPreferredLocationReason`.
 
-{% schema_table page.data_model nonPreferredLocationReason expanded no-label %}
+{% schema_table page.data_model nonPreferredLocationReason expanded code-as-label %}
 
 Used by `nonPreferredLocationReason` on [ActualPlacement](#actualplacement).
 
-### Placement Urgency Taxonomy
+### Placement Urgency Vocabulary
 
 How urgently the child needs to be placed. Captures urgency rather than an absolute date.
 
-{% schema_table page.data_model neededBy expanded no-label %}
+{% schema_table page.data_model neededBy expanded code-as-label %}
 
 Used by `neededBy` on [PlacementAvailability](#placementavailability).
 
-### Support Type Taxonomy
+### Support Type Vocabulary
 
 Additional support provision required alongside a placement. Multi-valued: select all that apply.
 
-{% schema_table page.data_model additionalSupport expanded no-label %}
+{% schema_table page.data_model additionalSupport expanded code-as-label %}
 
 Used by `additionalSupport` on [PlacementRequirements](#placementrequirements).
 

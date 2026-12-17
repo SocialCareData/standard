@@ -193,14 +193,15 @@ function diffClassProperties (currentModel, previousModel, className, availableA
 
 /**
  * Diff the permissible values of one enum between two model versions.
- * `showLabel: false` omits the Label column, as for the plain table.
+ * `showLabel: false` or `codeAsLabel: true` omits the Label column, as for the
+ * plain table.
  * @returns {{rows:object[]}}
  */
-function diffVocabulary (currentModel, previousModel, enumName, { showLabel = true } = {}) {
+function diffVocabulary (currentModel, previousModel, enumName, { showLabel = true, codeAsLabel = false } = {}) {
   const curConcepts = (currentModel.enums || {})[enumName] ? resolveVocabulary(currentModel, enumName).concepts : []
   const prevConcepts = (previousModel.enums || {})[enumName] ? resolveVocabulary(previousModel, enumName).concepts : []
   const hierarchical = hasHierarchy(curConcepts) || hasHierarchy(prevConcepts)
-  const rows = diffRows(curConcepts, prevConcepts, c => c.code, c => vocabularyCells(c, hierarchical, showLabel))
+  const rows = diffRows(curConcepts, prevConcepts, c => c.code, c => vocabularyCells(c, hierarchical, showLabel && !codeAsLabel))
   return { rows }
 }
 
@@ -251,8 +252,8 @@ function renderDiffTable ({ rows }) {
  * <details>/<summary> wrapper the plain vocabulary tables use. The blank lines
  * around the table are required so kramdown parses it into a real <table>.
  */
-function renderDiffVocabularyTable ({ rows }, { collapsible = true, showLabel = true } = {}) {
-  const body = renderDiffMarkdown(rows, vocabularyColumns(showLabel), ':---')
+function renderDiffVocabularyTable ({ rows }, { collapsible = true, showLabel = true, codeAsLabel = false } = {}) {
+  const body = renderDiffMarkdown(rows, vocabularyColumns(showLabel, codeAsLabel), ':---')
   if (!collapsible) return `${body}\n{: .table-bordered .schema-diff}`
   return [
     '<details>',

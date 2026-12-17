@@ -216,6 +216,13 @@ test('diffVocabulary leaves a flat vocabulary undecorated', () => {
   assert.equal(rows[0].cells[0].html, '<code>Keep</code>')
 })
 
+test('diffVocabulary can head the Code column Label', () => {
+  const { rows } = diffVocabulary(CUR, PREV, 'Vocab', { codeAsLabel: true })
+  assert.equal(rows[0].cells.length, 2)
+  const md = renderDiffVocabularyTable({ rows }, { collapsible: false, codeAsLabel: true })
+  assert.match(md, /^\| Label \| Definition \|\n\| :--- \| :--- \|\n/)
+})
+
 test('diffVocabulary can omit the Label column', () => {
   const { rows } = diffVocabulary(CUR, PREV, 'Vocab', { showLabel: false })
   assert.equal(rows[0].cells.length, 2)

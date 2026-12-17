@@ -39,13 +39,16 @@ function readModel (modelPath, rootDir) {
  * @param {boolean} [opts.showLabel=true] Whether a vocabulary table includes the
  *   Label column. `false` renders Code / Definition only (no effect on a class
  *   property table).
+ * @param {boolean} [opts.codeAsLabel=false] Whether a vocabulary table heads its
+ *   Code column "Label" and drops the separate Label column (Label /
+ *   Definition), for vocabularies whose keys are the labels themselves.
  * @param {boolean} [opts.explainBoolean=false] Whether a class table's Options
  *   column lists "Yes, No" for boolean properties (no effect on a vocabulary
  *   table).
  * @returns {string} Markdown table (a property table, or a vocabulary table
  *   wrapped in a <details> element).
  */
-function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, explainBoolean = false } = {}) {
+function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, codeAsLabel = false, explainBoolean = false } = {}) {
   if (!modelPath) throw new Error('modelPath is required')
   if (!entity) throw new Error('entity is required')
 
@@ -73,7 +76,7 @@ function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadin
   const enumName = findVocabularyEnum(model, entity)
   if (enumName) {
     const { concepts } = resolveVocabulary(model, enumName)
-    return renderVocabularyTable(concepts, { collapsible, showLabel })
+    return renderVocabularyTable(concepts, { collapsible, showLabel, codeAsLabel })
   }
 
   throw new Error(
@@ -94,11 +97,12 @@ function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadin
  * @param {string} [opts.rootDir]     Base for resolving the paths (default cwd).
  * @param {string[]} [opts.pageHeadings] See {@link generateTable}.
  * @param {boolean} [opts.showLabel=true] See {@link generateTable}.
+ * @param {boolean} [opts.codeAsLabel=false] See {@link generateTable}.
  * @param {boolean} [opts.explainBoolean=false] See {@link generateTable}.
  * @returns {string} An HTML diff table (a property table, or a vocabulary table
  *   wrapped in a <details> element).
  */
-function generateDiffTable ({ modelPath, previousPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, explainBoolean = false } = {}) {
+function generateDiffTable ({ modelPath, previousPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, codeAsLabel = false, explainBoolean = false } = {}) {
   if (!modelPath) throw new Error('modelPath is required')
   if (!previousPath) throw new Error('previousPath is required')
   if (!entity) throw new Error('entity is required')
@@ -115,7 +119,7 @@ function generateDiffTable ({ modelPath, previousPath, entity, rootDir = process
   const enumName = findVocabularyEnum(current, entity) || findVocabularyEnum(previous, entity)
   if (enumName) {
     return renderDiffVocabularyTable(
-      diffVocabulary(current, previous, enumName, { showLabel }), { collapsible, showLabel }
+      diffVocabulary(current, previous, enumName, { showLabel, codeAsLabel }), { collapsible, showLabel, codeAsLabel }
     )
   }
 

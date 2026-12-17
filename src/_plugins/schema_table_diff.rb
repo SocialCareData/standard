@@ -27,6 +27,8 @@
 #   4+. (optional) modifiers:
 #       - "no-label" / "no-labels": render a vocabulary diff without the Label
 #         column, leaving Code / Definition (default includes Label).
+#       - "code-as-label": render a vocabulary diff as Label / Definition, for
+#         vocabularies whose keys are the labels themselves.
 #       - "explain-boolean" / "yes-no": list "Yes, No" in a class diff's Options
 #         column for boolean properties, for non-technical readers (default off).
 
@@ -54,6 +56,7 @@ module Jekyll
     # {% schema_table %} accepts.
     NO_LABEL_TOKENS = %w[no-label no-labels nolabel hide-label hide-labels].freeze
     LABEL_TOKENS = %w[label labels].freeze
+    CODE_AS_LABEL_TOKENS = %w[code-as-label].freeze
     # Tokens that list "Yes, No" in the Options column of boolean properties.
     EXPLAIN_BOOLEAN_TOKENS = %w[explain-boolean yes-no].freeze
 
@@ -85,12 +88,14 @@ module Jekyll
       entity   = resolve_value(entity, context)
 
       show_label      = true
+      code_as_label   = false
       explain_boolean = false
       modifiers.each do |raw|
         d = resolve_value(raw, context).to_s.strip.downcase
         next if d.empty?
         show_label = false if NO_LABEL_TOKENS.include?(d)
         show_label = true if LABEL_TOKENS.include?(d)
+        code_as_label = true if CODE_AS_LABEL_TOKENS.include?(d)
         explain_boolean = true if EXPLAIN_BOOLEAN_TOKENS.include?(d)
       end
 
@@ -106,8 +111,8 @@ module Jekyll
       # part of the key so a long-running `--watch` process regenerates when
       # either model changes rather than serving a stale cached copy.
       page_id = (context.registers[:page] && context.registers[:page]["path"]).to_s
-      key = "#{page_id}\t#{current}\t#{previous}\t#{entity}\t#{show_label}\t#{explain_boolean}\t#{model_mtime(current)}\t#{model_mtime(previous)}"
-      self.class.cache[key] ||= generate(context, current, previous, entity, headings, show_label, explain_boolean)
+      key = "#{page_id}\t#{current}\t#{previous}\t#{entity}\t#{show_label}\t#{code_as_label}\t#{explain_boolean}\t#{model_mtime(current)}\t#{model_mtime(previous)}"
+      self.class.cache[key] ||= generate(context, current, previous, entity, headings, show_label, code_as_label, explain_boolean)
     end
 
     private
@@ -223,13 +228,14 @@ module Jekyll
       parts.join("\n")
     end
 
-    def generate(context, current, previous, entity, headings, show_label = true, explain_boolean = false)
+    def generate(context, current, previous, entity, headings, show_label = true, code_as_label = false, explain_boolean = false)
       cmd = [
         "node", CLI, current, entity,
         "--previous", previous,
         "--page-headings", headings.join("\n")
       ]
       cmd << "--no-label" unless show_label
+      cmd << "--code-as-label" if code_as_label
       cmd << "--explain-boolean" if explain_boolean
       stdout, stderr, status = Open3.capture3(*cmd)
 

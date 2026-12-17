@@ -1,0 +1,336 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1810" height="1587" viewBox="0 0 1810 1587" role="img">
+<title>Placements Data Model</title>
+<defs>
+<path id="OnlyOne" d="M-13.45,0 L0,0 M-13.45,-6.73 L-13.45,6.73 M-7.2,-6.73 L-7.2,6.73"/>
+<path id="OneOrMany" d="M-13.45,-6.73 L-13.45,6.73 M0,-6.73 L-13.45,0 L0,6.73 M-13.45,0 L0,0"/>
+<path id="OneSmall" d="M-6.27,-6.27 L-6.27,6.27 M-12.55,0 L0,0"/>
+<path id="ManySmall" d="M0,-6.27 L-12.55,0 L0,6.27 M-25.09,0 L0,0"/>
+<ellipse id="Zero" cx="-18.82" cy="0" rx="6.27" ry="6.27"/>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="77.00" y="55.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="24" fill="#1a1a1a" text-anchor="start" font-weight="bold">Ontology</text>
+<path d="M 40 887.00 L 1770 887.00" stroke="#333333" stroke-width="2" stroke-dasharray="8,8" fill="none"/>
+<text x="77.00" y="951.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="24" fill="#1a1a1a" text-anchor="start" font-weight="bold">Vocabulary</text>
+<g fill="none" stroke="#333333" stroke-width="2">
+<path d="M 540.00 310.00 L 463.67 310.00 Q 455.67 310.00 455.67 302.00 L 455.67 137.00 Q 455.67 129.00 447.67 129.00 L 410.00 129.00"/>
+<path d="M 540.00 382.00 L 483.00 382.00 Q 475.00 382.00 475.00 390.00 L 475.00 415.00 Q 475.00 423.00 467.00 423.00 L 410.00 423.00"/>
+<path d="M 540.00 418.00 L 502.33 418.00 Q 494.33 418.00 494.33 426.00 L 494.33 491.00 Q 494.33 499.00 502.33 499.00 L 540.00 499.00"/>
+<path d="M 840.00 238.00 L 876.50 238.00 Q 884.50 238.00 884.50 230.00 L 884.50 93.00 Q 884.50 85.00 892.50 85.00 L 1316.50 85.00 Q 1324.50 85.00 1324.50 93.00 L 1324.50 121.00 Q 1324.50 129.00 1332.50 129.00 L 1420.00 129.00"/>
+<path d="M 840.00 274.00 L 893.50 274.00 Q 901.50 274.00 901.50 266.00 L 901.50 137.00 Q 901.50 129.00 909.50 129.00 L 980.00 129.00"/>
+<path d="M 840.00 346.00 L 980.00 346.00"/>
+<path d="M 110.00 460.00 L 50.33 460.00 Q 42.33 460.00 42.33 468.00 L 42.33 1288.00 Q 42.33 1296.00 50.33 1296.00 L 110.00 1296.00"/>
+<path d="M 110.00 532.00 L 63.00 532.00 Q 55.00 532.00 55.00 540.00 L 55.00 1148.00 Q 55.00 1156.00 63.00 1156.00 L 110.00 1156.00"/>
+<path d="M 110.00 676.00 L 75.67 676.00 Q 67.67 676.00 67.67 684.00 L 67.67 1008.00 Q 67.67 1016.00 75.67 1016.00 L 110.00 1016.00"/>
+<path d="M 540.00 536.00 L 463.67 536.00 Q 455.67 536.00 455.67 544.00 L 455.67 1428.00 Q 455.67 1436.00 447.67 1436.00 L 410.00 1436.00"/>
+<path d="M 540.00 644.00 L 483.00 644.00 Q 475.00 644.00 475.00 652.00 L 475.00 1148.00 Q 475.00 1156.00 483.00 1156.00 L 540.00 1156.00"/>
+<path d="M 540.00 680.00 L 502.33 680.00 Q 494.33 680.00 494.33 688.00 L 494.33 1008.00 Q 494.33 1016.00 502.33 1016.00 L 540.00 1016.00"/>
+<path d="M 840.00 824.00 L 876.50 824.00 Q 884.50 824.00 884.50 832.00 L 884.50 1288.00 Q 884.50 1296.00 876.50 1296.00 L 840.00 1296.00"/>
+<path d="M 840.00 716.00 L 893.50 716.00 Q 901.50 716.00 901.50 724.00 L 901.50 1428.00 Q 901.50 1436.00 893.50 1436.00 L 840.00 1436.00"/>
+<path d="M 840.00 608.00 L 910.50 608.00 Q 918.50 608.00 918.50 616.00 L 918.50 1148.00 Q 918.50 1156.00 926.50 1156.00 L 980.00 1156.00"/>
+<path d="M 840.00 572.00 L 927.50 572.00 Q 935.50 572.00 935.50 580.00 L 935.50 1008.00 Q 935.50 1016.00 943.50 1016.00 L 980.00 1016.00"/>
+<path d="M 1280.00 455.00 L 1333.50 455.00 Q 1341.50 455.00 1341.50 463.00 L 1341.50 1428.00 Q 1341.50 1436.00 1349.50 1436.00 L 1420.00 1436.00"/>
+<path d="M 1280.00 383.00 L 1350.50 383.00 Q 1358.50 383.00 1358.50 391.00 L 1358.50 1288.00 Q 1358.50 1296.00 1366.50 1296.00 L 1420.00 1296.00"/>
+<path d="M 1280.00 166.00 L 1367.50 166.00 Q 1375.50 166.00 1375.50 174.00 L 1375.50 1148.00 Q 1375.50 1156.00 1383.50 1156.00 L 1420.00 1156.00"/>
+<path d="M 1280.00 202.00 L 1367.50 202.00 Q 1375.50 202.00 1375.50 210.00 L 1375.50 1148.00 Q 1375.50 1156.00 1383.50 1156.00 L 1420.00 1156.00"/>
+<path d="M 1280.00 238.00 L 1367.50 238.00 Q 1375.50 238.00 1375.50 246.00 L 1375.50 1148.00 Q 1375.50 1156.00 1383.50 1156.00 L 1420.00 1156.00"/>
+<path d="M 1720.00 166.00 L 1753.00 166.00 Q 1761.00 166.00 1761.00 174.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+<path d="M 1720.00 202.00 L 1753.00 202.00 Q 1761.00 202.00 1761.00 210.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+<path d="M 1720.00 238.00 L 1753.00 238.00 Q 1761.00 238.00 1761.00 246.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+<path d="M 1720.00 274.00 L 1753.00 274.00 Q 1761.00 274.00 1761.00 282.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+<path d="M 1720.00 310.00 L 1753.00 310.00 Q 1761.00 310.00 1761.00 318.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+<path d="M 1720.00 346.00 L 1753.00 346.00 Q 1761.00 346.00 1761.00 354.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+<path d="M 1720.00 382.00 L 1753.00 382.00 Q 1761.00 382.00 1761.00 390.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+<path d="M 1720.00 418.00 L 1753.00 418.00 Q 1761.00 418.00 1761.00 426.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+<path d="M 1720.00 454.00 L 1753.00 454.00 Q 1761.00 454.00 1761.00 462.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+<path d="M 1720.00 490.00 L 1753.00 490.00 Q 1761.00 490.00 1761.00 498.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+<path d="M 1720.00 526.00 L 1753.00 526.00 Q 1761.00 526.00 1761.00 534.00 L 1761.00 1008.00 Q 1761.00 1016.00 1753.00 1016.00 L 1720.00 1016.00"/>
+</g>
+<g transform="translate(540, 110.00)">
+<rect width="300" height="326" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">Placement</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">placementId</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">childId</text>
+<text x="10.00" y="131.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskAssessment</text>
+<text x="10.00" y="167.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">placementRecommendation</text>
+<text x="10.00" y="203.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">qualityAssurance</text>
+<text x="10.00" y="239.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">placementAvailability</text>
+<text x="10.00" y="275.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">actualPlacement</text>
+<text x="10.00" y="311.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">placementRequirements</text>
+</g>
+<g transform="translate(110, 110.00)">
+<rect width="300" height="254" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">QualityAssurance</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">referralDate</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">placementDateAdmin</text>
+<text x="10.00" y="131.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">placementOfficerName</text>
+<text x="10.00" y="167.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">costDate</text>
+<text x="10.00" y="203.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">referralOfficerName</text>
+<text x="10.00" y="239.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">costOfficerName</text>
+</g>
+<g transform="translate(110, 404.00)">
+<rect width="300" height="434" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">ActualPlacement</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">placementType</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">placementStartDate</text>
+<text x="10.00" y="131.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">placementSource</text>
+<text x="10.00" y="167.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">providerURN</text>
+<text x="10.00" y="203.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">placementLocation</text>
+<text x="10.00" y="239.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">isLocationPreferred</text>
+<text x="10.00" y="275.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">nonPreferredLocationReason</text>
+<text x="10.00" y="311.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">isEducationContinuous</text>
+<text x="10.00" y="347.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">siblingsPlacedTogether</text>
+<text x="10.00" y="383.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">totalWeeklyCost</text>
+<text x="10.00" y="419.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">costIncludesAdditionalPackages</text>
+</g>
+<g transform="translate(540, 480.00)">
+<rect width="300" height="362" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">PlacementRequirements</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">communicationNeeds</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">specificCommunicationRequirement</text>
+<text x="10.00" y="131.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">culturalNeeds</text>
+<text x="10.00" y="167.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">livingCompanions</text>
+<text x="10.00" y="203.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">pets</text>
+<text x="10.00" y="239.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">additionalSupport</text>
+<text x="10.00" y="275.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">homeAdaptationRequired</text>
+<text x="10.00" y="311.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">deprivationOfLiberty</text>
+<text x="10.00" y="347.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">needsAssessmentMethod</text>
+</g>
+<g transform="translate(980, 110.00)">
+<rect width="300" height="146" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">PlacementRecommendation</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">fosterCareSuitability</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">residentialCareSuitability</text>
+<text x="10.00" y="131.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">supportedAccommodationSuitability</text>
+</g>
+<g transform="translate(980, 327.00)">
+<rect width="300" height="146" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">PlacementAvailability</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">neededBy</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">siblingCount</text>
+<text x="10.00" y="131.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">uascStatus</text>
+</g>
+<g transform="translate(1420, 110.00)">
+<rect width="300" height="434" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">RiskAssessment</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskSelfHarm</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskCriminalExploitation</text>
+<text x="10.00" y="131.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskDrugAlcohol</text>
+<text x="10.00" y="167.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskEatingDisorder</text>
+<text x="10.00" y="203.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskMissing</text>
+<text x="10.00" y="239.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskSexualExploitation</text>
+<text x="10.00" y="275.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskToOthersPhysical</text>
+<text x="10.00" y="311.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskToOthersSexual</text>
+<text x="10.00" y="347.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskToOthersFire</text>
+<text x="10.00" y="383.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskToOthersAnimals</text>
+<text x="10.00" y="419.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">riskToOthersCriminal</text>
+</g>
+<g transform="translate(110, 997.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">NonPreferredLocationReason</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(110, 1137.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">PlacementSource</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(110, 1277.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">PlacementType</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(110, 1417.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">PresenceStatus</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(540, 997.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">PetsAllowance</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(540, 1137.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">LivingArrangement</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(540, 1277.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">NeedsAssessmentMethod</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(540, 1417.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">SupportType</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(980, 997.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">CommunicationNeed</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(980, 1137.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">CulturalNeed</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(1420, 997.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">RiskLevel</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(1420, 1137.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">SuitabilityLevel</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(1420, 1277.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">PlacementUrgency</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g transform="translate(1420, 1417.00)">
+<rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
+<path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">UASCStatus</text>
+<text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
+<text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
+</g>
+<g stroke="#333333" stroke-width="2" fill="white" stroke-linecap="round" stroke-linejoin="round">
+<use xlink:href="#OnlyOne" transform="translate(540.00, 310.00) rotate(0)"/>
+<use xlink:href="#OneSmall" transform="translate(410.00, 129.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(410.00, 129.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(540.00, 382.00) rotate(0)"/>
+<use xlink:href="#OneSmall" transform="translate(410.00, 423.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(410.00, 423.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(540.00, 418.00) rotate(0)"/>
+<use xlink:href="#OnlyOne" transform="translate(540.00, 499.00) rotate(0)"/>
+<use xlink:href="#OnlyOne" transform="translate(840.00, 238.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(1420.00, 129.00) rotate(0)"/>
+<use xlink:href="#OnlyOne" transform="translate(840.00, 274.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(980.00, 129.00) rotate(0)"/>
+<use xlink:href="#OnlyOne" transform="translate(840.00, 346.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(980.00, 346.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(110.00, 460.00) rotate(0)"/>
+<use xlink:href="#Zero" transform="translate(110.00, 460.00) rotate(0)"/>
+<use xlink:href="#OnlyOne" transform="translate(110.00, 1296.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(110.00, 532.00) rotate(0)"/>
+<use xlink:href="#Zero" transform="translate(110.00, 532.00) rotate(0)"/>
+<use xlink:href="#OnlyOne" transform="translate(110.00, 1156.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(110.00, 676.00) rotate(0)"/>
+<use xlink:href="#Zero" transform="translate(110.00, 676.00) rotate(0)"/>
+<use xlink:href="#OnlyOne" transform="translate(110.00, 1016.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(540.00, 536.00) rotate(0)"/>
+<use xlink:href="#Zero" transform="translate(540.00, 536.00) rotate(0)"/>
+<use xlink:href="#OnlyOne" transform="translate(410.00, 1436.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(540.00, 644.00) rotate(0)"/>
+<use xlink:href="#Zero" transform="translate(540.00, 644.00) rotate(0)"/>
+<use xlink:href="#OnlyOne" transform="translate(540.00, 1156.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(540.00, 680.00) rotate(0)"/>
+<use xlink:href="#Zero" transform="translate(540.00, 680.00) rotate(0)"/>
+<use xlink:href="#OnlyOne" transform="translate(540.00, 1016.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(840.00, 824.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(840.00, 824.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(840.00, 1296.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(840.00, 716.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(840.00, 716.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(840.00, 1436.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(840.00, 1436.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(840.00, 608.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(840.00, 608.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(980.00, 1156.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(840.00, 572.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(840.00, 572.00) rotate(180)"/>
+<use xlink:href="#OneOrMany" transform="translate(980.00, 1016.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(1280.00, 455.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1280.00, 455.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(1420.00, 1436.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(1280.00, 383.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1280.00, 383.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(1420.00, 1296.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(1280.00, 166.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1280.00, 166.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(1420.00, 1156.00) rotate(0)"/>
+<use xlink:href="#ManySmall" transform="translate(1280.00, 202.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1280.00, 202.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1280.00, 238.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1280.00, 238.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 166.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 166.00) rotate(180)"/>
+<use xlink:href="#OnlyOne" transform="translate(1720.00, 1016.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 202.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 202.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 238.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 238.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 274.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 274.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 310.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 310.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 346.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 346.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 382.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 382.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 418.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 418.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 454.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 454.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 490.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 490.00) rotate(180)"/>
+<use xlink:href="#ManySmall" transform="translate(1720.00, 526.00) rotate(180)"/>
+<use xlink:href="#Zero" transform="translate(1720.00, 526.00) rotate(180)"/>
+</g>
+</svg>

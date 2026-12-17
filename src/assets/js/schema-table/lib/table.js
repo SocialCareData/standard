@@ -10,8 +10,16 @@ const VOCAB_COLUMNS = ['Code', 'Label', 'Definition']
 // Label column is noise, so a table can be rendered without it.
 const VOCAB_LABEL_COLUMN = 'Label'
 
-/** The vocabulary columns to render; `showLabel: false` drops "Label". */
-function vocabularyColumns (showLabel = true) {
+// Where a permissible value's key is itself the readable label (`Today`,
+// `< 5 days`) rather than a code, the key column is headed "Label" instead.
+const VOCAB_CODE_AS_LABEL_COLUMNS = ['Label', 'Definition']
+
+/**
+ * The vocabulary columns to render; `showLabel: false` drops "Label", and
+ * `codeAsLabel: true` drops it too and heads the Code column "Label".
+ */
+function vocabularyColumns (showLabel = true, codeAsLabel = false) {
+  if (codeAsLabel) return VOCAB_CODE_AS_LABEL_COLUMNS
   return showLabel ? VOCAB_COLUMNS : VOCAB_COLUMNS.filter(c => c !== VOCAB_LABEL_COLUMN)
 }
 
@@ -170,7 +178,9 @@ function vocabularyCodeCell (concept, hierarchical) {
  * Render an enum's permissible values as a "Code" / "Label" / "Definition"
  * Markdown table. By default it is wrapped in a collapsible <details>/<summary>
  * element; pass `{ collapsible: false }` to emit just the table, and
- * `{ showLabel: false }` to drop the Label column (Code / Definition only).
+ * `{ showLabel: false }` to drop the Label column (Code / Definition only), or
+ * `{ codeAsLabel: true }` to drop it and head the Code column "Label" (Label /
+ * Definition), for vocabularies whose keys are the labels themselves.
  *
  * When the codes imply a hierarchy (`SEND` / `SEND.SpLD`), the Code column
  * shows it: broader terms in bold, narrower ones indented beneath their parent.
@@ -180,15 +190,15 @@ function vocabularyCodeCell (concept, hierarchical) {
  * parses the enclosed Markdown table into a real HTML <table>; the trailing
  * `{: .table-bordered}` IAL styles it to match the other vocabulary tables.
  */
-function renderVocabularyTable (concepts, { collapsible = true, showLabel = true } = {}) {
+function renderVocabularyTable (concepts, { collapsible = true, showLabel = true, codeAsLabel = false } = {}) {
   const hierarchical = hasHierarchy(concepts)
-  const columns = vocabularyColumns(showLabel)
+  const columns = vocabularyColumns(showLabel, codeAsLabel)
   const body = [
     `| ${columns.join(' | ')} |`,
     `| ${columns.map(() => ':---').join(' | ')} |`,
     ...concepts.map(c => {
       const cells = [vocabularyCodeCell(c, hierarchical)]
-      if (showLabel) cells.push(escapeCell(c.label))
+      if (showLabel && !codeAsLabel) cells.push(escapeCell(c.label))
       cells.push(escapeCell(c.description))
       return `| ${cells.join(' | ')} |`
     })
