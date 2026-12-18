@@ -8,8 +8,6 @@ tags:
   - Joined Up Care
 ---
 
-# Grounded in practice: from real-world challenges to standards development #
-
 #### Our social care interoperability standards began by listening to real people about the challenges they face. Their experiences remain at the heart of our work.
 
 >## “Sometimes it can take half a day to find somebody's GP ringing around places." ##
