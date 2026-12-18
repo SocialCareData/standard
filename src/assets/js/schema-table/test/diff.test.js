@@ -176,6 +176,14 @@ test('integration: a controlled-vocabulary property renders a diffed vocabulary 
   assert.match(md, /<\/details>$/)
 })
 
+test('integration: a vocabulary renamed since the previous version still diffs value by value', () => {
+  // v1 calls it CommunicationNeed; the current model SpecificCommunicationRequirement.
+  const md = generateDiffTable({ modelPath: CURRENT, previousPath: PREVIOUS, entity: 'specificCommunicationRequirement', rootDir: REPO_ROOT, codeAsLabel: true })
+  assert.match(md, /ESOL/)
+  // Its values are the same in both versions, so nothing shows as added.
+  assert.doesNotMatch(md, /diff-added/)
+})
+
 // ---------------------------------------------------------------------------
 // Hierarchical vocabularies (dot-notation codes)
 // ---------------------------------------------------------------------------
@@ -214,6 +222,13 @@ test('diffVocabulary decorates a hierarchy the same way the plain table does', (
 test('diffVocabulary leaves a flat vocabulary undecorated', () => {
   const { rows } = diffVocabulary(CUR, PREV, 'Vocab')
   assert.equal(rows[0].cells[0].html, '<code>Keep</code>')
+})
+
+test('diffVocabulary can head the Code column Label', () => {
+  const { rows } = diffVocabulary(CUR, PREV, 'Vocab', { codeAsLabel: true })
+  assert.equal(rows[0].cells.length, 2)
+  const md = renderDiffVocabularyTable({ rows }, { collapsible: false, codeAsLabel: true })
+  assert.match(md, /^\| Label \| Definition \|\n\| :--- \| :--- \|\n/)
 })
 
 test('diffVocabulary can omit the Label column', () => {

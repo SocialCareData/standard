@@ -8,6 +8,8 @@ const {
   extractProperties,
   resolveOptions,
   resolveVocabulary,
+  vocabularyNamespace,
+  vocabularyIri,
   findVocabularyEnum,
   addHierarchy,
   isHierarchical,
@@ -106,11 +108,35 @@ test('resolveVocabulary uses the value name as code, its title as label, and the
   // A flat vocabulary: every value is a top-level term with no children.
   const flat = { parent: null, depth: 0, hasChildren: false }
   assert.deepEqual(vocab.concepts, [
-    { code: 'Today', label: 'Today', description: 'Needed today.', ...flat },
-    { code: 'Soon', label: 'Soon', description: '', ...flat },   // no description -> empty (no fallback)
-    { code: 'Later', label: 'Later', description: '', ...flat },
-    { code: 'Never', label: 'Never', description: '', ...flat }
+    { code: 'Today', id: 'urg:Today', label: 'Today', description: 'Needed today.', ...flat },
+    { code: 'Soon', id: 'urg:Soon', label: 'Soon', description: '', ...flat },   // no description -> empty (no fallback)
+    { code: 'Later', id: 'urg:Later', label: 'Later', description: '', ...flat },
+    { code: 'Never', id: 'urg:Never', label: 'Never', description: '', ...flat }
   ])
+})
+
+test('vocabularyNamespace is the prefix the values share and its declared namespace', () => {
+  const model = { prefixes: { pu: 'https://example.org/Urgency/', ref: { prefix_reference: 'https://example.org/Ref/' } } }
+  assert.deepEqual(vocabularyNamespace(model, [{ id: 'pu:Today' }, { id: 'pu:Soon' }]),
+    { prefix: 'pu', namespace: 'https://example.org/Urgency/' })
+  assert.deepEqual(vocabularyNamespace(model, [{ id: 'ref:A' }]),
+    { prefix: 'ref', namespace: 'https://example.org/Ref/' })
+  assert.equal(vocabularyNamespace(model, [{ id: 'pu:Today' }, { id: 'ref:A' }]), null) // mixed prefixes
+  assert.equal(vocabularyNamespace(model, [{ id: 'pu:Today' }, { id: '' }]), null)      // a value without meaning
+  assert.equal(vocabularyNamespace(model, [{ id: 'xx:Today' }]), null)                  // undeclared prefix
+  assert.equal(vocabularyNamespace(model, [{ id: 'https://example.org/Urgency/Today' }]), null) // full IRI
+})
+
+test('vocabularyIri expands the enum_uri, else the default-prefixed enum name', () => {
+  const model = {
+    default_prefix: 'ex',
+    prefixes: { ex: 'https://example.org/' },
+    enums: { Urgency: { enum_uri: 'ex:Urgency' }, Plain: {}, Odd: { enum_uri: 'nope:Odd' } }
+  }
+  assert.equal(vocabularyIri(model, 'Urgency'), 'https://example.org/Urgency')
+  assert.equal(vocabularyIri(model, 'Plain'), 'https://example.org/Plain')
+  assert.equal(vocabularyIri(model, 'Odd'), null)     // undeclared prefix
+  assert.equal(vocabularyIri(model, 'Missing'), null) // no such enum
 })
 
 test('findVocabularyEnum resolves a slot name, an enum name, else null', () => {

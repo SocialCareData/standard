@@ -9,7 +9,7 @@ Add an enum under `enums:` in the model file:
 ```yaml
 enums:
   PlacementUrgency:
-    enum_uri: pl:placement-urgency
+    enum_uri: pl:PlacementUrgency
     title: Placement Urgency
     description: Controlled vocabulary for the urgency of a placement request.
     permissible_values:
@@ -25,7 +25,8 @@ enums:
 
 - The key (`Today`, `"< 5 days"`) is the code used in the data.
 - `title` is the label people see. `description` is the definition.
-- `meaning` is the concept's identifier. Add a prefix for the vocabulary under `prefixes:`, for example `pu: https://ns.socialcaredata.io/placement-urgency#`.
+- `enum_uri` is the vocabulary's IRI: the enum name, in upper camel case, under the module prefix.
+- `meaning` is the concept's identifier, in upper camel case. Add a prefix for the vocabulary under `prefixes:`: the vocabulary's IRI followed by `/`, for example `pu: https://ns.socialcaredata.io/PlacementUrgency/`.
 - Put quotes around codes that contain spaces or symbols, or that YAML could read as something else: `"No"`, `"Yes"`, `"-8"`, `"< 5 days"`.
 - For a hierarchy, use dotted codes, for example `accommodation-status.owner-occupier`. The table shows them nested.
 
@@ -49,14 +50,16 @@ Under `## Taxonomies`, add one subsection per vocabulary:
 
 How urgently the child needs to be placed.
 
-{% schema_table page.data_model neededBy expanded no-label %}
+{% schema_table page.data_model neededBy expanded no-label id namespace %}
 
-Used by `neededBy` on [PlacementAvailability](#placementavailability).
+Used by [`neededBy`](#availability-neededBy) on [PlacementAvailability](#placementavailability).
 ```
 
 - You can pass the slot name (`neededBy`) or the enum name (`PlacementUrgency`).
 - `expanded` shows the table open. Leave it out to show it collapsed under "See vocabulary".
 - `no-label` hides the Label column. Use it when the codes and labels are the same.
+- `id` adds a leading ID column with each value's `meaning`, for example `pu:Today`.
+- `namespace` shows the vocabulary's prefix and namespace above the table, read from the model. The namespace links to the vocabulary's IRI (its `enum_uri`).
 
 Name the heading exactly `<enum title> Taxonomy`. If the enum title already ends in "Taxonomy" or "Vocabulary", use the title as it is. The table view links each coded field to this heading, but only if the text matches.
 

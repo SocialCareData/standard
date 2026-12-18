@@ -104,7 +104,7 @@ Describes a class's slots, in declared order (inherited slots first — see
 The Options column is page-aware: the Jekyll plugin passes the page's headings
 to the generator (`--page-headings`), and a taxonomy is only linked when the
 page actually has a matching section (the enum's `title` + " Taxonomy" →
-e.g. `#communication-need-taxonomy`). From the command line no headings are
+e.g. `#specific-communication-requirement-taxonomy`). From the command line no headings are
 supplied, so every taxonomy is linked.
 
 **How many previews:** the number of example values shown in the Options column
@@ -129,6 +129,9 @@ a collapsible `<details>` element:
 | **Code** | the permissible value's **name** (its key) — the SKOS-style notation used as the value in data, e.g. `1`, `usual`, `MTH` |
 | **Label** | the permissible value's `title` (omit this column with `no-label`) |
 | **Definition** | the permissible value's `description` |
+
+An optional leading **ID** column (see below) shows each permissible value's
+`meaning`, as a CURIE.
 
 So the code lives in the schema itself: set each permissible value's key to the
 data code, its `title` to the human label, and (optionally) its `meaning` to the
@@ -188,6 +191,37 @@ Only the Label column can be dropped — Code and Definition are always shown, a
 a class property table is unaffected. In a vocabulary **diff**, dropping Label
 also drops any label-only change from the comparison, since that column is no
 longer displayed.
+
+**Adding an ID column:** a vocabulary table can lead with an **ID** column, each
+permissible value's identifier: its `meaning` as written in the model, a CURIE
+such as `pu:WithinFiveDays`. A value without a `meaning` gets an empty cell. Off
+by default:
+
+- CLI: `--id`.
+- Jekyll tag: an `id` (or `show-id`) modifier, e.g.
+  `{% schema_table page.data_model neededBy expanded code-as-label id %}`.
+
+Class property tables and vocabulary diff tables are unaffected.
+
+**Showing the prefix and namespace:** a vocabulary table can be preceded by the
+prefix its values' `meaning`s share and the namespace the model declares for it.
+The namespace links to the vocabulary's own IRI, its `enum_uri` expanded (or
+`<default_prefix>:<EnumName>` when it has none), since that is the resource the
+IRI service describes:
+
+```html
+<dl class="vocabulary-namespace" markdown="0">
+  <dt>Prefix</dt><dd><code>pu:</code></dd>
+  <dt>Namespace</dt><dd><a href="https://ns.socialcaredata.io/PlacementUrgency"><code>https://ns.socialcaredata.io/PlacementUrgency/</code></a></dd>
+</dl>
+```
+
+Nothing is added when the values don't all use one declared prefix. Off by
+default:
+
+- CLI: `--namespace`.
+- Jekyll tag: a `namespace` (or `show-namespace`) modifier, e.g.
+  `{% schema_table page.data_model neededBy expanded code-as-label id namespace %}`.
 
 **Explaining booleans:** for audiences who may not know what "Boolean" means, a
 class property table can list **Yes, No** in the Options column of every boolean

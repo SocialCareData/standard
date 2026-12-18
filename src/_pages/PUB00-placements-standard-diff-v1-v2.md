@@ -54,39 +54,39 @@ changed values as the <del class="diff-old">old value</del> <ins class="diff-new
 
 {% schema_table_diff current previous QualityAssurance all explain-boolean %}
 
-## Taxonomies
+## Vocabularies
 
-### Communication Need Taxonomy
+### Living Arrangement Vocabulary
 
-{% schema_table_diff current previous specificCommunicationRequirement no-label expanded %}
+{% schema_table_diff current previous livingCompanions code-as-label expanded %}
 
-### Living Arrangement Taxonomy
+### Needs Assessment Method Vocabulary
 
-{% schema_table_diff current previous livingCompanions no-label expanded %}
+{% schema_table_diff current previous needsAssessmentMethod code-as-label expanded %}
 
-### Needs Assessment Method Taxonomy
+### Non-Preferred Location Reason Vocabulary
 
-{% schema_table_diff current previous needsAssessmentMethod no-label expanded %}
+{% schema_table_diff current previous nonPreferredLocationReason code-as-label expanded %}
 
-### Placement Source Taxonomy
+### Placement Source Vocabulary
 
-{% schema_table_diff current previous placementSource no-label expanded %}
+{% schema_table_diff current previous placementSource code-as-label expanded %}
 
-### Placement Type Taxonomy
+### Placement Type Vocabulary
 
-{% schema_table_diff current previous placementType no-label expanded %}
+{% schema_table_diff current previous placementType code-as-label expanded %}
 
-### Non-Preferred Location Reason Taxonomy
+### Placement Urgency Vocabulary
 
-{% schema_table_diff current previous nonPreferredLocationReason no-label expanded %}
+{% schema_table_diff current previous neededBy code-as-label expanded %}
 
-### Placement Urgency Taxonomy
+### Specific Communication Requirement Vocabulary
 
-{% schema_table_diff current previous neededBy no-label expanded %}
+{% schema_table_diff current previous specificCommunicationRequirement code-as-label expanded %}
 
-### Support Type Taxonomy
+### Support Type Vocabulary
 
-{% schema_table_diff current previous additionalSupport no-label expanded %}
+{% schema_table_diff current previous additionalSupport code-as-label expanded %}
 
 ## Report an issue
 

@@ -4,8 +4,8 @@ const fs = require('fs')
 const path = require('path')
 const { loadModelFile, isClass } = require('./linkml')
 const { slugify } = require('./format')
-const { extractProperties, resolveVocabulary, findVocabularyEnum } = require('./model')
-const { renderTable, renderVocabularyTable } = require('./table')
+const { extractProperties, resolveVocabulary, vocabularyNamespace, vocabularyIri, findVocabularyEnum } = require('./model')
+const { renderTable, renderVocabularyTable, renderVocabularyNamespace } = require('./table')
 const {
   diffClassProperties, diffVocabulary, renderDiffTable, renderDiffVocabularyTable
 } = require('./diff')
@@ -39,13 +39,23 @@ function readModel (modelPath, rootDir) {
  * @param {boolean} [opts.showLabel=true] Whether a vocabulary table includes the
  *   Label column. `false` renders Code / Definition only (no effect on a class
  *   property table).
+ * @param {boolean} [opts.codeAsLabel=false] Whether a vocabulary table heads its
+ *   Code column "Label" and drops the separate Label column (Label /
+ *   Definition), for vocabularies whose keys are the labels themselves.
+ * @param {boolean} [opts.showId=false] Whether a vocabulary table has a leading
+ *   "ID" column with each value's `meaning` CURIE, e.g. `pu:WithinFiveDays`
+ *   (no effect on a class property table).
+ * @param {boolean} [opts.showNamespace=false] Whether a vocabulary table is
+ *   preceded by its values' prefix and namespace (see {@link vocabularyNamespace}),
+ *   the namespace linking to the vocabulary's IRI (see {@link vocabularyIri});
+ *   nothing is added when the values don't share one.
  * @param {boolean} [opts.explainBoolean=false] Whether a class table's Options
  *   column lists "Yes, No" for boolean properties (no effect on a vocabulary
  *   table).
  * @returns {string} Markdown table (a property table, or a vocabulary table
  *   wrapped in a <details> element).
  */
-function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, explainBoolean = false } = {}) {
+function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, codeAsLabel = false, showId = false, showNamespace = false, explainBoolean = false } = {}) {
   if (!modelPath) throw new Error('modelPath is required')
   if (!entity) throw new Error('entity is required')
 
@@ -73,7 +83,12 @@ function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadin
   const enumName = findVocabularyEnum(model, entity)
   if (enumName) {
     const { concepts } = resolveVocabulary(model, enumName)
-    return renderVocabularyTable(concepts, { collapsible, showLabel })
+    const table = renderVocabularyTable(concepts, { collapsible, showLabel, codeAsLabel, showId })
+    const namespace = showNamespace && vocabularyNamespace(model, concepts)
+    if (!namespace) return table
+    const href = vocabularyIri(model, enumName) || namespace.namespace
+    // The blank line ends the HTML block, so kramdown still parses the table.
+    return `${renderVocabularyNamespace({ ...namespace, href })}\n\n${table}`
   }
 
   throw new Error(
@@ -94,11 +109,12 @@ function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadin
  * @param {string} [opts.rootDir]     Base for resolving the paths (default cwd).
  * @param {string[]} [opts.pageHeadings] See {@link generateTable}.
  * @param {boolean} [opts.showLabel=true] See {@link generateTable}.
+ * @param {boolean} [opts.codeAsLabel=false] See {@link generateTable}.
  * @param {boolean} [opts.explainBoolean=false] See {@link generateTable}.
  * @returns {string} An HTML diff table (a property table, or a vocabulary table
  *   wrapped in a <details> element).
  */
-function generateDiffTable ({ modelPath, previousPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, explainBoolean = false } = {}) {
+function generateDiffTable ({ modelPath, previousPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, codeAsLabel = false, explainBoolean = false } = {}) {
   if (!modelPath) throw new Error('modelPath is required')
   if (!previousPath) throw new Error('previousPath is required')
   if (!entity) throw new Error('entity is required')
@@ -112,10 +128,16 @@ function generateDiffTable ({ modelPath, previousPath, entity, rootDir = process
     return renderDiffTable(diffClassProperties(current, previous, entity, availableAnchors, optionsLimit, explainBoolean))
   }
 
-  const enumName = findVocabularyEnum(current, entity) || findVocabularyEnum(previous, entity)
+  // Resolve the enum in each version on its own: a property's vocabulary may
+  // have been renamed between them (CommunicationNeed ->
+  // SpecificCommunicationRequirement), and its values still compare.
+  const currentEnum = findVocabularyEnum(current, entity)
+  const previousEnum = findVocabularyEnum(previous, entity)
+  const enumName = currentEnum || previousEnum
   if (enumName) {
     return renderDiffVocabularyTable(
-      diffVocabulary(current, previous, enumName, { showLabel }), { collapsible, showLabel }
+      diffVocabulary(current, previous, enumName, { showLabel, codeAsLabel, previousEnumName: previousEnum || enumName }),
+      { collapsible, showLabel, codeAsLabel }
     )
   }
 

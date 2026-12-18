@@ -10,9 +10,29 @@ const VOCAB_COLUMNS = ['Code', 'Label', 'Definition']
 // Label column is noise, so a table can be rendered without it.
 const VOCAB_LABEL_COLUMN = 'Label'
 
-/** The vocabulary columns to render; `showLabel: false` drops "Label". */
-function vocabularyColumns (showLabel = true) {
-  return showLabel ? VOCAB_COLUMNS : VOCAB_COLUMNS.filter(c => c !== VOCAB_LABEL_COLUMN)
+// Where a permissible value's key is itself the readable label (`Today`,
+// `< 5 days`) rather than a code, the key column is headed "Label" instead.
+const VOCAB_CODE_AS_LABEL_COLUMNS = ['Label', 'Definition']
+
+// The optional leading column: each value's identifier, its `meaning` CURIE
+// (`pu:WithinFiveDays`).
+const VOCAB_ID_COLUMN = 'ID'
+
+/**
+ * The vocabulary columns to render; `showLabel: false` drops "Label",
+ * `codeAsLabel: true` drops it too and heads the Code column "Label", and
+ * `showId: true` adds a leading "ID" column.
+ */
+function vocabularyColumns (showLabel = true, codeAsLabel = false, showId = false) {
+  const columns = codeAsLabel
+    ? VOCAB_CODE_AS_LABEL_COLUMNS
+    : showLabel ? VOCAB_COLUMNS : VOCAB_COLUMNS.filter(c => c !== VOCAB_LABEL_COLUMN)
+  return showId ? [VOCAB_ID_COLUMN, ...columns] : columns
+}
+
+/** The "ID" cell of a vocabulary row: its id in a code span, or empty. */
+function vocabularyIdCell (concept) {
+  return concept.id ? `\`${escapeCell(concept.id)}\`` : ''
 }
 
 /** Make a value safe to place inside a Markdown table cell. */
@@ -170,7 +190,11 @@ function vocabularyCodeCell (concept, hierarchical) {
  * Render an enum's permissible values as a "Code" / "Label" / "Definition"
  * Markdown table. By default it is wrapped in a collapsible <details>/<summary>
  * element; pass `{ collapsible: false }` to emit just the table, and
- * `{ showLabel: false }` to drop the Label column (Code / Definition only).
+ * `{ showLabel: false }` to drop the Label column (Code / Definition only), or
+ * `{ codeAsLabel: true }` to drop it and head the Code column "Label" (Label /
+ * Definition), for vocabularies whose keys are the labels themselves.
+ * `{ showId: true }` adds a leading "ID" column with each value's id (its
+ * `meaning` CURIE, e.g. `pu:WithinFiveDays`).
  *
  * When the codes imply a hierarchy (`SEND` / `SEND.SpLD`), the Code column
  * shows it: broader terms in bold, narrower ones indented beneath their parent.
@@ -180,15 +204,16 @@ function vocabularyCodeCell (concept, hierarchical) {
  * parses the enclosed Markdown table into a real HTML <table>; the trailing
  * `{: .table-bordered}` IAL styles it to match the other vocabulary tables.
  */
-function renderVocabularyTable (concepts, { collapsible = true, showLabel = true } = {}) {
+function renderVocabularyTable (concepts, { collapsible = true, showLabel = true, codeAsLabel = false, showId = false } = {}) {
   const hierarchical = hasHierarchy(concepts)
-  const columns = vocabularyColumns(showLabel)
+  const columns = vocabularyColumns(showLabel, codeAsLabel, showId)
   const body = [
     `| ${columns.join(' | ')} |`,
     `| ${columns.map(() => ':---').join(' | ')} |`,
     ...concepts.map(c => {
-      const cells = [vocabularyCodeCell(c, hierarchical)]
-      if (showLabel) cells.push(escapeCell(c.label))
+      const cells = showId ? [vocabularyIdCell(c)] : []
+      cells.push(vocabularyCodeCell(c, hierarchical))
+      if (showLabel && !codeAsLabel) cells.push(escapeCell(c.label))
       cells.push(escapeCell(c.description))
       return `| ${cells.join(' | ')} |`
     })
@@ -207,11 +232,31 @@ function renderVocabularyTable (concepts, { collapsible = true, showLabel = true
   ].join('\n')
 }
 
+/**
+ * The block naming a vocabulary's prefix and namespace above its table, as a
+ * small definition list (styled by `.vocabulary-namespace`). The namespace is
+ * shown as text and links to `href`, the vocabulary's own IRI, which is what
+ * the IRI service describes (default: the namespace itself). `markdown="0"` stops
+ * kramdown (`parse_block_html: true`) from parsing its contents as Markdown. The namespace
+ * links to itself, so readers can open the published vocabulary.
+ */
+function renderVocabularyNamespace ({ prefix, namespace, href = namespace }) {
+  const ns = escapeHtml(namespace)
+  return [
+    '<dl class="vocabulary-namespace" markdown="0">',
+    `  <dt>Prefix</dt><dd><code>${escapeHtml(prefix)}:</code></dd>`,
+    `  <dt>Namespace</dt><dd><a href="${escapeHtml(href)}"><code>${ns}</code></a></dd>`,
+    '</dl>'
+  ].join('\n')
+}
+
 module.exports = {
   renderTable,
   renderVocabularyTable,
+  renderVocabularyNamespace,
   hasHierarchy,
   vocabularyCodeCell,
+  vocabularyIdCell,
   HIERARCHY_INDENT,
   HIERARCHY_BRANCH,
   renderMarkdown,
@@ -227,5 +272,6 @@ module.exports = {
   vocabularyColumns,
   COLUMNS,
   VOCAB_COLUMNS,
-  VOCAB_LABEL_COLUMN
+  VOCAB_LABEL_COLUMN,
+  VOCAB_ID_COLUMN
 }
