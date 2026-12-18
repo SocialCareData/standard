@@ -2,20 +2,27 @@
 title: Updates
 description: The latest information on the programme including working group summaries and newsletters.
 regenerate: true
+default_filter: all
+filters:
+  - tag: all
+    title: All updates
+    description: Every working group minute and newsletter, newest first.
+  - tag: MAIS
+    title: MAIS Working Group
+    description: Minutes from the working group developing data standards for referrals, requests and concerns shared between agencies.
+  - tag: Placements
+    title: CSC Placements Working Group
+    description: Minutes from the working group agreeing a common standard for children’s placement data across local authorities.
+  - tag: Newsletter
+    title: Newsletter
+    description: News, learning and progress from our work to make social care data more interoperable, useful and connected.
+# Removed from post titles when a single filter card is selected, e.g. "Meeting 12".
+title_prefixes:
+  - "MAIS Standards Working Group "
+  - "Placements Standards Working Group "
+  - "MAIS "
 ---
 
-<p>Articles in this section relate to social care data standardisation.</p>
+Minutes from our standards working groups, and our newsletter. Choose what you want to see.
 
-{% include tag-filter.html items=site.posts %}
-
-{% if site.posts.size > 0 %}
-<ul class="content-list tag-filtered-list">
-{% for post in site.posts %}
-  <li data-tags="{{ post.tags | join: ',' }}">
-    <h2 class="heading"><a href="{{ post.url }}">{{ post.title }}</a></h2>
-    <span>{{ post.date | date: "%Y-%m-%d" }}</span>
-    {% include tags.html tags=post.tags %}
-  </li>
-{% endfor %}
-</ul>
-{% endif %}
+{% include tag-filter-card.html posts=site.posts filters=page.filters default=page.default_filter prefixes=page.title_prefixes %}
