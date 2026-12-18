@@ -17,18 +17,20 @@ function localName (iri) {
 /**
  * Turn heading text into the anchor id that kramdown's `auto_ids` would
  * generate, so links such as `[Out of LA Reason Taxonomy](#out-of-la-reason-taxonomy)`
- * resolve to the real section on the rendered page: strip HTML, downcase, drop
- * any character that is not a letter, digit, space or hyphen, then collapse
- * whitespace to single hyphens.
+ * resolve to the real section on the rendered page. Like kramdown, after
+ * stripping HTML: drop any leading characters before the first letter, drop
+ * every character that is not a letter, digit, space or hyphen, turn each space
+ * into a hyphen and downcase. Hyphens are not collapsed, so
+ * "Yes / No / Not Specified" becomes `yes--no--not-specified`.
  */
 function slugify (text) {
   return String(text)
     .replace(/<[^>]+>/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
     .trim()
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
+    .replace(/^[^a-zA-Z]+/, '')
+    .replace(/[^a-zA-Z0-9 -]/g, '')
+    .replace(/ /g, '-')
+    .toLowerCase()
 }
 
 /**

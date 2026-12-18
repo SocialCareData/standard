@@ -125,10 +125,16 @@ function generateDiffTable ({ modelPath, previousPath, entity, rootDir = process
     return renderDiffTable(diffClassProperties(current, previous, entity, availableAnchors, optionsLimit, explainBoolean))
   }
 
-  const enumName = findVocabularyEnum(current, entity) || findVocabularyEnum(previous, entity)
+  // Resolve the enum in each version on its own: a property's vocabulary may
+  // have been renamed between them (CommunicationNeed ->
+  // SpecificCommunicationRequirement), and its values still compare.
+  const currentEnum = findVocabularyEnum(current, entity)
+  const previousEnum = findVocabularyEnum(previous, entity)
+  const enumName = currentEnum || previousEnum
   if (enumName) {
     return renderDiffVocabularyTable(
-      diffVocabulary(current, previous, enumName, { showLabel, codeAsLabel }), { collapsible, showLabel, codeAsLabel }
+      diffVocabulary(current, previous, enumName, { showLabel, codeAsLabel, previousEnumName: previousEnum || enumName }),
+      { collapsible, showLabel, codeAsLabel }
     )
   }
 

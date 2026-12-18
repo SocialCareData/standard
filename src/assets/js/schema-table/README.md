@@ -104,7 +104,7 @@ Describes a class's slots, in declared order (inherited slots first — see
 The Options column is page-aware: the Jekyll plugin passes the page's headings
 to the generator (`--page-headings`), and a taxonomy is only linked when the
 page actually has a matching section (the enum's `title` + " Taxonomy" →
-e.g. `#communication-need-taxonomy`). From the command line no headings are
+e.g. `#specific-communication-requirement-taxonomy`). From the command line no headings are
 supplied, so every taxonomy is linked.
 
 **How many previews:** the number of example values shown in the Options column

@@ -2,6 +2,7 @@
   "@context": {
     "pl": "https://ns.socialcaredata.io/",
     "cln": "https://ns.socialcaredata.io/CulturalNeed/",
+    "cns": "https://ns.socialcaredata.io/CommunicationNeeds/",
     "la": "https://ns.socialcaredata.io/LivingArrangement/",
     "nam": "https://ns.socialcaredata.io/NeedsAssessmentMethod/",
     "nplr": "https://ns.socialcaredata.io/NonPreferredLocationReason/",
@@ -14,7 +15,6 @@
     "st": "https://ns.socialcaredata.io/SupportType/",
     "uasc": "https://ns.socialcaredata.io/UASCStatus/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "yns": "https://ns.socialcaredata.io/PresenceStatus/",
     "ex": "https://id.example.org/",
     "ActualPlacement": "pl:ActualPlacement",
     "Placement": "pl:Placement",
@@ -46,11 +46,11 @@
       "@id": "pl:communicationNeeds",
       "@type": "@vocab",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/PresenceStatus/",
-        "False": "yns:No",
-        "Not Specified": "yns:NotSpecified",
-        "Not specified": "yns:NotSpecified",
-        "True": "yns:Yes"
+        "@vocab": "https://ns.socialcaredata.io/CommunicationNeeds/",
+        "False": "cns:No",
+        "Not Specified": "cns:NotSpecified",
+        "Not specified": "cns:NotSpecified",
+        "True": "cns:Yes"
       }
     },
     "costDate": {
@@ -351,7 +351,7 @@
       "@type": "@vocab",
       "@container": "@set",
       "@context": {
-        "@vocab": "https://ns.socialcaredata.io/CommunicationNeed/"
+        "@vocab": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/"
       }
     },
     "supportedAccommodationSuitability": {

@@ -176,6 +176,14 @@ test('integration: a controlled-vocabulary property renders a diffed vocabulary 
   assert.match(md, /<\/details>$/)
 })
 
+test('integration: a vocabulary renamed since the previous version still diffs value by value', () => {
+  // v1 calls it CommunicationNeed; the current model SpecificCommunicationRequirement.
+  const md = generateDiffTable({ modelPath: CURRENT, previousPath: PREVIOUS, entity: 'specificCommunicationRequirement', rootDir: REPO_ROOT, codeAsLabel: true })
+  assert.match(md, /ESOL/)
+  // Its values are the same in both versions, so nothing shows as added.
+  assert.doesNotMatch(md, /diff-added/)
+})
+
 // ---------------------------------------------------------------------------
 // Hierarchical vocabularies (dot-notation codes)
 // ---------------------------------------------------------------------------

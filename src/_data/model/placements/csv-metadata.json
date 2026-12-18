@@ -94,21 +94,21 @@
         "propertyUrl": "https://ns.socialcaredata.io/communicationNeeds",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/PresenceStatus/Yes",
+            "@id": "https://ns.socialcaredata.io/CommunicationNeeds/Yes",
             "skos:prefLabel": "True",
             "skos:altLabel": [
               "Yes"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/PresenceStatus/No",
+            "@id": "https://ns.socialcaredata.io/CommunicationNeeds/No",
             "skos:prefLabel": "False",
             "skos:altLabel": [
               "No"
             ]
           },
           {
-            "@id": "https://ns.socialcaredata.io/PresenceStatus/NotSpecified",
+            "@id": "https://ns.socialcaredata.io/CommunicationNeeds/NotSpecified",
             "skos:prefLabel": "Not specified",
             "skos:altLabel": [
               "Not Specified",
@@ -124,23 +124,23 @@
         "propertyUrl": "https://ns.socialcaredata.io/specificCommunicationRequirement",
         "https://theodi.github.io/data-standard-validator/ns#valueMap": [
           {
-            "@id": "https://ns.socialcaredata.io/CommunicationNeed/ESOL",
+            "@id": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/ESOL",
             "skos:prefLabel": "ESOL"
           },
           {
-            "@id": "https://ns.socialcaredata.io/CommunicationNeed/BSL",
+            "@id": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/BSL",
             "skos:prefLabel": "BSL"
           },
           {
-            "@id": "https://ns.socialcaredata.io/CommunicationNeed/Makaton",
+            "@id": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/Makaton",
             "skos:prefLabel": "Makaton"
           },
           {
-            "@id": "https://ns.socialcaredata.io/CommunicationNeed/Other",
+            "@id": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/Other",
             "skos:prefLabel": "Other"
           },
           {
-            "@id": "https://ns.socialcaredata.io/CommunicationNeed/None",
+            "@id": "https://ns.socialcaredata.io/SpecificCommunicationRequirement/None",
             "skos:prefLabel": "N/A",
             "skos:altLabel": [
               "None"

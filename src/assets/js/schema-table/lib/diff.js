@@ -194,12 +194,13 @@ function diffClassProperties (currentModel, previousModel, className, availableA
 /**
  * Diff the permissible values of one enum between two model versions.
  * `showLabel: false` or `codeAsLabel: true` omits the Label column, as for the
- * plain table.
+ * plain table. `previousEnumName` names the enum in the previous version when
+ * it was renamed (default: `enumName`).
  * @returns {{rows:object[]}}
  */
-function diffVocabulary (currentModel, previousModel, enumName, { showLabel = true, codeAsLabel = false } = {}) {
+function diffVocabulary (currentModel, previousModel, enumName, { showLabel = true, codeAsLabel = false, previousEnumName = enumName } = {}) {
   const curConcepts = (currentModel.enums || {})[enumName] ? resolveVocabulary(currentModel, enumName).concepts : []
-  const prevConcepts = (previousModel.enums || {})[enumName] ? resolveVocabulary(previousModel, enumName).concepts : []
+  const prevConcepts = (previousModel.enums || {})[previousEnumName] ? resolveVocabulary(previousModel, previousEnumName).concepts : []
   const hierarchical = hasHierarchy(curConcepts) || hasHierarchy(prevConcepts)
   const rows = diffRows(curConcepts, prevConcepts, c => c.code, c => vocabularyCells(c, hierarchical, showLabel && !codeAsLabel))
   return { rows }

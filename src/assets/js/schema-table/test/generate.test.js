@@ -15,7 +15,7 @@ test('integration: PlacementRequirements property table against the real model',
   assert.match(md, /\| Field name \| Cardinality \| Data Type \| Description \| Options \|/)
   // enum-ranged slot -> Categorical + taxonomy link (no page headings => always linked)
   assert.match(md, /\| `communicationNeeds` \| 1\.\.1 \| Categorical \|/)
-  assert.match(md, /\[Communication Need Taxonomy\]\(#communication-need-taxonomy\): ESOL, BSL, Makaton …/)
+  assert.match(md, /\[Specific Communication Requirement Taxonomy\]\(#specific-communication-requirement-taxonomy\): ESOL, BSL, Makaton …/)
   // required multivalued -> 1..*
   assert.match(md, /\| `specificCommunicationRequirement` \| 1\.\.\* \| Categorical \|/)
   // datatype slot
@@ -82,18 +82,18 @@ test('integration: collapsible:false renders a vocabulary table without the deta
 })
 
 test('integration: Options links present taxonomies and inlines absent ones', () => {
-  // A page with a "Communication Need Taxonomy" section but no "Yes / No /
-  // Not Specified" one -> the two properties must differ.
+  // A page with a "Specific Communication Requirement Taxonomy" section but no
+  // "Communication Needs" one -> the two properties must differ.
   const md = generateTable({
     modelPath: MODEL,
     entity: 'PlacementRequirements',
     rootDir: REPO_ROOT,
-    pageHeadings: ['Communication Need Taxonomy']
+    pageHeadings: ['Specific Communication Requirement Taxonomy']
   })
   const row = name => md.split('\n').find(l => l.includes(`\`${name}\``))
 
   assert.match(row('specificCommunicationRequirement'),
-    /\[Communication Need Taxonomy\]\(#communication-need-taxonomy\): ESOL, BSL, Makaton …/)
+    /\[Specific Communication Requirement Taxonomy\]\(#specific-communication-requirement-taxonomy\): ESOL, BSL, Makaton …/)
   assert.match(row('communicationNeeds'), /\| Yes, No, Not specified \|$/)
   assert.doesNotMatch(row('communicationNeeds'), /\]\(#/)
 })

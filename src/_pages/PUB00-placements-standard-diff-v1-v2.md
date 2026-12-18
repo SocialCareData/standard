@@ -56,10 +56,6 @@ changed values as the <del class="diff-old">old value</del> <ins class="diff-new
 
 ## Vocabularies
 
-### Communication Need Vocabulary
-
-{% schema_table_diff current previous specificCommunicationRequirement code-as-label expanded %}
-
 ### Living Arrangement Vocabulary
 
 {% schema_table_diff current previous livingCompanions code-as-label expanded %}
@@ -67,6 +63,10 @@ changed values as the <del class="diff-old">old value</del> <ins class="diff-new
 ### Needs Assessment Method Vocabulary
 
 {% schema_table_diff current previous needsAssessmentMethod code-as-label expanded %}
+
+### Non-Preferred Location Reason Vocabulary
+
+{% schema_table_diff current previous nonPreferredLocationReason code-as-label expanded %}
 
 ### Placement Source Vocabulary
 
@@ -76,13 +76,13 @@ changed values as the <del class="diff-old">old value</del> <ins class="diff-new
 
 {% schema_table_diff current previous placementType code-as-label expanded %}
 
-### Non-Preferred Location Reason Vocabulary
-
-{% schema_table_diff current previous nonPreferredLocationReason code-as-label expanded %}
-
 ### Placement Urgency Vocabulary
 
 {% schema_table_diff current previous neededBy code-as-label expanded %}
+
+### Specific Communication Requirement Vocabulary
+
+{% schema_table_diff current previous specificCommunicationRequirement code-as-label expanded %}
 
 ### Support Type Vocabulary
 

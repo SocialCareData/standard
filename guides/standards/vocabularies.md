@@ -52,7 +52,7 @@ How urgently the child needs to be placed.
 
 {% schema_table page.data_model neededBy expanded no-label id namespace %}
 
-Used by `neededBy` on [PlacementAvailability](#placementavailability).
+Used by [`neededBy`](#availability-neededBy) on [PlacementAvailability](#placementavailability).
 ```
 
 - You can pass the slot name (`neededBy`) or the enum name (`PlacementUrgency`).

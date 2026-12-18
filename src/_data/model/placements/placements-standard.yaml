@@ -10,7 +10,7 @@ prefixes:
   linkml: https://w3id.org/linkml/
   pl: https://ns.socialcaredata.io/
   cln: https://ns.socialcaredata.io/CulturalNeed/
-  cn: https://ns.socialcaredata.io/CommunicationNeed/
+  scr: https://ns.socialcaredata.io/SpecificCommunicationRequirement/
   la: https://ns.socialcaredata.io/LivingArrangement/
   pa: https://ns.socialcaredata.io/PetsAllowance/
   pt: https://ns.socialcaredata.io/PlacementType/
@@ -18,7 +18,7 @@ prefixes:
   rl: https://ns.socialcaredata.io/RiskLevel/
   sl: https://ns.socialcaredata.io/SuitabilityLevel/
   st: https://ns.socialcaredata.io/SupportType/
-  yns: https://ns.socialcaredata.io/PresenceStatus/
+  cns: https://ns.socialcaredata.io/CommunicationNeeds/
   nam: https://ns.socialcaredata.io/NeedsAssessmentMethod/
   psr: https://ns.socialcaredata.io/PlacementSource/
   nplr: https://ns.socialcaredata.io/NonPreferredLocationReason/
@@ -256,7 +256,7 @@ slots:
   # --- PlacementRequirements ---
   communicationNeeds:
     slot_uri: pl:communicationNeeds
-    range: PresenceStatus
+    range: CommunicationNeeds
     required: true
     multivalued: false
     description: Whether the child has any communication, language or learning needs.
@@ -264,7 +264,7 @@ slots:
       csvw:titles: communication_language_learning_needs
   specificCommunicationRequirement:
     slot_uri: pl:specificCommunicationRequirement
-    range: CommunicationNeed
+    range: SpecificCommunicationRequirement
     required: true
     multivalued: true
     description: >-
@@ -636,55 +636,55 @@ enums:
         meaning: pu:MoreThanFiveDays
         description: Placement is needed in more than five days.
 
-  PresenceStatus:
-    enum_uri: pl:PresenceStatus
+  CommunicationNeeds:
+    enum_uri: pl:CommunicationNeeds
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
-    title: Yes / No / Not Specified
-    description: Three-valued data presence status (affirmative, negative, unspecified).
+    title: Communication Needs
+    description: Controlled vocabulary for whether the child has any communication, language or learning needs.
     permissible_values:
       Yes:
         title: 'Yes'
-        meaning: yns:Yes
+        meaning: cns:Yes
         description: Affirmative.
       No:
         title: 'No'
-        meaning: yns:No
+        meaning: cns:No
         description: Negative.
       "Not specified":
         title: Not specified
-        meaning: yns:NotSpecified
+        meaning: cns:NotSpecified
         aliases: ["Not Specified"]
         description: Not specified.
 
-  CommunicationNeed:
-    enum_uri: pl:CommunicationNeed
+  SpecificCommunicationRequirement:
+    enum_uri: pl:SpecificCommunicationRequirement
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
-    title: Communication Need
+    title: Specific Communication Requirement
     description: Controlled vocabulary for specific communication and language requirements.
     permissible_values:
       ESOL:
         title: ESOL
-        meaning: cn:ESOL
+        meaning: scr:ESOL
         description: English for Speakers of Other Languages support is required.
       BSL:
         title: BSL
-        meaning: cn:BSL
+        meaning: scr:BSL
         description: British Sign Language is required.
       Makaton:
         title: Makaton
-        meaning: cn:Makaton
+        meaning: scr:Makaton
         description: Makaton signing/symbol communication is required.
       Other:
         title: Other
-        meaning: cn:Other
+        meaning: scr:Other
         description: Another communication or language requirement not listed.
       None:
         title: None
-        meaning: cn:None
+        meaning: scr:None
         description: No specific communication or language requirements.
         annotations:
           csvw:titles: N/A

@@ -166,7 +166,7 @@
 <rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
 <path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
 <path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
-<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">PresenceStatus</text>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">CommunicationNeeds</text>
 <text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
 <text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
 </g>
@@ -206,7 +206,7 @@
 <rect width="300" height="110" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
 <path d="M 1 37 L 1 8 A 7 7 0 0 1 8 1 L 292 1 A 7 7 0 0 1 299 8 L 299 37 Z" fill="#c6dcff" fill-opacity="0.7"/>
 <path d="M 0 38 L 300 38" stroke="#1a1a1a" stroke-width="2"/>
-<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">CommunicationNeed</text>
+<text x="150.00" y="23.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="middle">SpecificCommunicationRequirement</text>
 <text x="10.00" y="59.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">label</text>
 <text x="10.00" y="95.00" font-family='"Noto Sans", Helvetica, OpenSans, Arial, sans-serif' font-size="14" fill="#1a1a1a" text-anchor="start">definition</text>
 </g>

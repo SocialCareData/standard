@@ -13,7 +13,8 @@ const {
 test('slugify matches kramdown auto_id output', () => {
   assert.equal(slugify('Out of LA Reason Taxonomy'), 'out-of-la-reason-taxonomy')
   assert.equal(slugify('Placement Urgency Taxonomy'), 'placement-urgency-taxonomy')
-  assert.equal(slugify('Yes / No / Not Specified Taxonomy'), 'yes-no-not-specified-taxonomy')
+  assert.equal(slugify('Yes / No / Not Specified Taxonomy'), 'yes--no--not-specified-taxonomy')
+  assert.equal(slugify('Non-Preferred Location Reason'), 'non-preferred-location-reason')
   assert.equal(slugify('Support Type'), 'support-type')
 })
 
