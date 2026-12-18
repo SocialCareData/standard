@@ -59,7 +59,7 @@ Used by [`neededBy`](#availability-neededBy) on [PlacementAvailability](#placeme
 - `expanded` shows the table open. Leave it out to show it collapsed under "See vocabulary".
 - `no-label` hides the Label column. Use it when the codes and labels are the same.
 - `id` adds a leading ID column with each value's `meaning`, for example `pu:Today`.
-- `namespace` shows the vocabulary's prefix and namespace above the table, read from the model, with the namespace as a link.
+- `namespace` shows the vocabulary's prefix and namespace above the table, read from the model. The namespace links to the vocabulary's IRI (its `enum_uri`).
 
 Name the heading exactly `<enum title> Taxonomy`. If the enum title already ends in "Taxonomy" or "Vocabulary", use the title as it is. The table view links each coded field to this heading, but only if the text matches.
 

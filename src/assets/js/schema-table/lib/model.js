@@ -9,7 +9,8 @@ const {
   rangeKind,
   typeXsd,
   permissibleValues,
-  enumTitle
+  enumTitle,
+  expandCurie
 } = require('./linkml')
 const { slugify } = require('./format')
 
@@ -215,6 +216,21 @@ function vocabularyNamespace (model, concepts) {
 }
 
 /**
+ * The IRI of a vocabulary (its SKOS concept scheme): the enum's `enum_uri`, or
+ * LinkML's default `<default_prefix>:<EnumName>`, expanded with the model's
+ * prefixes (`pl:PlacementUrgency` ->
+ * `https://ns.socialcaredata.io/PlacementUrgency`). Null when it does not
+ * expand to an http(s) IRI.
+ */
+function vocabularyIri (model, enumName) {
+  const en = getEnum(model, enumName)
+  if (!en) return null
+  const curie = en.enum_uri || (model.default_prefix ? `${model.default_prefix}:${enumName}` : null)
+  const iri = curie ? expandCurie(model, curie) : null
+  return typeof iri === 'string' && /^https?:\/\//.test(iri) ? iri : null
+}
+
+/**
  * Resolve an entity name to the enum a vocabulary table should list: either a
  * property (slot) name whose range is an enum, or an enum name directly.
  * Returns the enum name, or null when neither applies.
@@ -232,6 +248,7 @@ module.exports = {
   optionsLink,
   resolveVocabulary,
   vocabularyNamespace,
+  vocabularyIri,
   findVocabularyEnum,
   addHierarchy,
   isHierarchical,

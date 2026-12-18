@@ -204,13 +204,15 @@ by default:
 Class property tables and vocabulary diff tables are unaffected.
 
 **Showing the prefix and namespace:** a vocabulary table can be preceded by the
-prefix its values' `meaning`s share and the namespace the model declares for it,
-the namespace as a link:
+prefix its values' `meaning`s share and the namespace the model declares for it.
+The namespace links to the vocabulary's own IRI, its `enum_uri` expanded (or
+`<default_prefix>:<EnumName>` when it has none), since that is the resource the
+IRI service describes:
 
 ```html
 <dl class="vocabulary-namespace" markdown="0">
   <dt>Prefix</dt><dd><code>pu:</code></dd>
-  <dt>Namespace</dt><dd><a href="https://ns.socialcaredata.io/PlacementUrgency/"><code>https://ns.socialcaredata.io/PlacementUrgency/</code></a></dd>
+  <dt>Namespace</dt><dd><a href="https://ns.socialcaredata.io/PlacementUrgency"><code>https://ns.socialcaredata.io/PlacementUrgency/</code></a></dd>
 </dl>
 ```
 

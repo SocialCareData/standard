@@ -62,7 +62,8 @@ test('integration: a vocabulary table can lead with the ID from each meaning', (
 test('integration: a vocabulary table can be preceded by its prefix and namespace', () => {
   const md = generateTable({ modelPath: MODEL, entity: 'neededBy', rootDir: REPO_ROOT, collapsible: false, codeAsLabel: true, showId: true, showNamespace: true })
   assert.match(md, /^<dl class="vocabulary-namespace" markdown="0">\n {2}<dt>Prefix<\/dt><dd><code>pu:<\/code><\/dd>\n/)
-  assert.match(md, /<a href="https:\/\/ns\.socialcaredata\.io\/PlacementUrgency\/">/)
+  // Shows the namespace, links to the vocabulary's IRI (its enum_uri).
+  assert.match(md, /<a href="https:\/\/ns\.socialcaredata\.io\/PlacementUrgency"><code>https:\/\/ns\.socialcaredata\.io\/PlacementUrgency\/<\/code><\/a>/)
   assert.match(md, /<\/dl>\n\n\| ID \| Label \| Definition \|/)
   // Off unless asked for.
   assert.doesNotMatch(generateTable({ modelPath: MODEL, entity: 'neededBy', rootDir: REPO_ROOT }), /vocabulary-namespace/)

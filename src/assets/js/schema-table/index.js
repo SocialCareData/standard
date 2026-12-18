@@ -49,8 +49,9 @@ Options:
                        pu:WithinFiveDays. (No effect on class tables or diff
                        tables.)
   --namespace          For a vocabulary table, precede it with the prefix and
-                       namespace its values' meanings share, the namespace as a
-                       link. (No effect on class tables or diff tables.)
+                       namespace its values' meanings share, the namespace
+                       linking to the vocabulary's IRI (its enum_uri). (No
+                       effect on class tables or diff tables.)
   --explain-boolean    For a class table, list "Yes, No" in the Options column
                        of boolean properties, for readers who may not know what
                        "Boolean" means. (No effect on vocabulary tables.)

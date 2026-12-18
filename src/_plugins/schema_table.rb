@@ -36,7 +36,8 @@
 #       - "id": render a vocabulary table with a leading ID column, each
 #         value's `meaning` as a CURIE (`pu:WithinFiveDays`).
 #       - "namespace": precede a vocabulary table with the prefix and
-#         namespace its values share, the namespace as a link.
+#         namespace its values share, the namespace linking to the
+#         vocabulary's IRI (its `enum_uri`).
 #       - "explain-boolean" / "yes-no": list "Yes, No" in a class table's
 #         Options column for boolean properties, for non-technical readers
 #         (default off).

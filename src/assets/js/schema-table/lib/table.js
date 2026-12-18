@@ -234,16 +234,18 @@ function renderVocabularyTable (concepts, { collapsible = true, showLabel = true
 
 /**
  * The block naming a vocabulary's prefix and namespace above its table, as a
- * small definition list (styled by `.vocabulary-namespace`). `markdown="0"` stops
+ * small definition list (styled by `.vocabulary-namespace`). The namespace is
+ * shown as text and links to `href`, the vocabulary's own IRI, which is what
+ * the IRI service describes (default: the namespace itself). `markdown="0"` stops
  * kramdown (`parse_block_html: true`) from parsing its contents as Markdown. The namespace
  * links to itself, so readers can open the published vocabulary.
  */
-function renderVocabularyNamespace ({ prefix, namespace }) {
+function renderVocabularyNamespace ({ prefix, namespace, href = namespace }) {
   const ns = escapeHtml(namespace)
   return [
     '<dl class="vocabulary-namespace" markdown="0">',
     `  <dt>Prefix</dt><dd><code>${escapeHtml(prefix)}:</code></dd>`,
-    `  <dt>Namespace</dt><dd><a href="${ns}"><code>${ns}</code></a></dd>`,
+    `  <dt>Namespace</dt><dd><a href="${escapeHtml(href)}"><code>${ns}</code></a></dd>`,
     '</dl>'
   ].join('\n')
 }

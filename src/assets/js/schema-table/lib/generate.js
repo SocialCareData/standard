@@ -4,7 +4,7 @@ const fs = require('fs')
 const path = require('path')
 const { loadModelFile, isClass } = require('./linkml')
 const { slugify } = require('./format')
-const { extractProperties, resolveVocabulary, vocabularyNamespace, findVocabularyEnum } = require('./model')
+const { extractProperties, resolveVocabulary, vocabularyNamespace, vocabularyIri, findVocabularyEnum } = require('./model')
 const { renderTable, renderVocabularyTable, renderVocabularyNamespace } = require('./table')
 const {
   diffClassProperties, diffVocabulary, renderDiffTable, renderDiffVocabularyTable
@@ -46,8 +46,9 @@ function readModel (modelPath, rootDir) {
  *   "ID" column with each value's `meaning` CURIE, e.g. `pu:WithinFiveDays`
  *   (no effect on a class property table).
  * @param {boolean} [opts.showNamespace=false] Whether a vocabulary table is
- *   preceded by its values' prefix and namespace, the namespace as a link (see
- *   {@link vocabularyNamespace}); nothing is added when they don't share one.
+ *   preceded by its values' prefix and namespace (see {@link vocabularyNamespace}),
+ *   the namespace linking to the vocabulary's IRI (see {@link vocabularyIri});
+ *   nothing is added when the values don't share one.
  * @param {boolean} [opts.explainBoolean=false] Whether a class table's Options
  *   column lists "Yes, No" for boolean properties (no effect on a vocabulary
  *   table).
@@ -84,8 +85,10 @@ function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadin
     const { concepts } = resolveVocabulary(model, enumName)
     const table = renderVocabularyTable(concepts, { collapsible, showLabel, codeAsLabel, showId })
     const namespace = showNamespace && vocabularyNamespace(model, concepts)
+    if (!namespace) return table
+    const href = vocabularyIri(model, enumName) || namespace.namespace
     // The blank line ends the HTML block, so kramdown still parses the table.
-    return namespace ? `${renderVocabularyNamespace(namespace)}\n\n${table}` : table
+    return `${renderVocabularyNamespace({ ...namespace, href })}\n\n${table}`
   }
 
   throw new Error(

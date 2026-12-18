@@ -239,6 +239,11 @@ test('renderVocabularyTable can lead with an ID column', () => {
   assert.equal(vocabularyIdCell({ id: '' }), '')
 })
 
+test('renderVocabularyNamespace links the namespace to the vocabulary IRI', () => {
+  assert.match(renderVocabularyNamespace({ prefix: 'pu', namespace: 'https://example.org/Urgency/', href: 'https://example.org/Urgency' }),
+    /<a href="https:\/\/example\.org\/Urgency"><code>https:\/\/example\.org\/Urgency\/<\/code><\/a>/)
+})
+
 test('renderVocabularyNamespace lists the prefix and links the namespace', () => {
   assert.equal(renderVocabularyNamespace({ prefix: 'pu', namespace: 'https://example.org/Urgency/' }), [
     '<dl class="vocabulary-namespace" markdown="0">',
