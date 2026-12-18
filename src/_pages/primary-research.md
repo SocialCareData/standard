@@ -1,9 +1,7 @@
 ---
-layout: use-case
+layout: article
 title: "Grounded in practice: from real-world challenges to standards development"
 description: Our social care interoperability standards start with real people and real problems. We listened to the challenges that experts from the social care sector faced and used their experiences to develop our use cases.
-breadcrumbs:
-  - Use Cases
 tags:
   - Placements
   - MAIS
