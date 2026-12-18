@@ -130,6 +130,9 @@ a collapsible `<details>` element:
 | **Label** | the permissible value's `title` (omit this column with `no-label`) |
 | **Definition** | the permissible value's `description` |
 
+An optional leading **ID** column (see below) shows the local name of each
+permissible value's `meaning`.
+
 So the code lives in the schema itself: set each permissible value's key to the
 data code, its `title` to the human label, and (optionally) its `meaning` to the
 concept IRI. The taxonomy section title/anchor comes from the enum's `title`; the
@@ -188,6 +191,18 @@ Only the Label column can be dropped — Code and Definition are always shown, a
 a class property table is unaffected. In a vocabulary **diff**, dropping Label
 also drops any label-only change from the comparison, since that column is no
 longer displayed.
+
+**Adding an ID column:** a vocabulary table can lead with an **ID** column, each
+permissible value's identifier: the local name of its `meaning`, after the
+CURIE prefix or the last `#` or `/` of a full IRI (`pu:WithinFiveDays` ->
+`WithinFiveDays`). A value without a `meaning` gets an empty cell. Off by
+default:
+
+- CLI: `--id`.
+- Jekyll tag: an `id` (or `show-id`) modifier, e.g.
+  `{% schema_table page.data_model neededBy expanded code-as-label id %}`.
+
+Class property tables and vocabulary diff tables are unaffected.
 
 **Explaining booleans:** for audiences who may not know what "Boolean" means, a
 class property table can list **Yes, No** in the Options column of every boolean

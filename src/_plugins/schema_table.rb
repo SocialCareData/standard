@@ -33,6 +33,9 @@
 #       - "code-as-label": render a vocabulary table whose keys are the labels
 #         themselves as Label / Definition: the Code column is headed "Label"
 #         and the separate Label column is dropped.
+#       - "id": render a vocabulary table with a leading ID column, each
+#         value's identifier: the local name of its `meaning`
+#         (`pu:WithinFiveDays` -> `WithinFiveDays`).
 #       - "explain-boolean" / "yes-no": list "Yes, No" in a class table's
 #         Options column for boolean properties, for non-technical readers
 #         (default off).
@@ -72,6 +75,8 @@ module Jekyll
     LABEL_TOKENS = %w[label labels].freeze
     # Tokens that head the Code column "Label" and drop the Label column.
     CODE_AS_LABEL_TOKENS = %w[code-as-label].freeze
+    # Tokens that add a leading ID column (from each value's `meaning`).
+    ID_TOKENS = %w[id show-id].freeze
     # Tokens that list "Yes, No" in the Options column of boolean properties.
     EXPLAIN_BOOLEAN_TOKENS = %w[explain-boolean yes-no].freeze
 
@@ -93,6 +98,7 @@ module Jekyll
       collapsible     = true
       show_label      = true
       code_as_label   = false
+      show_id         = false
       explain_boolean = false
       modifiers.each do |raw|
         m = resolve_value(raw, context).to_s.strip
@@ -110,6 +116,8 @@ module Jekyll
           show_label = true
         elsif CODE_AS_LABEL_TOKENS.include?(d)
           code_as_label = true
+        elsif ID_TOKENS.include?(d)
+          show_id = true
         elsif EXPLAIN_BOOLEAN_TOKENS.include?(d)
           explain_boolean = true
         end
@@ -130,8 +138,8 @@ module Jekyll
       # across rebuilds) regenerates the table when the model changes rather
       # than serving a stale cached copy.
       page_id = (context.registers[:page] && context.registers[:page]["path"]).to_s
-      key = "#{page_id}\t#{schema_file}\t#{entity}\t#{options_limit}\t#{collapsible}\t#{show_label}\t#{code_as_label}\t#{explain_boolean}\t#{model_mtime(schema_file)}"
-      self.class.cache[key] ||= generate(schema_file, entity, headings, options_limit, collapsible, show_label, code_as_label, explain_boolean)
+      key = "#{page_id}\t#{schema_file}\t#{entity}\t#{options_limit}\t#{collapsible}\t#{show_label}\t#{code_as_label}\t#{show_id}\t#{explain_boolean}\t#{model_mtime(schema_file)}"
+      self.class.cache[key] ||= generate(schema_file, entity, headings, options_limit, collapsible, show_label, code_as_label, show_id, explain_boolean)
     end
 
     private
@@ -252,12 +260,13 @@ module Jekyll
       parts.join("\n")
     end
 
-    def generate(schema_file, entity, headings, options_limit = nil, collapsible = true, show_label = true, code_as_label = false, explain_boolean = false)
+    def generate(schema_file, entity, headings, options_limit = nil, collapsible = true, show_label = true, code_as_label = false, show_id = false, explain_boolean = false)
       cmd = ["node", CLI, schema_file, entity, "--page-headings", headings.join("\n")]
       cmd += ["--options-limit", options_limit.to_s] if options_limit && !options_limit.to_s.strip.empty?
       cmd << "--no-collapse" unless collapsible
       cmd << "--no-label" unless show_label
       cmd << "--code-as-label" if code_as_label
+      cmd << "--id" if show_id
       cmd << "--explain-boolean" if explain_boolean
       stdout, stderr, status = Open3.capture3(*cmd)
 

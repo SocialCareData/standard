@@ -44,6 +44,10 @@ Options:
                        omit the separate Label column, leaving Label /
                        Definition. Useful where each permissible value's key is
                        itself the label. (No effect on class tables.)
+  --id                 For a vocabulary table, add a leading ID column with
+                       each value's identifier: the local name of its
+                       \`meaning\` (pu:WithinFiveDays -> WithinFiveDays). (No
+                       effect on class tables or diff tables.)
   --explain-boolean    For a class table, list "Yes, No" in the Options column
                        of boolean properties, for readers who may not know what
                        "Boolean" means. (No effect on vocabulary tables.)
@@ -72,6 +76,8 @@ function parseArgs (argv) {
       opts.showLabel = false
     } else if (argv[i] === '--code-as-label') {
       opts.codeAsLabel = true
+    } else if (argv[i] === '--id') {
+      opts.showId = true
     } else if (argv[i] === '--explain-boolean') {
       opts.explainBoolean = true
     } else if (argv[i] === '-h' || argv[i] === '--help') {

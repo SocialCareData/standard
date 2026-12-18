@@ -7,7 +7,7 @@ const { slugify, cardinality, datatypeLabel, localName, XSD } = require('../lib/
 const {
   renderMarkdown, renderVocabularyTable, dataTypeCell, optionsCell,
   normalizeOptionsLimit, escapeCell, hasHierarchy, vocabularyCodeCell,
-  vocabularyColumns
+  vocabularyColumns, vocabularyIdCell
 } = require('../lib/table')
 
 test('slugify matches kramdown auto_id output', () => {
@@ -217,6 +217,25 @@ test('vocabularyColumns drops only the Label column', () => {
   assert.deepEqual(vocabularyColumns(false), ['Code', 'Definition'])
   assert.deepEqual(vocabularyColumns(true, true), ['Label', 'Definition'])
   assert.deepEqual(vocabularyColumns(false, true), ['Label', 'Definition'])
+  assert.deepEqual(vocabularyColumns(true, false, true), ['ID', 'Code', 'Label', 'Definition'])
+  assert.deepEqual(vocabularyColumns(true, true, true), ['ID', 'Label', 'Definition'])
+})
+
+test('renderVocabularyTable can lead with an ID column', () => {
+  const concepts = [
+    { code: 'Today', id: 'Today', label: 'Today', description: 'Needed today.' },
+    { code: '< 5 days', id: 'WithinFiveDays', label: 'Within 5 days', description: 'Needed soon.' },
+    { code: 'later', label: 'Later', description: 'No meaning.' }
+  ]
+  assert.equal(renderVocabularyTable(concepts, { collapsible: false, codeAsLabel: true, showId: true }), [
+    '| ID | Label | Definition |',
+    '| :--- | :--- | :--- |',
+    '| `Today` | `Today` | Needed today. |',
+    '| `WithinFiveDays` | `< 5 days` | Needed soon. |',
+    '|  | `later` | No meaning. |',
+    '{: .table-bordered}'
+  ].join('\n'))
+  assert.equal(vocabularyIdCell({ id: '' }), '')
 })
 
 test('renderVocabularyTable can head the Code column Label', () => {

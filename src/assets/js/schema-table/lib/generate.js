@@ -42,13 +42,16 @@ function readModel (modelPath, rootDir) {
  * @param {boolean} [opts.codeAsLabel=false] Whether a vocabulary table heads its
  *   Code column "Label" and drops the separate Label column (Label /
  *   Definition), for vocabularies whose keys are the labels themselves.
+ * @param {boolean} [opts.showId=false] Whether a vocabulary table has a leading
+ *   "ID" column with each value's id, the local name of its `meaning` (no
+ *   effect on a class property table).
  * @param {boolean} [opts.explainBoolean=false] Whether a class table's Options
  *   column lists "Yes, No" for boolean properties (no effect on a vocabulary
  *   table).
  * @returns {string} Markdown table (a property table, or a vocabulary table
  *   wrapped in a <details> element).
  */
-function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, codeAsLabel = false, explainBoolean = false } = {}) {
+function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, codeAsLabel = false, showId = false, explainBoolean = false } = {}) {
   if (!modelPath) throw new Error('modelPath is required')
   if (!entity) throw new Error('entity is required')
 
@@ -76,7 +79,7 @@ function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadin
   const enumName = findVocabularyEnum(model, entity)
   if (enumName) {
     const { concepts } = resolveVocabulary(model, enumName)
-    return renderVocabularyTable(concepts, { collapsible, showLabel, codeAsLabel })
+    return renderVocabularyTable(concepts, { collapsible, showLabel, codeAsLabel, showId })
   }
 
   throw new Error(

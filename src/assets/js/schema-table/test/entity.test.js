@@ -8,6 +8,7 @@ const {
   extractProperties,
   resolveOptions,
   resolveVocabulary,
+  meaningId,
   findVocabularyEnum,
   addHierarchy,
   isHierarchical,
@@ -106,11 +107,19 @@ test('resolveVocabulary uses the value name as code, its title as label, and the
   // A flat vocabulary: every value is a top-level term with no children.
   const flat = { parent: null, depth: 0, hasChildren: false }
   assert.deepEqual(vocab.concepts, [
-    { code: 'Today', label: 'Today', description: 'Needed today.', ...flat },
-    { code: 'Soon', label: 'Soon', description: '', ...flat },   // no description -> empty (no fallback)
-    { code: 'Later', label: 'Later', description: '', ...flat },
-    { code: 'Never', label: 'Never', description: '', ...flat }
+    { code: 'Today', id: 'Today', label: 'Today', description: 'Needed today.', ...flat },
+    { code: 'Soon', id: 'Soon', label: 'Soon', description: '', ...flat },   // no description -> empty (no fallback)
+    { code: 'Later', id: 'Later', label: 'Later', description: '', ...flat },
+    { code: 'Never', id: 'Never', label: 'Never', description: '', ...flat }
   ])
+})
+
+test('meaningId is the local name of a CURIE or IRI, else empty', () => {
+  assert.equal(meaningId('pu:WithinFiveDays'), 'WithinFiveDays')
+  assert.equal(meaningId('https://ns.socialcaredata.io/placement-urgency#Today'), 'Today')
+  assert.equal(meaningId('http://example.org/codes/Soon'), 'Soon')
+  assert.equal(meaningId(undefined), '')
+  assert.equal(meaningId(''), '')
 })
 
 test('findVocabularyEnum resolves a slot name, an enum name, else null', () => {

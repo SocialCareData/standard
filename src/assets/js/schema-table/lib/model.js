@@ -173,22 +173,36 @@ function isHierarchical (concepts) {
 }
 
 /**
+ * The identifier part of a permissible value's `meaning`: the local name after
+ * a CURIE's prefix (`pu:WithinFiveDays` -> `WithinFiveDays`), or after the last
+ * `#` or `/` of a full IRI. Empty when the value has no meaning.
+ */
+function meaningId (meaning) {
+  const text = String(meaning == null ? '' : meaning).trim()
+  if (!text) return ''
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) return text.split(/[#/]/).pop()
+  return text.slice(text.indexOf(':') + 1)
+}
+
+/**
  * Resolve an enum into the rows a vocabulary table needs: one
- * `{ code, label, description }` per permissible value, in declaration order.
- * The code is the value's name (its key — the SKOS-style notation used in data,
- * e.g. `1`, `usual`, `MTH`); the label is its `title`; the description its
+ * `{ code, id, label, description }` per permissible value, in declaration
+ * order. The code is the value's name (its key — the SKOS-style notation used
+ * in data, e.g. `1`, `usual`, `MTH`); the id is the local name of its `meaning`
+ * (see {@link meaningId}); the label is its `title`; the description its
  * definition.
  *
  * Each row also carries the hierarchy its code implies — `parent`, `depth` and
  * `hasChildren` — so the renderer can indent narrower terms under broader ones.
  * See {@link addHierarchy}.
  *
- * @returns {{concepts:{code,label,description,parent,depth,hasChildren}[]}}
+ * @returns {{concepts:{code,id,label,description,parent,depth,hasChildren}[]}}
  */
 function resolveVocabulary (model, enumName) {
   return {
     concepts: addHierarchy(permissibleValues(model, enumName).map(pv => ({
       code: pv.name,
+      id: meaningId(pv.meaning),
       label: pv.title,
       description: pv.description || ''
     })))
@@ -212,6 +226,7 @@ module.exports = {
   resolveOptions,
   optionsLink,
   resolveVocabulary,
+  meaningId,
   findVocabularyEnum,
   addHierarchy,
   isHierarchical,

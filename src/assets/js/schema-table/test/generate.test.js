@@ -53,6 +53,12 @@ test('integration: a controlled-vocabulary property renders a vocabulary table',
   assert.doesNotMatch(md, /\.schema-table/)
 })
 
+test('integration: a vocabulary table can lead with the ID from each meaning', () => {
+  const md = generateTable({ modelPath: MODEL, entity: 'neededBy', rootDir: REPO_ROOT, collapsible: false, codeAsLabel: true, showId: true })
+  assert.match(md, /^\| ID \| Label \| Definition \|/)
+  assert.match(md, /\| `WithinFiveDays` \| `< 5 days` \| Placement is needed within five days\. \|/)
+})
+
 test('integration: an enum name also renders a vocabulary table', () => {
   const md = generateTable({ modelPath: MODEL, entity: 'RiskLevel', rootDir: REPO_ROOT })
   assert.match(md, /^<details>/)
