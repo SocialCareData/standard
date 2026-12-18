@@ -83,7 +83,7 @@ Families often see their records too late to shape care plans. Care leavers can 
 >## “It comes down to relationships and if you have links with other people. It's relational who shares what.”
 *Local authority research participant, 2025*
 
-There are two related problems here: finding out who holds information about a child or adult, and actually getting it in time. Whether information is shared often depends on who you know rather than on a set process. With no common identifier and different readings of sharing protocols, practitioners can be hesitant to share. Routine notifications, such as police reports of a missing child, are often handled manually. Health information is particularly hard to get, so families end up telling their story again and again:
+There are two related problems here: finding out who holds information about a child or adult, and getting it in time. Whether information is shared often depends on who you know rather than on a set process. With no common identifier and different readings of sharing protocols, practitioners can be hesitant to share. Routine notifications, such as police reports of a missing child, are often handled manually. Health information is particularly hard to get, so families end up telling their story again and again:
 
 >## “Dropping the ball where information isn't shared in a timely manner with other healthcare providers.”
 *Local authority research participant, 2025*
