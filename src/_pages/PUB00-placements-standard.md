@@ -237,19 +237,19 @@ Records the risks the child is exposed to (six categories) and the risks the chi
 ##### Risks to the child
 
 <span id="risk-riskSelfHarm">riskSelfHarm</span>
-: Risk of self-harm. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of self-harm. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskCriminalExploitation">riskCriminalExploitation</span>
-: Risk of criminal exploitation. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of criminal exploitation. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskDrugAlcohol">riskDrugAlcohol</span>
-: Risk of drug and alcohol use. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of drug and alcohol use. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskEatingDisorder">riskEatingDisorder</span>
-: Risk of an eating disorder. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of an eating disorder. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskMissing">riskMissing</span>
-: Risk of going missing. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of going missing. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskSexualExploitation">riskSexualExploitation</span>
 : Risk of sexual exploitation.
@@ -257,19 +257,19 @@ Records the risks the child is exposed to (six categories) and the risks the chi
 ##### Risks to others or property
 
 <span id="risk-riskToOthersPhysical">riskToOthersPhysical</span>
-: Risk of physical harm to others. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of physical harm to others. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskToOthersSexual">riskToOthersSexual</span>
-: Risk of sexual harm to others. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of sexual harm to others. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskToOthersFire">riskToOthersFire</span>
-: Risk of fire-setting. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of fire-setting. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskToOthersAnimals">riskToOthersAnimals</span>
-: Risk of harm to animals. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of harm to animals. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskToOthersCriminal">riskToOthersCriminal</span>
-: Risk of criminal exploitation for others in the home. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of criminal exploitation for others in the home. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 #### Example
 
@@ -278,11 +278,11 @@ Records the risks the child is exposed to (six categories) and the risks the chi
 {% highlight json %}
 {
   "@type": "RiskAssessment",
-  "riskSelfHarm":             "Risk Present",
+  "riskSelfHarm":             "Risk present",
   "riskCriminalExploitation": "No known risk",
   "riskDrugAlcohol":          "No known risk",
   "riskEatingDisorder":       "No known risk",
-  "riskMissing":              "Risk Present",
+  "riskMissing":              "Risk present",
   "riskSexualExploitation":   "No known risk",
   "riskToOthersPhysical":     "No known risk",
   "riskToOthersSexual":       "No known risk",

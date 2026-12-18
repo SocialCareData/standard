@@ -647,16 +647,16 @@ enums:
       Yes:
         title: 'Yes'
         meaning: cns:Yes
-        description: Affirmative.
+        description: The child has communication, language or learning needs.
       No:
         title: 'No'
         meaning: cns:No
-        description: Negative.
+        description: The child has no communication, language or learning needs.
       "Not specified":
         title: Not specified
         meaning: cns:NotSpecified
         aliases: ["Not Specified"]
-        description: Not specified.
+        description: It is not specified whether the child has communication, language or learning needs.
 
   SpecificCommunicationRequirement:
     enum_uri: pl:SpecificCommunicationRequirement

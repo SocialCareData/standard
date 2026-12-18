@@ -45,9 +45,9 @@ test('integration: a controlled-vocabulary property renders a vocabulary table',
   assert.match(md, /\| Code \| Label \| Definition \|/)
   const codes = md.split('\n').filter(l => /^\| `/.test(l))
   assert.deepEqual(codes, [
-    '| `Yes` | Yes | Affirmative. |',
-    '| `No` | No | Negative. |',
-    '| `Not specified` | Not specified | Not specified. |'
+    '| `Yes` | Yes | The child has communication, language or learning needs. |',
+    '| `No` | No | The child has no communication, language or learning needs. |',
+    '| `Not specified` | Not specified | It is not specified whether the child has communication, language or learning needs. |'
   ])
   assert.match(md, /\{: \.table-bordered\}/)
   assert.doesNotMatch(md, /\.schema-table/)
