@@ -23,6 +23,6 @@ title_prefixes:
   - "MAIS "
 ---
 
-<p class="lead">Minutes from our standards working groups, and our newsletter. Choose what you want to see.</p>
+Minutes from our standards working groups, and our newsletter. Choose what you want to see.
 
 {% include tag-filter-card.html posts=site.posts filters=page.filters default=page.default_filter prefixes=page.title_prefixes %}

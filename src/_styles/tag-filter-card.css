@@ -1,9 +1,5 @@
-/* Tag filter cards (Updates page) */
-.lead {
-  font-size: 1.2rem;
-  max-width: none;
-}
-
+/* Tag filter cards (Updates page)
+   Body text and headings keep the site defaults; other sizes are relative to body text. */
 .tag-filter-card-section [hidden] {
   display: none !important;
 }
@@ -65,7 +61,7 @@ main article .tag-filter-card-section ul {
 
 .tag-filter-card-title {
   color: var(--link-color);
-  font-size: 1.2rem;
+  font-size: 1.125rem;
   font-weight: bold;
   line-height: 1.35;
   text-decoration: underline;
@@ -91,7 +87,7 @@ main article .tag-filter-card-section ul {
 
 .tag-filter-card-count {
   color: var(--muted-text-color);
-  font-size: .95rem;
+  font-size: .9rem;
 }
 
 /* Selected card */
@@ -136,7 +132,6 @@ main article .tag-filter-card-section ul {
 
 .update-year h2 {
   border-bottom: 1px solid var(--highlight-3-border);
-  font-size: 1.5rem;
   margin: 2rem 0 0;
   max-width: none;
   padding-bottom: .6rem;
@@ -173,7 +168,7 @@ main article .tag-filter-card-section ul {
 }
 
 .update-title {
-  font-size: 1.2rem;
+  font-size: 1.125rem;
   font-weight: bold;
 }
 
