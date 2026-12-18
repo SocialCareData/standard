@@ -24,6 +24,7 @@ prefixes:
   nplr: https://ns.socialcaredata.io/non-preferred-location-reason#
   uasc: https://ns.socialcaredata.io/uasc-status#
   skos: http://www.w3.org/2004/02/skos/core#
+  owl: http://www.w3.org/2002/07/owl#
   dct: http://purl.org/dc/terms/
   xsd: http://www.w3.org/2001/XMLSchema#
   sh: http://www.w3.org/ns/shacl#
@@ -616,6 +617,9 @@ enums:
 
   PlacementUrgency:
     enum_uri: pl:placement-urgency
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Placement Urgency
     description: Controlled vocabulary for the urgency of a placement request.
     permissible_values:
@@ -634,6 +638,9 @@ enums:
 
   PresenceStatus:
     enum_uri: pl:presence-status
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Yes / No / Not Specified
     description: Three-valued data presence status (affirmative, negative, unspecified).
     permissible_values:
@@ -653,6 +660,9 @@ enums:
 
   CommunicationNeed:
     enum_uri: pl:communication-need
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Communication Need
     description: Controlled vocabulary for specific communication and language requirements.
     permissible_values:
@@ -681,6 +691,9 @@ enums:
 
   CulturalNeed:
     enum_uri: pl:cultural-need
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Cultural Need
     description: Controlled vocabulary for whether a child has specific cultural needs.
     permissible_values:
@@ -703,6 +716,9 @@ enums:
 
   LivingArrangement:
     enum_uri: pl:living-arrangement
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Living Arrangement
     description: Controlled vocabulary describing who the child can be cared for alongside.
     permissible_values:
@@ -732,6 +748,9 @@ enums:
 
   PetsAllowance:
     enum_uri: pl:pets-allowance
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Pets Allowance
     description: Controlled vocabulary describing whether a child can or must live in a home with pets/animals.
     permissible_values:
@@ -754,6 +773,9 @@ enums:
 
   SupportType:
     enum_uri: pl:support-type
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Support Type
     description: Controlled vocabulary for additional support provision required alongside a placement.
     permissible_values:
@@ -786,6 +808,9 @@ enums:
 
   SuitabilityLevel:
     enum_uri: pl:suitability-level
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Suitability Level
     description: Controlled vocabulary for how suitable a placement category is for a child.
     permissible_values:
@@ -808,6 +833,9 @@ enums:
 
   RiskLevel:
     enum_uri: pl:risk-level
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Risk Level
     description: Binary controlled vocabulary recording whether a particular risk is present.
     permissible_values:
@@ -823,6 +851,9 @@ enums:
 
   PlacementType:
     enum_uri: pl:placement-type
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Placement Type
     description: Controlled vocabulary for the type of placement a child receives.
     permissible_values:
@@ -841,6 +872,9 @@ enums:
 
   NeedsAssessmentMethod:
     enum_uri: pl:needs-assessment-method
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Needs Assessment Method
     description: Controlled vocabulary for how the child's needs were assessed.
     permissible_values:
@@ -864,6 +898,9 @@ enums:
 
   PlacementSource:
     enum_uri: pl:placement-source
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Placement Source
     description: Controlled vocabulary for how the placement was sourced.
     permissible_values:
@@ -898,6 +935,9 @@ enums:
 
   NonPreferredLocationReason:
     enum_uri: pl:non-preferred-location-reason
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: Non-Preferred Location Reason
     description: Controlled vocabulary for the reason a placement was not found in the preferred location.
     permissible_values:
@@ -936,6 +976,9 @@ enums:
 
   UASCStatus:
     enum_uri: pl:uasc-status
+    implements:
+      - owl:NamedIndividual
+      - skos:ConceptScheme
     title: UASC Status
     description: Whether the child is an unaccompanied asylum-seeking child (UASC).
     permissible_values:
