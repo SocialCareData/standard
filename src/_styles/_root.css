@@ -1,6 +1,7 @@
 :root {
   --background-highlight: rgba(187, 188, 225, 0.08);
   --background: rgb(15, 75, 105);
+  --card-accent: rgb(127, 191, 163);
   --color: rgb(255, 255, 255);
   --highlight-1-background: rgb(252, 250, 238);
   --highlight-1-border: rgb(224, 203, 82);
