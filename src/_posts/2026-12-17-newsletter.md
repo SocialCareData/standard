@@ -17,7 +17,7 @@ Welcome to our final newsletter of 2026! We’re rounding off the year with plan
 
 As we head into 2027, our focus is expanding from developing standards to testing how they work in practice. We are confident in the technical foundations of the standards, the next step is to demonstrate that they deliver their intended benefits: reducing fragmented information, enabling better information-sharing between systems and organisations, and ultimately saving time for frontline practitioners. Working closely with suppliers and local authorities will be central to this process.
 
-### What's next?
+#### What's next?
 
 We are now focusing on co-creating pilots with local authorities to tackle real challenges and demonstrate the potential value of better interoperability. We are also exploring a hackathon to turn these ideas into prototype solutions. Watch this space for further updates!
 
@@ -29,7 +29,7 @@ In our last newsletter, we shared that the Department of Education and Departmen
 
 The session opened with remarks from deputy directors across both departments, followed by an exploration of why a CA is being considered, how it could work in practice and the opportunities it could offer suppliers.
 
-### What's next?
+#### What's next?
 
 We will continue engaging with suppliers and local authorities to refine and develop our approach.
 
@@ -43,7 +43,7 @@ We also showed an [interactive demo](https://socialcaredata.github.io/interactiv
 
 We wrapped up with a look back at the year. Members valued the range of perspectives, the collaborative approach and the chance to bring practitioners and technical specialists together, which we hope to build on further.
 
-### What's next?
+#### What's next?
 
 We're planning our Working Group sessions for the new year and using members' feedback to shape them; we're keen to involve more local authorities going forward. Learn more about our working groups and how to join them [here](/standards_working_groups).
 
