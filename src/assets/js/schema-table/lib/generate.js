@@ -4,8 +4,8 @@ const fs = require('fs')
 const path = require('path')
 const { loadModelFile, isClass } = require('./linkml')
 const { slugify } = require('./format')
-const { extractProperties, resolveVocabulary, findVocabularyEnum } = require('./model')
-const { renderTable, renderVocabularyTable } = require('./table')
+const { extractProperties, resolveVocabulary, vocabularyNamespace, findVocabularyEnum } = require('./model')
+const { renderTable, renderVocabularyTable, renderVocabularyNamespace } = require('./table')
 const {
   diffClassProperties, diffVocabulary, renderDiffTable, renderDiffVocabularyTable
 } = require('./diff')
@@ -43,15 +43,18 @@ function readModel (modelPath, rootDir) {
  *   Code column "Label" and drops the separate Label column (Label /
  *   Definition), for vocabularies whose keys are the labels themselves.
  * @param {boolean} [opts.showId=false] Whether a vocabulary table has a leading
- *   "ID" column with each value's id, the local name of its `meaning` (no
- *   effect on a class property table).
+ *   "ID" column with each value's `meaning` CURIE, e.g. `pu:WithinFiveDays`
+ *   (no effect on a class property table).
+ * @param {boolean} [opts.showNamespace=false] Whether a vocabulary table is
+ *   preceded by its values' prefix and namespace, the namespace as a link (see
+ *   {@link vocabularyNamespace}); nothing is added when they don't share one.
  * @param {boolean} [opts.explainBoolean=false] Whether a class table's Options
  *   column lists "Yes, No" for boolean properties (no effect on a vocabulary
  *   table).
  * @returns {string} Markdown table (a property table, or a vocabulary table
  *   wrapped in a <details> element).
  */
-function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, codeAsLabel = false, showId = false, explainBoolean = false } = {}) {
+function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadings, optionsLimit, collapsible = true, showLabel = true, codeAsLabel = false, showId = false, showNamespace = false, explainBoolean = false } = {}) {
   if (!modelPath) throw new Error('modelPath is required')
   if (!entity) throw new Error('entity is required')
 
@@ -79,7 +82,10 @@ function generateTable ({ modelPath, entity, rootDir = process.cwd(), pageHeadin
   const enumName = findVocabularyEnum(model, entity)
   if (enumName) {
     const { concepts } = resolveVocabulary(model, enumName)
-    return renderVocabularyTable(concepts, { collapsible, showLabel, codeAsLabel, showId })
+    const table = renderVocabularyTable(concepts, { collapsible, showLabel, codeAsLabel, showId })
+    const namespace = showNamespace && vocabularyNamespace(model, concepts)
+    // The blank line ends the HTML block, so kramdown still parses the table.
+    return namespace ? `${renderVocabularyNamespace(namespace)}\n\n${table}` : table
   }
 
   throw new Error(

@@ -7,7 +7,7 @@ const { slugify, cardinality, datatypeLabel, localName, XSD } = require('../lib/
 const {
   renderMarkdown, renderVocabularyTable, dataTypeCell, optionsCell,
   normalizeOptionsLimit, escapeCell, hasHierarchy, vocabularyCodeCell,
-  vocabularyColumns, vocabularyIdCell
+  vocabularyColumns, vocabularyIdCell, renderVocabularyNamespace
 } = require('../lib/table')
 
 test('slugify matches kramdown auto_id output', () => {
@@ -223,19 +223,28 @@ test('vocabularyColumns drops only the Label column', () => {
 
 test('renderVocabularyTable can lead with an ID column', () => {
   const concepts = [
-    { code: 'Today', id: 'Today', label: 'Today', description: 'Needed today.' },
-    { code: '< 5 days', id: 'WithinFiveDays', label: 'Within 5 days', description: 'Needed soon.' },
+    { code: 'Today', id: 'pu:Today', label: 'Today', description: 'Needed today.' },
+    { code: '< 5 days', id: 'pu:WithinFiveDays', label: 'Within 5 days', description: 'Needed soon.' },
     { code: 'later', label: 'Later', description: 'No meaning.' }
   ]
   assert.equal(renderVocabularyTable(concepts, { collapsible: false, codeAsLabel: true, showId: true }), [
     '| ID | Label | Definition |',
     '| :--- | :--- | :--- |',
-    '| `Today` | `Today` | Needed today. |',
-    '| `WithinFiveDays` | `< 5 days` | Needed soon. |',
+    '| `pu:Today` | `Today` | Needed today. |',
+    '| `pu:WithinFiveDays` | `< 5 days` | Needed soon. |',
     '|  | `later` | No meaning. |',
     '{: .table-bordered}'
   ].join('\n'))
   assert.equal(vocabularyIdCell({ id: '' }), '')
+})
+
+test('renderVocabularyNamespace lists the prefix and links the namespace', () => {
+  assert.equal(renderVocabularyNamespace({ prefix: 'pu', namespace: 'https://example.org/Urgency/' }), [
+    '<dl class="vocabulary-namespace" markdown="0">',
+    '  <dt>Prefix</dt><dd><code>pu:</code></dd>',
+    '  <dt>Namespace</dt><dd><a href="https://example.org/Urgency/"><code>https://example.org/Urgency/</code></a></dd>',
+    '</dl>'
+  ].join('\n'))
 })
 
 test('renderVocabularyTable can head the Code column Label', () => {

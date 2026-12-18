@@ -9,20 +9,20 @@ version: 2.0.0
 prefixes:
   linkml: https://w3id.org/linkml/
   pl: https://ns.socialcaredata.io/
-  cln: https://ns.socialcaredata.io/cultural-need#
-  cn: https://ns.socialcaredata.io/communication-need#
-  la: https://ns.socialcaredata.io/living-arrangement#
-  pa: https://ns.socialcaredata.io/pets-allowance#
-  pt: https://ns.socialcaredata.io/placement-type#
-  pu: https://ns.socialcaredata.io/placement-urgency#
-  rl: https://ns.socialcaredata.io/risk-level#
-  sl: https://ns.socialcaredata.io/suitability-level#
-  st: https://ns.socialcaredata.io/support-type#
-  yns: https://ns.socialcaredata.io/presence-status#
-  nam: https://ns.socialcaredata.io/needs-assessment-method#
-  psr: https://ns.socialcaredata.io/placement-source#
-  nplr: https://ns.socialcaredata.io/non-preferred-location-reason#
-  uasc: https://ns.socialcaredata.io/uasc-status#
+  cln: https://ns.socialcaredata.io/CulturalNeed/
+  cn: https://ns.socialcaredata.io/CommunicationNeed/
+  la: https://ns.socialcaredata.io/LivingArrangement/
+  pa: https://ns.socialcaredata.io/PetsAllowance/
+  pt: https://ns.socialcaredata.io/PlacementType/
+  pu: https://ns.socialcaredata.io/PlacementUrgency/
+  rl: https://ns.socialcaredata.io/RiskLevel/
+  sl: https://ns.socialcaredata.io/SuitabilityLevel/
+  st: https://ns.socialcaredata.io/SupportType/
+  yns: https://ns.socialcaredata.io/PresenceStatus/
+  nam: https://ns.socialcaredata.io/NeedsAssessmentMethod/
+  psr: https://ns.socialcaredata.io/PlacementSource/
+  nplr: https://ns.socialcaredata.io/NonPreferredLocationReason/
+  uasc: https://ns.socialcaredata.io/UASCStatus/
   skos: http://www.w3.org/2004/02/skos/core#
   owl: http://www.w3.org/2002/07/owl#
   dct: http://purl.org/dc/terms/
@@ -616,7 +616,7 @@ slots:
 enums:
 
   PlacementUrgency:
-    enum_uri: pl:placement-urgency
+    enum_uri: pl:PlacementUrgency
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -637,7 +637,7 @@ enums:
         description: Placement is needed in more than five days.
 
   PresenceStatus:
-    enum_uri: pl:presence-status
+    enum_uri: pl:PresenceStatus
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -659,7 +659,7 @@ enums:
         description: Not specified.
 
   CommunicationNeed:
-    enum_uri: pl:communication-need
+    enum_uri: pl:CommunicationNeed
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -690,7 +690,7 @@ enums:
           csvw:titles: N/A
 
   CulturalNeed:
-    enum_uri: pl:cultural-need
+    enum_uri: pl:CulturalNeed
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -715,7 +715,7 @@ enums:
         description: Other cultural needs apply.
 
   LivingArrangement:
-    enum_uri: pl:living-arrangement
+    enum_uri: pl:LivingArrangement
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -747,7 +747,7 @@ enums:
         description: No preference about who the child lives alongside.
 
   PetsAllowance:
-    enum_uri: pl:pets-allowance
+    enum_uri: pl:PetsAllowance
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -772,7 +772,7 @@ enums:
         description: Whether the child can live with pets/animals is not known.
 
   SupportType:
-    enum_uri: pl:support-type
+    enum_uri: pl:SupportType
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -807,7 +807,7 @@ enums:
         description: Other additional support is required.
 
   SuitabilityLevel:
-    enum_uri: pl:suitability-level
+    enum_uri: pl:SuitabilityLevel
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -832,7 +832,7 @@ enums:
         description: Suitability has not been specified.
 
   RiskLevel:
-    enum_uri: pl:risk-level
+    enum_uri: pl:RiskLevel
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -850,7 +850,7 @@ enums:
         description: A risk is known to be present.
 
   PlacementType:
-    enum_uri: pl:placement-type
+    enum_uri: pl:PlacementType
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -871,7 +871,7 @@ enums:
         description: A supported accommodation placement (typically for older young people).
 
   NeedsAssessmentMethod:
-    enum_uri: pl:needs-assessment-method
+    enum_uri: pl:NeedsAssessmentMethod
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -897,7 +897,7 @@ enums:
         description: Needs assessed through another social worker assessment.
 
   PlacementSource:
-    enum_uri: pl:placement-source
+    enum_uri: pl:PlacementSource
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -934,7 +934,7 @@ enums:
         description: Placement sourced through the Secure Welfare Hub.
 
   NonPreferredLocationReason:
-    enum_uri: pl:non-preferred-location-reason
+    enum_uri: pl:NonPreferredLocationReason
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme
@@ -975,7 +975,7 @@ enums:
         description: Not applicable; the placement was in the preferred location.
 
   UASCStatus:
-    enum_uri: pl:uasc-status
+    enum_uri: pl:UASCStatus
     implements:
       - owl:NamedIndividual
       - skos:ConceptScheme

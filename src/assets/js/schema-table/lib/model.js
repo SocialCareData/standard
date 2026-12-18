@@ -173,24 +173,12 @@ function isHierarchical (concepts) {
 }
 
 /**
- * The identifier part of a permissible value's `meaning`: the local name after
- * a CURIE's prefix (`pu:WithinFiveDays` -> `WithinFiveDays`), or after the last
- * `#` or `/` of a full IRI. Empty when the value has no meaning.
- */
-function meaningId (meaning) {
-  const text = String(meaning == null ? '' : meaning).trim()
-  if (!text) return ''
-  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) return text.split(/[#/]/).pop()
-  return text.slice(text.indexOf(':') + 1)
-}
-
-/**
  * Resolve an enum into the rows a vocabulary table needs: one
  * `{ code, id, label, description }` per permissible value, in declaration
  * order. The code is the value's name (its key — the SKOS-style notation used
- * in data, e.g. `1`, `usual`, `MTH`); the id is the local name of its `meaning`
- * (see {@link meaningId}); the label is its `title`; the description its
- * definition.
+ * in data, e.g. `1`, `usual`, `MTH`); the id is its `meaning` as written in the
+ * model, a CURIE such as `pu:WithinFiveDays` (empty when it has none); the
+ * label is its `title`; the description its definition.
  *
  * Each row also carries the hierarchy its code implies — `parent`, `depth` and
  * `hasChildren` — so the renderer can indent narrower terms under broader ones.
@@ -202,11 +190,28 @@ function resolveVocabulary (model, enumName) {
   return {
     concepts: addHierarchy(permissibleValues(model, enumName).map(pv => ({
       code: pv.name,
-      id: meaningId(pv.meaning),
+      id: pv.meaning || '',
       label: pv.title,
       description: pv.description || ''
     })))
   }
+}
+
+/**
+ * The namespace a vocabulary's values share: `{ prefix, namespace }` when every
+ * value's `meaning` is a CURIE with the same prefix and the model declares that
+ * prefix (`pu` -> `https://ns.socialcaredata.io/PlacementUrgency/`), else null.
+ */
+function vocabularyNamespace (model, concepts) {
+  const prefixes = new Set(concepts.map(c => {
+    const m = /^([A-Za-z_][\w.-]*):(?!\/\/)/.exec(c.id || '')
+    return m ? m[1] : null
+  }))
+  if (prefixes.size !== 1 || prefixes.has(null)) return null
+  const [prefix] = prefixes
+  const declared = (model.prefixes || {})[prefix]
+  const namespace = typeof declared === 'string' ? declared : declared && declared.prefix_reference
+  return namespace ? { prefix, namespace } : null
 }
 
 /**
@@ -226,7 +231,7 @@ module.exports = {
   resolveOptions,
   optionsLink,
   resolveVocabulary,
-  meaningId,
+  vocabularyNamespace,
   findVocabularyEnum,
   addHierarchy,
   isHierarchical,

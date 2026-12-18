@@ -415,7 +415,7 @@ The model is parameterised by eight SKOS controlled vocabularies.
 
 Specific communication and language requirements a child may have. Multi-valued: enter all that apply, or `None` if not applicable.
 
-{% schema_table page.data_model specificCommunicationRequirement expanded code-as-label id %}
+{% schema_table page.data_model specificCommunicationRequirement expanded code-as-label id namespace %}
 
 Used by `specificCommunicationRequirement` on [PlacementRequirements](#placementrequirements).
 
@@ -423,7 +423,7 @@ Used by `specificCommunicationRequirement` on [PlacementRequirements](#placement
 
 Recommendations for who the child can be cared for alongside in a placement.
 
-{% schema_table page.data_model livingCompanions expanded code-as-label id %}
+{% schema_table page.data_model livingCompanions expanded code-as-label id namespace %}
 
 Used by `livingCompanions` on [PlacementRequirements](#placementrequirements).
 
@@ -431,7 +431,7 @@ Used by `livingCompanions` on [PlacementRequirements](#placementrequirements).
 
 How the child's needs were assessed.
 
-{% schema_table page.data_model needsAssessmentMethod expanded code-as-label id %}
+{% schema_table page.data_model needsAssessmentMethod expanded code-as-label id namespace %}
 
 Used by `needsAssessmentMethod` on [PlacementRequirements](#placementrequirements).
 
@@ -439,7 +439,7 @@ Used by `needsAssessmentMethod` on [PlacementRequirements](#placementrequirement
 
 How the placement was sourced.
 
-{% schema_table page.data_model placementSource expanded code-as-label id %}
+{% schema_table page.data_model placementSource expanded code-as-label id namespace %}
 
 Used by `placementSource` on [ActualPlacement](#actualplacement).
 
@@ -447,7 +447,7 @@ Used by `placementSource` on [ActualPlacement](#actualplacement).
 
 The type of placement the child receives.
 
-{% schema_table page.data_model placementType expanded code-as-label id %}
+{% schema_table page.data_model placementType expanded code-as-label id namespace %}
 
 Used by `placementType` on [ActualPlacement](#actualplacement).
 
@@ -455,7 +455,7 @@ Used by `placementType` on [ActualPlacement](#actualplacement).
 
 The reason a placement was not found in the preferred location. Used on `ActualPlacement` by `nonPreferredLocationReason`.
 
-{% schema_table page.data_model nonPreferredLocationReason expanded code-as-label id %}
+{% schema_table page.data_model nonPreferredLocationReason expanded code-as-label id namespace %}
 
 Used by `nonPreferredLocationReason` on [ActualPlacement](#actualplacement).
 
@@ -463,7 +463,7 @@ Used by `nonPreferredLocationReason` on [ActualPlacement](#actualplacement).
 
 How urgently the child needs to be placed. Captures urgency rather than an absolute date.
 
-{% schema_table page.data_model neededBy expanded code-as-label id %}
+{% schema_table page.data_model neededBy expanded code-as-label id namespace %}
 
 Used by `neededBy` on [PlacementAvailability](#placementavailability).
 
@@ -471,7 +471,7 @@ Used by `neededBy` on [PlacementAvailability](#placementavailability).
 
 Additional support provision required alongside a placement. Multi-valued: select all that apply.
 
-{% schema_table page.data_model additionalSupport expanded code-as-label id %}
+{% schema_table page.data_model additionalSupport expanded code-as-label id namespace %}
 
 Used by `additionalSupport` on [PlacementRequirements](#placementrequirements).
 

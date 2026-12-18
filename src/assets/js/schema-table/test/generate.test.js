@@ -56,7 +56,16 @@ test('integration: a controlled-vocabulary property renders a vocabulary table',
 test('integration: a vocabulary table can lead with the ID from each meaning', () => {
   const md = generateTable({ modelPath: MODEL, entity: 'neededBy', rootDir: REPO_ROOT, collapsible: false, codeAsLabel: true, showId: true })
   assert.match(md, /^\| ID \| Label \| Definition \|/)
-  assert.match(md, /\| `WithinFiveDays` \| `< 5 days` \| Placement is needed within five days\. \|/)
+  assert.match(md, /\| `pu:WithinFiveDays` \| `< 5 days` \| Placement is needed within five days\. \|/)
+})
+
+test('integration: a vocabulary table can be preceded by its prefix and namespace', () => {
+  const md = generateTable({ modelPath: MODEL, entity: 'neededBy', rootDir: REPO_ROOT, collapsible: false, codeAsLabel: true, showId: true, showNamespace: true })
+  assert.match(md, /^<dl class="vocabulary-namespace" markdown="0">\n {2}<dt>Prefix<\/dt><dd><code>pu:<\/code><\/dd>\n/)
+  assert.match(md, /<a href="https:\/\/ns\.socialcaredata\.io\/PlacementUrgency\/">/)
+  assert.match(md, /<\/dl>\n\n\| ID \| Label \| Definition \|/)
+  // Off unless asked for.
+  assert.doesNotMatch(generateTable({ modelPath: MODEL, entity: 'neededBy', rootDir: REPO_ROOT }), /vocabulary-namespace/)
 })
 
 test('integration: an enum name also renders a vocabulary table', () => {

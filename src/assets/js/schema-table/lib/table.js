@@ -14,8 +14,8 @@ const VOCAB_LABEL_COLUMN = 'Label'
 // `< 5 days`) rather than a code, the key column is headed "Label" instead.
 const VOCAB_CODE_AS_LABEL_COLUMNS = ['Label', 'Definition']
 
-// The optional leading column: each value's identifier, the local name of its
-// `meaning` (`pu:WithinFiveDays` -> `WithinFiveDays`).
+// The optional leading column: each value's identifier, its `meaning` CURIE
+// (`pu:WithinFiveDays`).
 const VOCAB_ID_COLUMN = 'ID'
 
 /**
@@ -193,8 +193,8 @@ function vocabularyCodeCell (concept, hierarchical) {
  * `{ showLabel: false }` to drop the Label column (Code / Definition only), or
  * `{ codeAsLabel: true }` to drop it and head the Code column "Label" (Label /
  * Definition), for vocabularies whose keys are the labels themselves.
- * `{ showId: true }` adds a leading "ID" column with each value's id (the local
- * name of its `meaning`).
+ * `{ showId: true }` adds a leading "ID" column with each value's id (its
+ * `meaning` CURIE, e.g. `pu:WithinFiveDays`).
  *
  * When the codes imply a hierarchy (`SEND` / `SEND.SpLD`), the Code column
  * shows it: broader terms in bold, narrower ones indented beneath their parent.
@@ -232,9 +232,26 @@ function renderVocabularyTable (concepts, { collapsible = true, showLabel = true
   ].join('\n')
 }
 
+/**
+ * The block naming a vocabulary's prefix and namespace above its table, as a
+ * small definition list (styled by `.vocabulary-namespace`). `markdown="0"` stops
+ * kramdown (`parse_block_html: true`) from parsing its contents as Markdown. The namespace
+ * links to itself, so readers can open the published vocabulary.
+ */
+function renderVocabularyNamespace ({ prefix, namespace }) {
+  const ns = escapeHtml(namespace)
+  return [
+    '<dl class="vocabulary-namespace" markdown="0">',
+    `  <dt>Prefix</dt><dd><code>${escapeHtml(prefix)}:</code></dd>`,
+    `  <dt>Namespace</dt><dd><a href="${ns}"><code>${ns}</code></a></dd>`,
+    '</dl>'
+  ].join('\n')
+}
+
 module.exports = {
   renderTable,
   renderVocabularyTable,
+  renderVocabularyNamespace,
   hasHierarchy,
   vocabularyCodeCell,
   vocabularyIdCell,
