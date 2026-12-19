@@ -27,6 +27,14 @@ defaults:
       type: posts
     values:
       layout: post
+  -
+    scope:
+      path: ""
+    values:
+      related_pages:
+        enabled: true
+        max_links: 5
+        min_links: 2
 homepage:
   title: Social Care Data Standards
   url: /
@@ -89,6 +97,7 @@ styles:
 excerpt_separator: <!--more-->
 include:
   - _pages
+  - _system
 exclude:
   - docker-compose.yml
   - LICENSE
@@ -99,9 +108,3 @@ kramdown:
   syntax_highlighter: rouge
   syntax_highlighter_opts:
     css_class: highlight
-plugins:
-  - jekyll-feed
-  - jekyll-sitemap
-related_pages:
-  max_links: 5
-  min_links: 2              # fewer than this and the sidebar is not shown
