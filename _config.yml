@@ -31,45 +31,50 @@ homepage:
   title: Social Care Data Standards
   url: /
 nav:
-  - title: About
+  - title: Learn
     children:
-      - title: Standards Development
+      - title: About standards
         url: /learn_about_the_standards
-        description: What the standards are and why they matter.
-      - title: Pilots
-        url: /placements_impact_story
-        description: Pilot projects testing the standards in real-world settings.
+        description: What data standards are and why they matter.
+      - title: How standards help
+        url: /learn_about_the_standards
+        description: How standards can make a difference in social care.
+      - title: Our approach
+        url: /learn_about_the_standards
+        description: How we develop standards with the people who will use them, and how we pilot them.
+      - title: Use cases
+        url: /use_cases
+        description: The real situations the standards are designed to support.
+      # - title: Pilots
+      #   url: /placements_impact_story
+      #   description: Pilot projects testing the standards in real-world settings.
+  - title: Adopt
+    children:
+      - title: Standards
+        url: /publications
+        description: Browse and download our published standards and technical specifications.
+      - title: Tools
+        url: /publications
+        description: Check your data against our standards using the web or command-line validator.
+      - title: Raise an issue
+        url: /updates
+        description: Report a problem or suggest a change to the standards via GitHub or email.
+  - title: Get Involved
+    children:
+      - title: Our working groups
+        url: /standards_working_groups
+        description: Ways to take part, from the mailing list to the working groups shaping each standard.
+      - title: Programme updates
+        url: /updates
+        description: Minutes from our working groups, alongside our newsletter.
+  - title: About Us
+    children:
       - title: Governance
         url: /governance
         description: How the programme is governed and managed.
-      - title: Programme Updates
-        url: /updates
-        description: Latest news and updates from the programme.
       - title: Website Roadmap
         url: /website_roadmap
         description: Our roadmap for the website.
-  - title: Use Cases
-    children:
-      - title: Social care use cases
-        url: /use_cases
-        description: The real situations the standards have to serve.
-      - title: How standards support the use cases
-        url: /use_case_standard_matrix
-        description: Trace each use case through to the standards it drives.
-  - title: Standards
-    url: /publications
-    children: []
-  - title: Get Involved
-    children:
-      - title: Contribute to the standards
-        url: /contribute_to_the_standards
-        description: Ways to get involved, from the mailing list to the working groups.
-      - title: Our standards working groups
-        url: /standards_working_groups
-        description: Working groups shaping each standard.
-      - title: Calendar
-        url: /calendar
-        description: Upcoming events across the programme.
 pagefind: true
 check_internal_links: true
 check_external_links: true
