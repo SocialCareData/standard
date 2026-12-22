@@ -81,6 +81,9 @@ nav:
 pagefind: true
 check_internal_links: true
 check_external_links: true
+# Exact URLs the external link check skips, such as sites that block automated requests
+ignored_external_links:
+  - https://www.socialworkers.org/LinkClick.aspx?fileticket=LYdJms6qzkY%3d&portalid=0
 check_insecure_links: true
 footer:
   copyright:

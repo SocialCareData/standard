@@ -9,6 +9,7 @@ Jekyll::Hooks.register :site, :post_write do |site|
 
   dest       = site.dest
   user_agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36'
+  ignored    = Array(site.config['ignored_external_links'])
   broken     = []
   seen       = {}
 
@@ -85,6 +86,7 @@ Jekyll::Hooks.register :site, :post_write do |site|
       href = a['href'].to_s.strip
       next if href.empty?
       next unless href.start_with?('http://', 'https://')
+      next if ignored.include?(href)
 
       key = normalize_href.call(href)
       err = seen.fetch(key) { seen[key] = check.call(key) }
