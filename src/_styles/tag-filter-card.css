@@ -1,0 +1,206 @@
+/* Tag filter cards (Updates page)
+   Body text and headings keep the site defaults; other sizes are relative to body text. */
+.tag-filter-card-section [hidden] {
+  display: none !important;
+}
+
+main article .tag-filter-card-section ul {
+  max-width: none;
+}
+
+.tag-filter-cards {
+  margin: 2rem 0 1.6rem;
+}
+
+.tag-filter-cards-label {
+  font-weight: bold;
+  margin: 0 0 .6rem;
+}
+
+.tag-filter-card-list {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(var(--tag-filter-card-columns, 4), 1fr);
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag-filter-card {
+  background: var(--main-text-background);
+  border: 2px solid var(--main-link-background);
+  border-radius: .6rem;
+  color: var(--main-text-color);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  height: 100%;
+  padding: 1.1rem 1.3rem 1.3rem;
+  text-decoration: none;
+  transition: var(--main-link-transition);
+}
+
+.tag-filter-card:hover,
+.tag-filter-card:focus {
+  border-color: var(--card-accent);
+  color: var(--main-text-color);
+  text-decoration: none;
+}
+
+.tag-filter-card:focus-visible {
+  outline: 3px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+.tag-filter-card-head {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.tag-filter-card-title {
+  color: var(--link-color);
+  font-size: 1.125rem;
+  font-weight: bold;
+  line-height: 1.35;
+  text-decoration: underline;
+}
+
+.tag-filter-card:hover .tag-filter-card-title {
+  color: var(--link-hover-color);
+}
+
+.tag-filter-card-marker {
+  border: 2px solid var(--card-accent);
+  border-radius: 50%;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  height: 1.6rem;
+  position: relative;
+  width: 1.6rem;
+}
+
+.tag-filter-card-description {
+  line-height: 1.5;
+}
+
+.tag-filter-card-count {
+  color: var(--muted-text-color);
+  font-size: .9rem;
+}
+
+/* Selected card */
+.tag-filter-card.is-selected {
+  background: var(--main-link-background);
+  border-color: var(--background);
+}
+
+.tag-filter-card.is-selected .tag-filter-card-title {
+  color: var(--main-text-color);
+  text-decoration: none;
+}
+
+.tag-filter-card.is-selected .tag-filter-card-count {
+  color: var(--main-text-color);
+  font-weight: bold;
+}
+
+.tag-filter-card.is-selected .tag-filter-card-marker {
+  background: var(--background);
+  border-color: var(--background);
+}
+
+/* Check mark */
+.tag-filter-card.is-selected .tag-filter-card-marker::after {
+  border: solid var(--color);
+  border-width: 0 2px 2px 0;
+  content: "";
+  height: .55rem;
+  left: 50%;
+  position: absolute;
+  top: 45%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: .3rem;
+}
+
+/* Update list */
+.update-summary {
+  color: var(--muted-text-color);
+  margin: 0 0 1rem;
+}
+
+.update-year h2 {
+  border-bottom: 1px solid var(--highlight-3-border);
+  margin: 2rem 0 0;
+  max-width: none;
+  padding-bottom: .6rem;
+}
+
+.update-list {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.update-list > li {
+  align-items: baseline;
+  border-top: 1px solid var(--highlight-3-border);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 11rem 1fr;
+  padding: .9rem 0;
+}
+
+.update-list > li:first-child {
+  border-top: none;
+}
+
+.update-list time {
+  color: var(--muted-text-color);
+}
+
+.update-item {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+}
+
+.update-title {
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+
+span.update-title {
+  color: var(--main-text-color);
+}
+
+.tag-outline {
+  background: transparent;
+  border: 1px solid var(--card-accent);
+  border-radius: 1rem;
+  color: var(--main-text-color);
+  display: inline-block;
+  font-size: .9rem;
+  min-width: max-content;
+  padding: .05rem .7rem .1rem .6rem;
+}
+
+/* Adaptive Layout */
+@media (max-width: 1024px) {
+  .tag-filter-card-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .tag-filter-card-list {
+    grid-template-columns: 1fr;
+  }
+
+  .update-list > li {
+    gap: .2rem;
+    grid-template-columns: 1fr;
+  }
+}
