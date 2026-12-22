@@ -31,7 +31,7 @@ version: 2.0.0
 prefixes:
   linkml: https://w3id.org/linkml/
   pl: https://ns.socialcaredata.io/
-  pu: https://ns.socialcaredata.io/placement-urgency#
+  pu: https://ns.socialcaredata.io/PlacementUrgency/
   sh: http://www.w3.org/ns/shacl#
 default_prefix: pl
 default_range: string

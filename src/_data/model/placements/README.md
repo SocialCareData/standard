@@ -15,7 +15,7 @@ working version). The SHACL, OWL/RDF, JSON Schema and docs are generated from it
 | --- | --- | --- |
 | Classes | 7 | `Placement` (root) → `PlacementAvailability`, `PlacementRequirements`, `PlacementRecommendation`, `RiskAssessment`, `ActualPlacement`, `QualityAssurance` |
 | Slots | 55 | datatypes, object references, controlled-vocabulary fields |
-| Enums | 11 | one per SKOS concept scheme; each permissible value's `meaning:` is the concept IRI |
+| Enums | 14 | one per SKOS concept scheme; each permissible value's `meaning:` is the concept IRI |
 | Types | 1 custom | `nonNegativeInteger` → `xsd:nonNegativeInteger` |
 
 `Placement` is the root record; the other classes hang off it as object

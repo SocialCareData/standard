@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /robots.txt
+---
+User-agent: *
+Disallow:
+
+Sitemap: {{ "/sitemap.xml" | prepend: site.url }}

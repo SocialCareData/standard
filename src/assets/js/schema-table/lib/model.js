@@ -9,7 +9,8 @@ const {
   rangeKind,
   typeXsd,
   permissibleValues,
-  enumTitle
+  enumTitle,
+  expandCurie
 } = require('./linkml')
 const { slugify } = require('./format')
 
@@ -174,25 +175,59 @@ function isHierarchical (concepts) {
 
 /**
  * Resolve an enum into the rows a vocabulary table needs: one
- * `{ code, label, description }` per permissible value, in declaration order.
- * The code is the value's name (its key — the SKOS-style notation used in data,
- * e.g. `1`, `usual`, `MTH`); the label is its `title`; the description its
- * definition.
+ * `{ code, id, label, description }` per permissible value, in declaration
+ * order. The code is the value's name (its key — the SKOS-style notation used
+ * in data, e.g. `1`, `usual`, `MTH`); the id is its `meaning` as written in the
+ * model, a CURIE such as `pu:WithinFiveDays` (empty when it has none); the
+ * label is its `title`; the description its definition.
  *
  * Each row also carries the hierarchy its code implies — `parent`, `depth` and
  * `hasChildren` — so the renderer can indent narrower terms under broader ones.
  * See {@link addHierarchy}.
  *
- * @returns {{concepts:{code,label,description,parent,depth,hasChildren}[]}}
+ * @returns {{concepts:{code,id,label,description,parent,depth,hasChildren}[]}}
  */
 function resolveVocabulary (model, enumName) {
   return {
     concepts: addHierarchy(permissibleValues(model, enumName).map(pv => ({
       code: pv.name,
+      id: pv.meaning || '',
       label: pv.title,
       description: pv.description || ''
     })))
   }
+}
+
+/**
+ * The namespace a vocabulary's values share: `{ prefix, namespace }` when every
+ * value's `meaning` is a CURIE with the same prefix and the model declares that
+ * prefix (`pu` -> `https://ns.socialcaredata.io/PlacementUrgency/`), else null.
+ */
+function vocabularyNamespace (model, concepts) {
+  const prefixes = new Set(concepts.map(c => {
+    const m = /^([A-Za-z_][\w.-]*):(?!\/\/)/.exec(c.id || '')
+    return m ? m[1] : null
+  }))
+  if (prefixes.size !== 1 || prefixes.has(null)) return null
+  const [prefix] = prefixes
+  const declared = (model.prefixes || {})[prefix]
+  const namespace = typeof declared === 'string' ? declared : declared && declared.prefix_reference
+  return namespace ? { prefix, namespace } : null
+}
+
+/**
+ * The IRI of a vocabulary (its SKOS concept scheme): the enum's `enum_uri`, or
+ * LinkML's default `<default_prefix>:<EnumName>`, expanded with the model's
+ * prefixes (`pl:PlacementUrgency` ->
+ * `https://ns.socialcaredata.io/PlacementUrgency`). Null when it does not
+ * expand to an http(s) IRI.
+ */
+function vocabularyIri (model, enumName) {
+  const en = getEnum(model, enumName)
+  if (!en) return null
+  const curie = en.enum_uri || (model.default_prefix ? `${model.default_prefix}:${enumName}` : null)
+  const iri = curie ? expandCurie(model, curie) : null
+  return typeof iri === 'string' && /^https?:\/\//.test(iri) ? iri : null
 }
 
 /**
@@ -212,6 +247,8 @@ module.exports = {
   resolveOptions,
   optionsLink,
   resolveVocabulary,
+  vocabularyNamespace,
+  vocabularyIri,
   findVocabularyEnum,
   addHierarchy,
   isHierarchical,

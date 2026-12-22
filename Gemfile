@@ -1,13 +1,12 @@
 source "https://rubygems.org"
 
 gem "jekyll", "~> 4.4"
-gem "bigdecimal"
 
-group :jekyll_plugins do
-  gem "jekyll-feed"
-  gem "jekyll-sitemap"
-end
+# Needed by Liquid (no longer part of Ruby's standard library)
+gem "bigdecimal", "~> 4.0"
 
-gem "nokogiri", "~> 1.16"
+# Parses the built pages for the link checks in _plugins
+gem "nokogiri", "~> 1.19"
 
+# Webserver behind `jekyll serve` (no longer part of Ruby's standard library)
 gem "webrick", "~> 1.9"

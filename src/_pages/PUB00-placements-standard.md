@@ -4,6 +4,8 @@ title: Children's Social Care Placements Standard
 description: The children's social care placements standard helps regions answer their sufficiency questions by establishing a common data model to gather data about placements.
 breadcrumbs:
   - Publications
+related_pages:
+  max_links: 3
 tags:
   - Placements
   - Publication
@@ -59,7 +61,7 @@ The children's social care placements standard helps regions to answer their suf
 
 The following diagram illustrates the elements of the Children's Social Care Placements data model.
 
-<p class="data-model-diagram"><img src="/assets/img/placements/placements-data-model-v2.svg" alt="Placements Data Model" title="Placements Data Model"/></p>
+<p class="data-model-diagram"><img src="/assets/img/placements/placements-data-model-2026-12-17.svg" alt="Placements Data Model" title="Placements Data Model"/></p>
 
 A `Placement` is the top-level record covering the full lifecycle of a placement instance. It aggregates six sub-components: the referral availability, the social-worker recommendation, the requirements describing the child's needs, the risk assessment, optionally the actual placement that was arranged, and quality-assurance metadata about who recorded each part and when.
 
@@ -121,13 +123,13 @@ The referral request: how urgently the child needs to be placed and how many sib
 #### Properties
 
 <span id="availability-neededBy">neededBy</span>
-: By when does the child need to find a home/ be placed by? Captures urgency rather than an absolute date. Allowed values are: `'Today'`, `'< 5 days'`, `'> 5 days'`.  See the [Placement Urgency Taxonomy](#placement-urgency-taxonomy).
+: By when does the child need to find a home/ be placed by? Captures urgency rather than an absolute date. Allowed values are: `'Today'`, `'< 5 days'`, `'> 5 days'`.  See the [Placement Urgency Vocabulary](#placement-urgency-vocabulary).
 
 <span id="availability-siblingCount">siblingCount</span>
 : How many siblings should the child be placed together with? If child has no siblings/ does not need to be placed with siblings then input 0. _Integer_.
 
 <span id="availability-uascStatus">uascStatus</span>
-: Is the child an unaccompanied asylum-seeking child (UASC)? Allowed values are: `'Yes'`, `'No'`, `'Not Applicable'`.
+: Is the child an unaccompanied asylum-seeking child (UASC)? Allowed values are: `'Yes'`, `'No'`, `'Not Applicable'`. See the [UASC Status Vocabulary](#uasc-status-vocabulary).
 
 #### Example
 
@@ -150,31 +152,31 @@ The child's needs that the placement must accommodate: communication, cultural, 
 #### Properties
 
 <span id="requirements-communicationNeeds">communicationNeeds</span>
-: Whether the child has any communication, language or learning needs.  Allowed values are: `'Yes'`, `'No'`, `'Not Specified'`.
+: Whether the child has any communication, language or learning needs.  Allowed values are: `'Yes'`, `'No'`, `'Not Specified'`. See the [Communication Needs Vocabulary](#communication-needs-vocabulary).
 
 <span id="requirements-specificCommunicationRequirement">specificCommunicationRequirement</span>
-: Specific communication or language requirements such as `'ESOL'`, `'BSL'` etc. and use `'None'` if not applicable. Multi-valued. See the [Communication Need Taxonomy](#communication-need-taxonomy).
+: Specific communication or language requirements such as `'ESOL'`, `'BSL'` etc. and use `'None'` if not applicable. Multi-valued. See the [Specific Communication Requirement Vocabulary](#specific-communication-requirement-vocabulary).
 
 <span id="requirements-homeAdaptationRequired">homeAdaptationRequired</span>
 : Whether adaptations to the home are required to accommodate the child's needs. _Boolean_.
 
 <span id="requirements-culturalNeeds">culturalNeeds</span>
-: Whether the placement must accommodate specific cultural needs (e.g. access to places of worship, religious activities).  Allowed values are: `'Required'`, `'Not Required'`, `'Not Known'`, `'Other'`.
+: Whether the placement must accommodate specific cultural needs (e.g. access to places of worship, religious activities).  Allowed values are: `'Required'`, `'Not Required'`, `'Not Known'`, `'Other'`. See the [Cultural Need Vocabulary](#cultural-need-vocabulary).
 
 <span id="requirements-livingCompanions">livingCompanions</span>
-: Are there any restrictions on who else can live in the same home? Or, would it help to have them living with other young people? See the [Living Arrangement Taxonomy](#living-arrangement-taxonomy).
+: Are there any restrictions on who else can live in the same home? Or, would it help to have them living with other young people? See the [Living Arrangement Vocabulary](#living-arrangement-vocabulary).
 
 <span id="requirements-pets">pets</span>
-: Whether the child can live in a home with pets / animals. Allowed values are: `'Yes-must'`, `'Yes-can'`, `'No'`, `'Not known'`.
+: Whether the child can live in a home with pets / animals. Allowed values are: `'Yes-must'`, `'Yes-can'`, `'No'`, `'Not known'`. See the [Pets Allowance Vocabulary](#pets-allowance-vocabulary).
 
 <span id="requirements-additionalSupport">additionalSupport</span>
-: Additional support provision required. Multi-valued. Some allowed values are: `'Additional supervision'`, `'Therapeutic support'`, `'A worker for respite'`, `'Taxis to school'` etc.  See the [Support Type Taxonomy](#support-type-taxonomy).
+: Additional support provision required. Multi-valued. Some allowed values are: `'Additional supervision'`, `'Therapeutic support'`, `'A worker for respite'`, `'Taxis to school'` etc.  See the [Support Type Vocabulary](#support-type-vocabulary).
 
 <span id="requirements-deprivationOfLiberty">deprivationOfLiberty</span>
 : Whether the child has a Deprivation of Liberty Order (DOL). _Boolean_.
 
 <span id="requirements-needsAssessmentMethod">needsAssessmentMethod</span>
-: How were the child's needs assessed? Allowed values are: `'BERRI'`, `'CANS'`, `'Other formalised tool'`, `'Other social worker assessment'`. See the [Needs Assessment Method Taxonomy](#needs-assessment-method-taxonomy).
+: How were the child's needs assessed? Allowed values are: `'BERRI'`, `'CANS'`, `'Other formalised tool'`, `'Other social worker assessment'`. See the [Needs Assessment Method Vocabulary](#needs-assessment-method-vocabulary).
 
 #### Example
 
@@ -203,13 +205,13 @@ The social worker's judgement of how suitable each placement category (foster, r
 #### Properties
 
 <span id="recommendation-fosterCareSuitability">fosterCareSuitability</span>
-: Is foster care the most preferred home for the child as deemed by the SW? Allowed values are: `'Preferred'`, `'Suitable but not preferred'`, `'Unsuitable'`, `'Not specified'`.
+: Is foster care the most preferred home for the child as deemed by the SW? Allowed values are: `'Preferred'`, `'Suitable but not preferred'`, `'Unsuitable'`, `'Not specified'`. See the [Suitability Level Vocabulary](#suitability-level-vocabulary).
 
 <span id="recommendation-residentialCareSuitability">residentialCareSuitability</span>
-: Is residential care the most preferred home for the child as deemed by the SW? Allowed values are: `'Preferred'`, `'Suitable but not preferred'`, `'Unsuitable'`, `'Not specified'`.
+: Is residential care the most preferred home for the child as deemed by the SW? Allowed values are: `'Preferred'`, `'Suitable but not preferred'`, `'Unsuitable'`, `'Not specified'`. See the [Suitability Level Vocabulary](#suitability-level-vocabulary).
 
 <span id="recommendation-supportedAccommodationSuitability">supportedAccommodationSuitability</span>
-: Is supported home care the most preferred home for the child as deemed by the SW? Allowed values are: `'Preferred'`, `'Suitable but not preferred'`, `'Unsuitable'`, `'Not specified'`.
+: Is supported home care the most preferred home for the child as deemed by the SW? Allowed values are: `'Preferred'`, `'Suitable but not preferred'`, `'Unsuitable'`, `'Not specified'`. See the [Suitability Level Vocabulary](#suitability-level-vocabulary).
 
 #### Example
 
@@ -228,26 +230,26 @@ The social worker's judgement of how suitable each placement category (foster, r
 
 ### RiskAssessment
 
-Records the risks the child is exposed to (six categories) and the risks the child poses to others or property (five categories). Each risk is recorded as `No known risk` or `Risk present`. The QA sheet requires every risk category to be populated even when the value is "No known risk".
+Records the risks the child is exposed to (six categories) and the risks the child poses to others or property (five categories). Each risk is recorded as `No known risk` or `Risk present` (see the [Risk Level Vocabulary](#risk-level-vocabulary)). The QA sheet requires every risk category to be populated even when the value is "No known risk".
 
 #### Properties
 
 ##### Risks to the child
 
 <span id="risk-riskSelfHarm">riskSelfHarm</span>
-: Risk of self-harm. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of self-harm. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskCriminalExploitation">riskCriminalExploitation</span>
-: Risk of criminal exploitation. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of criminal exploitation. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskDrugAlcohol">riskDrugAlcohol</span>
-: Risk of drug and alcohol use. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of drug and alcohol use. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskEatingDisorder">riskEatingDisorder</span>
-: Risk of an eating disorder. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of an eating disorder. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskMissing">riskMissing</span>
-: Risk of going missing. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of going missing. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskSexualExploitation">riskSexualExploitation</span>
 : Risk of sexual exploitation.
@@ -255,19 +257,19 @@ Records the risks the child is exposed to (six categories) and the risks the chi
 ##### Risks to others or property
 
 <span id="risk-riskToOthersPhysical">riskToOthersPhysical</span>
-: Risk of physical harm to others. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of physical harm to others. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskToOthersSexual">riskToOthersSexual</span>
-: Risk of sexual harm to others. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of sexual harm to others. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskToOthersFire">riskToOthersFire</span>
-: Risk of fire-setting. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of fire-setting. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskToOthersAnimals">riskToOthersAnimals</span>
-: Risk of harm to animals. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of harm to animals. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 <span id="risk-riskToOthersCriminal">riskToOthersCriminal</span>
-: Risk of criminal exploitation for others in the home. Allowed values are: `'No known risk'`, `'Risk Present'`.
+: Risk of criminal exploitation for others in the home. Allowed values are: `'No known risk'`, `'Risk present'`.
 
 #### Example
 
@@ -276,11 +278,11 @@ Records the risks the child is exposed to (six categories) and the risks the chi
 {% highlight json %}
 {
   "@type": "RiskAssessment",
-  "riskSelfHarm":             "Risk Present",
+  "riskSelfHarm":             "Risk present",
   "riskCriminalExploitation": "No known risk",
   "riskDrugAlcohol":          "No known risk",
   "riskEatingDisorder":       "No known risk",
-  "riskMissing":              "Risk Present",
+  "riskMissing":              "Risk present",
   "riskSexualExploitation":   "No known risk",
   "riskToOthersPhysical":     "No known risk",
   "riskToOthersSexual":       "No known risk",
@@ -315,7 +317,7 @@ Indicates whether the total weekly cost includes charges for support or services
 : Whether the actual placement location was a preferred location. _Boolean_.
 
 <span id="actual-nonPreferredLocationReason">nonPreferredLocationReason</span>
-: If the placement was not found in the preferred location, the reason why. Use `'Not applicable'` when the placement was in the preferred location. See the [Non-Preferred Location Reason Taxonomy](#non-preferred-location-reason-taxonomy).
+: If the placement was not found in the preferred location, the reason why. Use `'Not applicable'` when the placement was in the preferred location. See the [Non-Preferred Location Reason Vocabulary](#non-preferred-location-reason-vocabulary).
 
 <span id="actual-isEducationContinuous">isEducationContinuous</span>
 : Was child's education disrupted as a result of this placement? _Boolean_.
@@ -327,13 +329,13 @@ Indicates whether the total weekly cost includes charges for support or services
 : How many siblings were actually placed together. _Integer_.
 
 <span id="actual-placementType">placementType</span>
-: Record the type of placement the child received either foster, residential or supported accommodation. See the [Placement Type Taxonomy](#placement-type-taxonomy).
+: Record the type of placement the child received either foster, residential or supported accommodation. See the [Placement Type Vocabulary](#placement-type-vocabulary).
 
 <span id="actual-placementStartDate">placementStartDate</span>
 : The date the placement started. _Date_.
 
 <span id="actual-placementSource">placementSource</span>
-: How was the placement sourced? Allowed values are: `'RCC contract'`, `'Other regional contract'`, `'Direct award off framework'`, `'Local contract or framework'`, `'Block contract'`, `'Remand'`, `'Secure Welfare Hub'`. See the [Placement Source Taxonomy](#placement-source-taxonomy).
+: How was the placement sourced? Allowed values are: `'RCC contract'`, `'Other regional contract'`, `'Direct award off framework'`, `'Local contract or framework'`, `'Block contract'`, `'Remand'`, `'Secure Welfare Hub'`. See the [Placement Source Vocabulary](#placement-source-vocabulary).
 
 #### Example
 
@@ -405,73 +407,121 @@ LA-internal metadata about who recorded each part of the placement record (refer
 </div>
 
 
-## Taxonomies
+## Vocabularies
 
-The model is parameterised by eight SKOS controlled vocabularies.
+The model is parameterised by fourteen SKOS controlled vocabularies.
 
-### Communication Need Taxonomy
+### Communication Needs Vocabulary
 
-Specific communication and language requirements a child may have. Multi-valued: enter all that apply, or `None` if not applicable.
+Whether the child has any communication, language or learning needs.
 
-{% schema_table page.data_model specificCommunicationRequirement expanded no-label %}
+{% schema_table page.data_model communicationNeeds expanded code-as-label id namespace %}
 
-Used by `specificCommunicationRequirement` on [PlacementRequirements](#placementrequirements).
+Used by [`communicationNeeds`](#requirements-communicationNeeds) on [PlacementRequirements](#placementrequirements).
 
-### Living Arrangement Taxonomy
+### Cultural Need Vocabulary
+
+Whether a placement must accommodate specific cultural needs, such as access to places of worship or religious activities.
+
+{% schema_table page.data_model culturalNeeds expanded code-as-label id namespace %}
+
+Used by [`culturalNeeds`](#requirements-culturalNeeds) on [PlacementRequirements](#placementrequirements).
+
+### Living Arrangement Vocabulary
 
 Recommendations for who the child can be cared for alongside in a placement.
 
-{% schema_table page.data_model livingCompanions expanded no-label %}
+{% schema_table page.data_model livingCompanions expanded code-as-label id namespace %}
 
-Used by `livingCompanions` on [PlacementRequirements](#placementrequirements).
+Used by [`livingCompanions`](#requirements-livingCompanions) on [PlacementRequirements](#placementrequirements).
 
-### Needs Assessment Method Taxonomy
+### Needs Assessment Method Vocabulary
 
 How the child's needs were assessed.
 
-{% schema_table page.data_model needsAssessmentMethod expanded no-label %}
+{% schema_table page.data_model needsAssessmentMethod expanded code-as-label id namespace %}
 
-Used by `needsAssessmentMethod` on [PlacementRequirements](#placementrequirements).
+Used by [`needsAssessmentMethod`](#requirements-needsAssessmentMethod) on [PlacementRequirements](#placementrequirements).
 
-### Placement Source Taxonomy
-
-How the placement was sourced.
-
-{% schema_table page.data_model placementSource expanded no-label %}
-
-Used by `placementSource` on [ActualPlacement](#actualplacement).
-
-### Placement Type Taxonomy
-
-The type of placement the child receives.
-
-{% schema_table page.data_model placementType expanded no-label %}
-
-Used by `placementType` on [ActualPlacement](#actualplacement).
-
-### Non-Preferred Location Reason Taxonomy
+### Non-Preferred Location Reason Vocabulary
 
 The reason a placement was not found in the preferred location. Used on `ActualPlacement` by `nonPreferredLocationReason`.
 
-{% schema_table page.data_model nonPreferredLocationReason expanded no-label %}
+{% schema_table page.data_model nonPreferredLocationReason expanded code-as-label id namespace %}
 
-Used by `nonPreferredLocationReason` on [ActualPlacement](#actualplacement).
+Used by [`nonPreferredLocationReason`](#actual-nonPreferredLocationReason) on [ActualPlacement](#actualplacement).
 
-### Placement Urgency Taxonomy
+### Pets Allowance Vocabulary
+
+Whether the child can, or must, live in a home with pets or animals.
+
+{% schema_table page.data_model pets expanded code-as-label id namespace %}
+
+Used by [`pets`](#requirements-pets) on [PlacementRequirements](#placementrequirements).
+
+### Placement Source Vocabulary
+
+How the placement was sourced.
+
+{% schema_table page.data_model placementSource expanded code-as-label id namespace %}
+
+Used by [`placementSource`](#actual-placementSource) on [ActualPlacement](#actualplacement).
+
+### Placement Type Vocabulary
+
+The type of placement the child receives.
+
+{% schema_table page.data_model placementType expanded code-as-label id namespace %}
+
+Used by [`placementType`](#actual-placementType) on [ActualPlacement](#actualplacement).
+
+### Placement Urgency Vocabulary
 
 How urgently the child needs to be placed. Captures urgency rather than an absolute date.
 
-{% schema_table page.data_model neededBy expanded no-label %}
+{% schema_table page.data_model neededBy expanded code-as-label id namespace %}
 
-Used by `neededBy` on [PlacementAvailability](#placementavailability).
+Used by [`neededBy`](#availability-neededBy) on [PlacementAvailability](#placementavailability).
 
-### Support Type Taxonomy
+### Risk Level Vocabulary
+
+Whether a particular risk is present. Every risk category in a risk assessment is recorded with one of these values, including when there is no known risk.
+
+{% schema_table page.data_model RiskLevel expanded code-as-label id namespace %}
+
+Used by every risk property on [RiskAssessment](#riskassessment): [`riskSelfHarm`](#risk-riskSelfHarm), [`riskCriminalExploitation`](#risk-riskCriminalExploitation), [`riskDrugAlcohol`](#risk-riskDrugAlcohol), [`riskEatingDisorder`](#risk-riskEatingDisorder), [`riskMissing`](#risk-riskMissing), [`riskSexualExploitation`](#risk-riskSexualExploitation), [`riskToOthersPhysical`](#risk-riskToOthersPhysical), [`riskToOthersSexual`](#risk-riskToOthersSexual), [`riskToOthersFire`](#risk-riskToOthersFire), [`riskToOthersAnimals`](#risk-riskToOthersAnimals) and [`riskToOthersCriminal`](#risk-riskToOthersCriminal).
+
+### Specific Communication Requirement Vocabulary
+
+Specific communication and language requirements a child may have. Multi-valued: enter all that apply, or `None` if not applicable.
+
+{% schema_table page.data_model specificCommunicationRequirement expanded code-as-label id namespace %}
+
+Used by [`specificCommunicationRequirement`](#requirements-specificCommunicationRequirement) on [PlacementRequirements](#placementrequirements).
+
+### Suitability Level Vocabulary
+
+How suitable a placement category is for the child, as judged by their social worker.
+
+{% schema_table page.data_model SuitabilityLevel expanded code-as-label id namespace %}
+
+Used by [`fosterCareSuitability`](#recommendation-fosterCareSuitability), [`residentialCareSuitability`](#recommendation-residentialCareSuitability) and [`supportedAccommodationSuitability`](#recommendation-supportedAccommodationSuitability) on [PlacementRecommendation](#placementrecommendation).
+
+### Support Type Vocabulary
 
 Additional support provision required alongside a placement. Multi-valued: select all that apply.
 
-{% schema_table page.data_model additionalSupport expanded no-label %}
+{% schema_table page.data_model additionalSupport expanded code-as-label id namespace %}
 
-Used by `additionalSupport` on [PlacementRequirements](#placementrequirements).
+Used by [`additionalSupport`](#requirements-additionalSupport) on [PlacementRequirements](#placementrequirements).
+
+### UASC Status Vocabulary
+
+Whether the child is an unaccompanied asylum-seeking child (UASC).
+
+{% schema_table page.data_model uascStatus expanded code-as-label id namespace %}
+
+Used by [`uascStatus`](#availability-uascStatus) on [PlacementAvailability](#placementavailability).
 
 
 ## Ontology and validation

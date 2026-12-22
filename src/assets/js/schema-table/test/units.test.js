@@ -7,13 +7,14 @@ const { slugify, cardinality, datatypeLabel, localName, XSD } = require('../lib/
 const {
   renderMarkdown, renderVocabularyTable, dataTypeCell, optionsCell,
   normalizeOptionsLimit, escapeCell, hasHierarchy, vocabularyCodeCell,
-  vocabularyColumns
+  vocabularyColumns, vocabularyIdCell, renderVocabularyNamespace
 } = require('../lib/table')
 
 test('slugify matches kramdown auto_id output', () => {
   assert.equal(slugify('Out of LA Reason Taxonomy'), 'out-of-la-reason-taxonomy')
   assert.equal(slugify('Placement Urgency Taxonomy'), 'placement-urgency-taxonomy')
-  assert.equal(slugify('Yes / No / Not Specified Taxonomy'), 'yes-no-not-specified-taxonomy')
+  assert.equal(slugify('Yes / No / Not Specified Taxonomy'), 'yes--no--not-specified-taxonomy')
+  assert.equal(slugify('Non-Preferred Location Reason'), 'non-preferred-location-reason')
   assert.equal(slugify('Support Type'), 'support-type')
 })
 
@@ -215,6 +216,55 @@ test('vocabularyColumns drops only the Label column', () => {
   assert.deepEqual(vocabularyColumns(), ['Code', 'Label', 'Definition'])
   assert.deepEqual(vocabularyColumns(true), ['Code', 'Label', 'Definition'])
   assert.deepEqual(vocabularyColumns(false), ['Code', 'Definition'])
+  assert.deepEqual(vocabularyColumns(true, true), ['Label', 'Definition'])
+  assert.deepEqual(vocabularyColumns(false, true), ['Label', 'Definition'])
+  assert.deepEqual(vocabularyColumns(true, false, true), ['ID', 'Code', 'Label', 'Definition'])
+  assert.deepEqual(vocabularyColumns(true, true, true), ['ID', 'Label', 'Definition'])
+})
+
+test('renderVocabularyTable can lead with an ID column', () => {
+  const concepts = [
+    { code: 'Today', id: 'pu:Today', label: 'Today', description: 'Needed today.' },
+    { code: '< 5 days', id: 'pu:WithinFiveDays', label: 'Within 5 days', description: 'Needed soon.' },
+    { code: 'later', label: 'Later', description: 'No meaning.' }
+  ]
+  assert.equal(renderVocabularyTable(concepts, { collapsible: false, codeAsLabel: true, showId: true }), [
+    '| ID | Label | Definition |',
+    '| :--- | :--- | :--- |',
+    '| `pu:Today` | `Today` | Needed today. |',
+    '| `pu:WithinFiveDays` | `< 5 days` | Needed soon. |',
+    '|  | `later` | No meaning. |',
+    '{: .table-bordered}'
+  ].join('\n'))
+  assert.equal(vocabularyIdCell({ id: '' }), '')
+})
+
+test('renderVocabularyNamespace links the namespace to the vocabulary IRI', () => {
+  assert.match(renderVocabularyNamespace({ prefix: 'pu', namespace: 'https://example.org/Urgency/', href: 'https://example.org/Urgency' }),
+    /<a href="https:\/\/example\.org\/Urgency"><code>https:\/\/example\.org\/Urgency\/<\/code><\/a>/)
+})
+
+test('renderVocabularyNamespace lists the prefix and links the namespace', () => {
+  assert.equal(renderVocabularyNamespace({ prefix: 'pu', namespace: 'https://example.org/Urgency/' }), [
+    '<dl class="vocabulary-namespace" markdown="0">',
+    '  <dt>Prefix</dt><dd><code>pu:</code></dd>',
+    '  <dt>Namespace</dt><dd><a href="https://example.org/Urgency/"><code>https://example.org/Urgency/</code></a></dd>',
+    '</dl>'
+  ].join('\n'))
+})
+
+test('renderVocabularyTable can head the Code column Label', () => {
+  const concepts = [
+    { code: 'Today', label: 'Today', description: 'Needed today.' },
+    { code: '< 5 days', label: 'Within 5 days', description: 'Needed soon.' }
+  ]
+  assert.equal(renderVocabularyTable(concepts, { collapsible: false, codeAsLabel: true }), [
+    '| Label | Definition |',
+    '| :--- | :--- |',
+    '| `Today` | Needed today. |',
+    '| `< 5 days` | Needed soon. |',
+    '{: .table-bordered}'
+  ].join('\n'))
 })
 
 test('renderVocabularyTable can omit the Label column', () => {

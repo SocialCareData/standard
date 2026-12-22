@@ -4,8 +4,7 @@
 #                 `suggest_as_related: false` opts a page out; posts are
 #                 opted out unless they set it to true.
 #   shows_rail?   gets a "Related pages" list of its own: pages that include
-#                 related_pages.html (in their content or any of their
-#                 layouts), unless front matter says `related_pages: false`
+#                 related_pages.html (in their content or any of their layouts); `related_pages: {enabled: false}` is checked by the generator
 #   label_for     the title of the site nav section the page belongs to
 #                 (e.g. "Standards"): the section that links to the page, or
 #                 to its first breadcrumb. Posts are "Updates"; pages in no
@@ -37,7 +36,6 @@ module Jekyll
       def shows_rail?(doc)
         content_page?(doc) &&
           includes_sidebar?(doc) &&
-          doc.data["related_pages"] != false &&
           !table_page?(doc) &&
           !diff_page?(doc)
       end
