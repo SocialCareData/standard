@@ -128,7 +128,7 @@ main article *:is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote), .table-sma
 .data-model-diagram img {
   display: block;
   margin: 0 auto;
-  max-width: 125%;
+  max-width: 100%;
 }
 
 .icon-text {
@@ -340,6 +340,30 @@ main article *:is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote), .table-sma
 .schema-table th,
 .schema-table td {
   padding: .3rem .5rem;
+}
+
+/* Prefix and namespace above a vocabulary table ({% schema_table ... namespace %}). */
+.vocabulary-namespace {
+  column-gap: 1rem;
+  display: grid;
+  font-size: .875rem;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 0 0 .4rem;
+  row-gap: .2rem;
+}
+
+.vocabulary-namespace dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.vocabulary-namespace a {
+  text-decoration: none;
+}
+
+.vocabulary-namespace a:hover,
+.vocabulary-namespace a:focus {
+  text-decoration: underline;
 }
 
 /* Data-model diff tables emitted by {% schema_table_diff %}. */
