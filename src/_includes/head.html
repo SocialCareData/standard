@@ -20,7 +20,7 @@
         <meta property="og:site_name" content="{{ site.title }}" />
         <meta property="og:locale" content="{{ site.locale }}" />
 
-        {% feed_meta %}
+        <link type="application/atom+xml" rel="alternate" href="{{ "/feed.xml" | prepend: site.url }}" title="{{ site.title }}" />
         {% include structured-data.html %}
 
         <link rel="stylesheet" href="{{ site.styles.output }}" />

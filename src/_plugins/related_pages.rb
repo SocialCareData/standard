@@ -15,10 +15,14 @@
 #      are picked with MMR so the list is varied.
 #   3. Pages with fewer than min_links get no list.
 #
-# Front matter: `related_pages: false` hides a page's own list (it can still
-# be suggested); `suggest_as_related: false` stops it being suggested (posts
-# are not suggested unless it is true). Link counts are under `related_pages:`
-# in _config.yml; scoring constants are in Settings below. Run
+# `related_pages:` settings (enabled, max_links, min_links) come from, in
+# order: Settings::CONFIG_DEFAULTS, the front matter `defaults:` in
+# _config.yml that apply to the page, then the page's own front matter, which
+# overrides any of them, for example `related_pages: {enabled: false}` hides
+# its list (it can still be suggested) and `related_pages: {max_links: 3}`
+# shortens it.
+# `suggest_as_related: false` stops a page being suggested (posts are not
+# suggested unless it is true). Scoring constants are in Settings below. Run
 # `jekyll build --verbose` to log each page's scores.
 
 require "set"
@@ -47,19 +51,44 @@ module Jekyll
       MAX_POSTS           = 1
       GENERIC_TAGS        = ["Publication", "Use Case", "Programme"].freeze # page-type tags that count for almost nothing
 
-      # Defaults for the `related_pages:` block in _config.yml.
+      # Used when neither the front matter defaults in _config.yml nor the
+      # page's own front matter set a `related_pages:` value.
       CONFIG_DEFAULTS = {
-        "max_links"     => 5,
-        "min_links"     => 2
+        "enabled"   => true,
+        "max_links" => 5,
+        "min_links" => 2
       }.freeze
 
-      attr_reader :max_links, :min_links
+      attr_reader :enabled, :max_links, :min_links
 
-      def initialize(config)
-        values = CONFIG_DEFAULTS.merge(config || {})
+      def initialize(values = {})
+        values = CONFIG_DEFAULTS.merge(values)
 
-        @max_links     = values["max_links"].to_i
-        @min_links     = values["min_links"].to_i
+        @enabled   = values["enabled"] != false
+        @max_links = values["max_links"].to_i
+        @min_links = values["min_links"].to_i
+      end
+
+      # A page's settings. Jekyll deep-merges front matter defaults into posts
+      # but not into pages (a page's own `related_pages:` replaces the default
+      # one whole), so the defaults are merged in here.
+      def self.for_page(doc, site, &warn)
+        defaults = site.frontmatter_defaults.all(doc.relative_path, doc.type)["related_pages"]
+        new(checked(defaults, "_config.yml defaults", &warn)
+              .merge(checked(doc.data["related_pages"], doc.relative_path, &warn)))
+      end
+
+      # The `related_pages:` hash, without (and warning about) anything else.
+      def self.checked(config, source)
+        return {} if config.nil?
+
+        unless config.is_a?(Hash)
+          yield "#{source}: related_pages must be a list of settings, for example `enabled: false`; ignored"
+          return {}
+        end
+        unknown = config.keys - CONFIG_DEFAULTS.keys
+        yield "#{source}: unknown related_pages setting #{unknown.join(', ')}; ignored" unless unknown.empty?
+        config.slice(*CONFIG_DEFAULTS.keys)
       end
 
       def weights;             WEIGHTS;             end
@@ -89,20 +118,26 @@ module Jekyll
       priority :low # after BreadcrumbPageGenerator has added its pages
 
       def generate(site)
-        @settings = Settings.new(site.config["related_pages"])
+        @settings = Settings.new # scoring constants; link counts are per page
         @rules    = PageRules.new(site.config["nav"], site.layouts)
+        warnings  = Set.new
+        if site.config.key?("related_pages")
+          warnings << "_config.yml: related_pages has moved to front matter `defaults:`; ignored"
+        end
 
-        docs          = (site.pages + site.posts.docs).select { |doc| @rules.content_page?(doc) }
-        @docs_by_url  = docs.to_h { |doc| [doc.url, doc] }
-        @editor_picks = editor_picks_by_url(docs)
-        @candidates   = docs.select { |doc| @rules.suggestable?(doc) }
-        rail_docs     = docs.select { |doc| @rules.shows_rail?(doc) }
+        docs           = (site.pages + site.posts.docs).select { |doc| @rules.content_page?(doc) }
+        @docs_by_url   = docs.to_h { |doc| [doc.url, doc] }
+        @page_settings = docs.to_h { |doc| [doc.url, Settings.for_page(doc, site) { |message| warnings << message }] }
+        warnings.each { |message| Jekyll.logger.warn("RelatedPages:", message) }
+        @editor_picks  = editor_picks_by_url(docs)
+        @candidates    = docs.select { |doc| @rules.suggestable?(doc) }
+        rail_docs      = docs.select { |doc| @rules.shows_rail?(doc) && @page_settings[doc.url].enabled }
 
         build_indexes(indexed_docs(rail_docs))
 
         rail_docs.each do |doc|
           links = related_docs(doc).map { |related| link_data(related) }
-          doc.data["related_links"] = links if links.size >= @settings.min_links
+          doc.data["related_links"] = links if !links.empty? && links.size >= @page_settings[doc.url].min_links
         end
       end
 
@@ -129,11 +164,11 @@ module Jekyll
 
       # Pages listed under `related:` in the page's own front matter.
       def editor_picks(doc)
-        @editor_picks.fetch(doc.url, []).filter_map { |url| @docs_by_url[url] }.first(@settings.max_links)
+        @editor_picks.fetch(doc.url, []).filter_map { |url| @docs_by_url[url] }.first(@page_settings[doc.url].max_links)
       end
 
       def automatic_picks(doc, picked)
-        slots = @settings.max_links - picked.size
+        slots = @page_settings[doc.url].max_links - picked.size
         return [] if slots <= 0
 
         candidates = @candidates.reject { |c| c.url == doc.url || picked.include?(c) }
@@ -153,8 +188,9 @@ module Jekyll
           listed.each do |url|
             Jekyll.logger.warn("RelatedPages:", "#{doc.relative_path}: related page #{url} not found") unless urls.include?(url)
           end
-          if listed.size > @settings.max_links
-            Jekyll.logger.warn("RelatedPages:", "#{doc.relative_path}: only the first #{@settings.max_links} related pages are shown")
+          max_links = @page_settings[doc.url].max_links
+          if listed.size > max_links
+            Jekyll.logger.warn("RelatedPages:", "#{doc.relative_path}: only the first #{max_links} related pages are shown")
           end
           [doc.url, listed.select { |url| urls.include?(url) && url != doc.url }]
         end

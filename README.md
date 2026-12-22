@@ -15,8 +15,20 @@ Pages and posts have additional properties for organising information that can b
 - `reference`: The identifier of this piece of content, could be the same accross serveral versions.
 - `status`: Used to indicate the status of a publication, could be `draft`, `alpha`, `beta`, `release candidate`, `stable`, `deprecated`, `archived`. Shown in the "About this version" block. What each status means is set out in [PUB07 Standards Versioning and Status](src/_pages/PUB07-standards-versioning-and-status.md).
 - `version`: The version number of a document, for example: `00`, `01`, `02`.
-- `related`: Pages to show first in the page's "Related pages" sidebar, as a list of URLs, for example `- /PUB01_person_standard`. Up to five; remaining slots are filled automatically at build time.
-- `related_pages`: Set to `false` to hide the "Related pages" sidebar on this page. The page can still appear in other pages' sidebars. The sidebar appears wherever `{% include related_pages.html %}` is used, in a layout or in a page.
+- `related`: Pages to show first in the page's "Related pages" sidebar, as a list of URLs, for example `- /PUB01_person_standard`. Up to `max_links`; remaining slots are filled automatically at build time.
+- `related_pages`: Overrides, for this page, the "Related pages" settings in the front matter `defaults:` in `_config.yml`. Settings left out keep their default:
+  - `enabled`: Set to `false` to hide the sidebar on this page. The page can still appear in other pages' sidebars.
+  - `max_links`: The most links shown (default `5`).
+  - `min_links`: With fewer links than this, the sidebar is hidden (default `2`).
+
+  For example:
+
+  ```yaml
+  related_pages:
+    max_links: 3
+  ```
+
+  The sidebar appears wherever `{% include related_pages.html %}` is used, in a layout or in a page.
 - `suggest_as_related`: Set to `false` to stop this page being suggested in other pages' "Related pages" sidebars. Posts are not suggested unless this is set to `true`.
 
 
