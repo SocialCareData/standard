@@ -1,13 +1,25 @@
-<div class="tag-filter-card-section" markdown="0" data-default-filter="{{ include.default | default: 'all' }}">
+{%- comment -%}
+  Tag filter cards: descriptive filter cards above a year-grouped list.
+  Parameters:
+    items             list with title, date, tags and an optional url (posts or data entries)
+    filters           list of { tag, title, description }; tag "all" shows everything
+    default           filter selected when the URL has no ?tag (default: all)
+    post_type         singular word for an item (default: update)
+    post_type_plural  plural word for items (default: updates)
+{%- endcomment -%}
+{%- assign _tfc_items = include.items | sort: "date" | reverse %}
+{%- assign _tfc_one = include.post_type | default: "update" %}
+{%- assign _tfc_many = include.post_type_plural | default: "updates" %}
+<div class="tag-filter-card-section" markdown="0" data-default-filter="{{ include.default | default: 'all' }}" data-post-type="{{ _tfc_one }}" data-post-type-plural="{{ _tfc_many }}">
 <nav class="tag-filter-cards" aria-labelledby="tag-filter-cards-label">
   <p class="tag-filter-cards-label" id="tag-filter-cards-label">Show</p>
-  <ul class="tag-filter-card-list">
+  <ul class="tag-filter-card-list" style="--tag-filter-card-columns: {{ include.filters.size }}">
     {%- for _tfc in include.filters %}
     {%- if _tfc.tag == "all" %}
-      {%- assign _tfc_count = include.posts.size %}
+      {%- assign _tfc_count = _tfc_items.size %}
       {%- assign _tfc_href = page.permalink %}
     {%- else %}
-      {%- assign _tfc_count = include.posts | where_exp: "p", "p.tags contains _tfc.tag" | size %}
+      {%- assign _tfc_count = _tfc_items | where_exp: "p", "p.tags contains _tfc.tag" | size %}
       {%- capture _tfc_href %}{{ page.permalink }}?tag={{ _tfc.tag | url_encode }}{% endcapture %}
     {%- endif %}
     <li>
@@ -17,31 +29,28 @@
           <span class="tag-filter-card-marker" aria-hidden="true"></span>
         </span>
         <span class="tag-filter-card-description">{{ _tfc.description }}</span>
-        <span class="tag-filter-card-count">{{ _tfc_count }} {% if _tfc_count == 1 %}update{% else %}updates{% endif %}</span>
+        <span class="tag-filter-card-count">{{ _tfc_count }} {% if _tfc_count == 1 %}{{ _tfc_one }}{% else %}{{ _tfc_many }}{% endif %}</span>
       </a>
     </li>
     {%- endfor %}
   </ul>
 </nav>
-<p class="update-summary" aria-live="polite">Showing {{ include.posts.size }} updates</p>
-{%- assign _tfc_years = include.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+<p class="update-summary" aria-live="polite">Showing {{ _tfc_items.size }} {{ _tfc_many }}</p>
+{%- assign _tfc_years = _tfc_items | group_by_exp: "p", "p.date | date: '%Y'" %}
 {%- for _tfc_year in _tfc_years %}
 <section class="update-year">
   <h2>{{ _tfc_year.name }}</h2>
   <ul class="update-list">
-    {%- for _tfc_post in _tfc_year.items %}
-    {%- assign _tfc_short = _tfc_post.title %}
-    {%- for _tfc_prefix in include.prefixes %}
-      {%- assign _tfc_head = _tfc_short | slice: 0, _tfc_prefix.size %}
-      {%- if _tfc_head == _tfc_prefix %}
-        {%- assign _tfc_short = _tfc_short | remove_first: _tfc_prefix %}
-      {%- endif %}
-    {%- endfor %}
-    <li data-tags="{{ _tfc_post.tags | join: ',' }}">
-      <time datetime="{{ _tfc_post.date | date_to_xmlschema }}">{{ _tfc_post.date | date: "%-d %B %Y" }}</time>
+    {%- for _tfc_item in _tfc_year.items %}
+    <li data-tags="{{ _tfc_item.tags | join: ',' }}">
+      <time datetime="{{ _tfc_item.date | date_to_xmlschema }}">{{ _tfc_item.date | date: "%-d %B %Y" }}</time>
       <span class="update-item">
-        <a class="update-title" href="{{ _tfc_post.url }}" data-full-title="{{ _tfc_post.title | escape }}" data-short-title="{{ _tfc_short | escape }}">{{ _tfc_post.title }}</a>
-        {%- for _tfc_tag in _tfc_post.tags %}{% unless _tfc_tag == "Working Group" %}
+        {%- if _tfc_item.url %}
+        <a class="update-title" href="{{ _tfc_item.url }}">{{ _tfc_item.title }}</a>
+        {%- else %}
+        <span class="update-title">{{ _tfc_item.title }}</span>
+        {%- endif %}
+        {%- for _tfc_tag in _tfc_item.tags %}{% unless _tfc_tag == "Working Group" %}
         <span class="tag-outline" data-tag="{{ _tfc_tag }}">{{ _tfc_tag }}</span>
         {%- endunless %}{% endfor %}
       </span>
@@ -63,6 +72,8 @@
     const rows = Array.from(root.querySelectorAll('.update-list > li'));
     const years = Array.from(root.querySelectorAll('.update-year'));
     const summary = root.querySelector('.update-summary');
+    const postType = root.getAttribute('data-post-type') || 'update';
+    const postTypePlural = root.getAttribute('data-post-type-plural') || 'updates';
 
     function currentFilter() {
       const tag = new URLSearchParams(window.location.search).get('tag');
@@ -94,11 +105,6 @@
         visible += 1;
         if (!latest) latest = row.querySelector('time').textContent;
 
-        const title = row.querySelector('.update-title');
-        title.textContent = isCard && !showAll
-          ? title.getAttribute('data-short-title')
-          : title.getAttribute('data-full-title');
-
         row.querySelectorAll('.tag-outline').forEach(function (chip) {
           chip.hidden = chip.getAttribute('data-tag') === filter;
         });
@@ -108,7 +114,7 @@
         year.hidden = !year.querySelector('.update-list > li:not([hidden])');
       });
 
-      let text = 'Showing ' + visible + (visible === 1 ? ' update' : ' updates');
+      let text = 'Showing ' + visible + ' ' + (visible === 1 ? postType : postTypePlural);
       if (!isCard) text += ' tagged ‘' + filter + '’';
       if (latest) text += ' · latest ' + latest;
       summary.textContent = text;

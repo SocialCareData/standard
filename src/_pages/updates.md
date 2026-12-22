@@ -16,13 +16,8 @@ filters:
   - tag: Newsletter
     title: Newsletter
     description: News, learning and progress from our work to make social care data more interoperable, useful and connected.
-# Removed from post titles when a single filter card is selected, e.g. "Meeting 12".
-title_prefixes:
-  - "MAIS Standards Working Group "
-  - "Placements Standards Working Group "
-  - "MAIS "
 ---
 
-Minutes from our standards working groups, and our newsletter. Choose what you want to see.
+Find minutes from our Multi-agency Information Sharing and Children’s Social Care Placements working groups, alongside our latest newsletters. Select a topic below to explore the updates.
 
-{% include tag-filter-card.html posts=site.posts filters=page.filters default=page.default_filter prefixes=page.title_prefixes %}
+{% include tag-filter-card.html items=site.posts filters=page.filters default=page.default_filter %}

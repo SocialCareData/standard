@@ -20,7 +20,7 @@ main article .tag-filter-card-section ul {
 .tag-filter-card-list {
   display: grid;
   gap: 1.2rem;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--tag-filter-card-columns, 4), 1fr);
   list-style-type: none;
   margin: 0;
   padding: 0;
@@ -170,6 +170,10 @@ main article .tag-filter-card-section ul {
 .update-title {
   font-size: 1.125rem;
   font-weight: bold;
+}
+
+span.update-title {
+  color: var(--main-text-color);
 }
 
 .tag-outline {
