@@ -2,9 +2,11 @@
 title: Publications
 description: The latest publications of our standards.
 regenerate: true
+breadcrumbs:
+  - Adopt
 ---
 
-{% assign publications = site.pages | where_exp: "p", "p.breadcrumbs contains 'Publications'" | where_exp: "p", "p.version == nil or p.version == 'latest'" | sort: "reference" %}
+{% assign publications = site.pages | where_exp: "p", "p.breadcrumbs contains 'Publications'" | where_exp: "p", "p.reference or p.publication_group" | where_exp: "p", "p.version == nil or p.version == 'latest'" | sort: "reference" %}
 
 ## Data standards
 

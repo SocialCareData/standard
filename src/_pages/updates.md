@@ -2,6 +2,8 @@
 title: Updates
 description: The latest information on the programme including working group summaries and newsletters.
 regenerate: true
+breadcrumbs:
+  - Get Involved
 ---
 
 <p>Articles in this section relate to social care data standardisation.</p>

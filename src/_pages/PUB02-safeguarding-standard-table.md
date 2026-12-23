@@ -6,6 +6,8 @@ tags:
   - MAIS
   - Safeguarding
 data_model: src/_data/model/safeguarding/safeguarding-standard.yaml
+breadcrumbs:
+  - Publications
 ---
 
 <a href="/PUB02_safeguarding_standard" style="float: right;"><img src="/assets/icon/data-model.svg" alt="" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: text-bottom; margin-right: 0.35rem;">Standard View</a>

@@ -6,6 +6,8 @@ tags:
   - Placements
 current_spec: /PUB00_placements_standard
 previous_spec: /PUB00_placements_standard_v1
+breadcrumbs:
+  - Publications
 ---
 
 {% assign current_page = site.pages | where: "url", page.current_spec | first %}
