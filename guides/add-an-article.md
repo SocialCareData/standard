@@ -51,7 +51,7 @@ For a real example, see [learn-about-the-standards.md](../src/_pages/learn-about
 | `tags` | No | Groups related content. See [Tags](#tags). |
 | `breadcrumbs` | No | The trail shown above the title, for example `About`. |
 | `related` | No | Page URLs to show first in the "Related pages" box, for example `- /governance`. Other slots are filled automatically. |
-| `related_pages` | No | Set to `false` to hide the "Related pages" box on this page. |
+| `related_pages` | No | Changes the "Related pages" box on this page. Under it, put `enabled: false` to hide the box, or `max_links: 3` to show at most 3 links (default 5). |
 | `suggest_as_related` | No | Set to `false` to stop this page appearing in other pages' "Related pages". |
 
 ### Layouts

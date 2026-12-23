@@ -15,7 +15,7 @@ test('integration: PlacementRequirements property table against the real model',
   assert.match(md, /\| Field name \| Cardinality \| Data Type \| Description \| Options \|/)
   // enum-ranged slot -> Categorical + taxonomy link (no page headings => always linked)
   assert.match(md, /\| `communicationNeeds` \| 1\.\.1 \| Categorical \|/)
-  assert.match(md, /\[Communication Need Taxonomy\]\(#communication-need-taxonomy\): ESOL, BSL, Makaton …/)
+  assert.match(md, /\[Specific Communication Requirement Taxonomy\]\(#specific-communication-requirement-taxonomy\): ESOL, BSL, Makaton …/)
   // required multivalued -> 1..*
   assert.match(md, /\| `specificCommunicationRequirement` \| 1\.\.\* \| Categorical \|/)
   // datatype slot
@@ -45,12 +45,28 @@ test('integration: a controlled-vocabulary property renders a vocabulary table',
   assert.match(md, /\| Code \| Label \| Definition \|/)
   const codes = md.split('\n').filter(l => /^\| `/.test(l))
   assert.deepEqual(codes, [
-    '| `Yes` | Yes | Affirmative. |',
-    '| `No` | No | Negative. |',
-    '| `Not specified` | Not specified | Not specified. |'
+    '| `Yes` | Yes | The child has communication, language or learning needs. |',
+    '| `No` | No | The child has no communication, language or learning needs. |',
+    '| `Not specified` | Not specified | It is not specified whether the child has communication, language or learning needs. |'
   ])
   assert.match(md, /\{: \.table-bordered\}/)
   assert.doesNotMatch(md, /\.schema-table/)
+})
+
+test('integration: a vocabulary table can lead with the ID from each meaning', () => {
+  const md = generateTable({ modelPath: MODEL, entity: 'neededBy', rootDir: REPO_ROOT, collapsible: false, codeAsLabel: true, showId: true })
+  assert.match(md, /^\| ID \| Label \| Definition \|/)
+  assert.match(md, /\| `pu:WithinFiveDays` \| `< 5 days` \| Placement is needed within five days\. \|/)
+})
+
+test('integration: a vocabulary table can be preceded by its prefix and namespace', () => {
+  const md = generateTable({ modelPath: MODEL, entity: 'neededBy', rootDir: REPO_ROOT, collapsible: false, codeAsLabel: true, showId: true, showNamespace: true })
+  assert.match(md, /^<dl class="vocabulary-namespace" markdown="0">\n {2}<dt>Prefix<\/dt><dd><code>pu:<\/code><\/dd>\n/)
+  // Shows the namespace, links to the vocabulary's IRI (its enum_uri).
+  assert.match(md, /<a href="https:\/\/ns\.socialcaredata\.io\/PlacementUrgency"><code>https:\/\/ns\.socialcaredata\.io\/PlacementUrgency\/<\/code><\/a>/)
+  assert.match(md, /<\/dl>\n\n\| ID \| Label \| Definition \|/)
+  // Off unless asked for.
+  assert.doesNotMatch(generateTable({ modelPath: MODEL, entity: 'neededBy', rootDir: REPO_ROOT }), /vocabulary-namespace/)
 })
 
 test('integration: an enum name also renders a vocabulary table', () => {
@@ -67,18 +83,18 @@ test('integration: collapsible:false renders a vocabulary table without the deta
 })
 
 test('integration: Options links present taxonomies and inlines absent ones', () => {
-  // A page with a "Communication Need Taxonomy" section but no "Yes / No /
-  // Not Specified" one -> the two properties must differ.
+  // A page with a "Specific Communication Requirement Taxonomy" section but no
+  // "Communication Needs" one -> the two properties must differ.
   const md = generateTable({
     modelPath: MODEL,
     entity: 'PlacementRequirements',
     rootDir: REPO_ROOT,
-    pageHeadings: ['Communication Need Taxonomy']
+    pageHeadings: ['Specific Communication Requirement Taxonomy']
   })
   const row = name => md.split('\n').find(l => l.includes(`\`${name}\``))
 
   assert.match(row('specificCommunicationRequirement'),
-    /\[Communication Need Taxonomy\]\(#communication-need-taxonomy\): ESOL, BSL, Makaton …/)
+    /\[Specific Communication Requirement Taxonomy\]\(#specific-communication-requirement-taxonomy\): ESOL, BSL, Makaton …/)
   assert.match(row('communicationNeeds'), /\| Yes, No, Not specified \|$/)
   assert.doesNotMatch(row('communicationNeeds'), /\]\(#/)
 })

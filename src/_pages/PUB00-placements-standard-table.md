@@ -43,9 +43,13 @@ breadcrumbs:
 
 ## Taxonomies
 
-### Communication Need Taxonomy
+### Communication Needs Taxonomy
 
-{% schema_table page.data_model specificCommunicationRequirement no-label %}
+{% schema_table page.data_model communicationNeeds no-label %}
+
+### Cultural Need Taxonomy
+
+{% schema_table page.data_model culturalNeeds no-label %}
 
 ### Living Arrangement Taxonomy
 
@@ -55,6 +59,14 @@ breadcrumbs:
 
 {% schema_table page.data_model needsAssessmentMethod no-label %}
 
+### Non-Preferred Location Reason Taxonomy
+
+{% schema_table page.data_model nonPreferredLocationReason no-label %}
+
+### Pets Allowance Taxonomy
+
+{% schema_table page.data_model pets no-label %}
+
 ### Placement Source Taxonomy
 
 {% schema_table page.data_model placementSource no-label %}
@@ -63,14 +75,27 @@ breadcrumbs:
 
 {% schema_table page.data_model placementType no-label %}
 
-### Non-Preferred Location Reason Taxonomy
-
-{% schema_table page.data_model nonPreferredLocationReason no-label %}
-
 ### Placement Urgency Taxonomy
 
 {% schema_table page.data_model neededBy no-label %}
 
+### Risk Level Taxonomy
+
+{% schema_table page.data_model RiskLevel no-label %}
+
+### Specific Communication Requirement Taxonomy
+
+{% schema_table page.data_model specificCommunicationRequirement no-label %}
+
+### Suitability Level Taxonomy
+
+{% schema_table page.data_model SuitabilityLevel no-label %}
+
 ### Support Type Taxonomy
 
 {% schema_table page.data_model additionalSupport no-label %}
+
+### UASC Status Taxonomy
+
+{% schema_table page.data_model uascStatus no-label %}
+

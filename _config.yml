@@ -27,6 +27,14 @@ defaults:
       type: posts
     values:
       layout: post
+  -
+    scope:
+      path: ""
+    values:
+      related_pages:
+        enabled: true
+        max_links: 5
+        min_links: 2
 homepage:
   title: Social Care Data Standards
   url: /
@@ -78,6 +86,9 @@ nav:
 pagefind: true
 check_internal_links: true
 check_external_links: true
+# Exact URLs the external link check skips, such as sites that block automated requests
+ignored_external_links:
+  - https://www.socialworkers.org/LinkClick.aspx?fileticket=LYdJms6qzkY%3d&portalid=0
 check_insecure_links: true
 footer:
   copyright:
@@ -94,6 +105,7 @@ styles:
 excerpt_separator: <!--more-->
 include:
   - _pages
+  - _system
 exclude:
   - docker-compose.yml
   - LICENSE
@@ -104,9 +116,3 @@ kramdown:
   syntax_highlighter: rouge
   syntax_highlighter_opts:
     css_class: highlight
-plugins:
-  - jekyll-feed
-  - jekyll-sitemap
-related_pages:
-  max_links: 5
-  min_links: 2              # fewer than this and the sidebar is not shown
