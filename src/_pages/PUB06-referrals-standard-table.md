@@ -4,6 +4,8 @@ title: Referrals and Requests Tabular View
 tags:
   - Joined Up Care
 data_model: src/_data/model/referrals/referrals-standard.yaml
+breadcrumbs:
+  - Publications
 ---
 
 <a href="/PUB06_referrals_standard" style="float: right;"><img src="/assets/icon/data-model.svg" alt="" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: text-bottom; margin-right: 0.35rem;">Standard View</a>

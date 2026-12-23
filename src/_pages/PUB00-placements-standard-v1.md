@@ -33,6 +33,8 @@ non_technical_summary: |
   But every local authority is different: key items like child needs, determinants of placement availability, services provided, and costs of placements tend to recorded in different ways, making it hard to answer fundamental questions about regional placement sufficiency. There is a lack of a shared data ‘language’ between neighbouring authorities that would enable 'like-for-like' comparison and analysis of regional -- and national -- placements.
 
   This Placement Standard seeks to solve this issue by standardising some of the data collected about children in care at the point they are referred for placement and the point where a placement is agreed. The goal of this standard is to support better analysis of placement sufficiency at the local and regional level, tackle high costs in the care market and improve outcomes for children in care.
+breadcrumbs:
+  - Publications
 ---
 
 <a href="/PUB00_placements_standard_table_v1" style="float: right;"><img src="/assets/icon/table-view.svg" alt="" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: text-bottom; margin-right: 0.35rem;">Table View</a>
